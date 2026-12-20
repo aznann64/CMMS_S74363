@@ -1,9 +1,36 @@
 @import 'tailwindcss';
+@import '../../public/css/theme.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Instrument Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+        Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
+
+    --color-iron-950: #111315;
+    --color-iron-900: #181b1f;
+    --color-iron-850: #1c2025;
+    --color-iron-800: #20242a;
+    --color-iron-700: #282e36;
+
+    --color-steel-600: #3a424d;
+    --color-steel-500: #2e343d;
+
+    --color-brass-600: #b45309;
+    --color-brass-500: #d97706;
+    --color-brass-400: #e08a1e;
+    --color-brass-300: #f0a64a;
+
+    --color-ink-primary: #f1f5f9;
+    --color-ink-secondary: #cbd5e1;
+    --color-ink-muted: #94a3b8;
+
+    --color-status-ok: #34d399;
+    --color-status-warn: #fbbf24;
+    --color-status-danger: #fb7185;
+    --color-status-info: #93c5fd;
 }
