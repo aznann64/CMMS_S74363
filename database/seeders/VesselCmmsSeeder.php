@@ -46,7 +46,7 @@ class VesselCmmsSeeder extends Seeder
 
         $assets = [];
         foreach ($assetsData as $item) {
-            $item['vessel_name'] = 'Training Vessel Seri Ilmu';
+            $item['vessel_name'] = 'OSV Apex Endeavour';
             $assets[$item['asset_code']] = Asset::updateOrCreate(
                 ['asset_code' => $item['asset_code']],
                 $item

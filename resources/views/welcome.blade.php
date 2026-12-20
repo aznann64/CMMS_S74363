@@ -4,13 +4,13 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name', 'Ship CMMS') }} — Engineering Heritage</title>
+        <title>{{ config('cmms.vessel_name', 'OSV Apex Endeavour') }} — Ship CMMS</title>
 
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
             @fonts
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @else
-            <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+            <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v={{ file_exists(public_path('css/theme.css')) ? filemtime(public_path('css/theme.css')) : '1' }}">
         @endif
     </head>
     <body>
@@ -26,8 +26,8 @@
                         </svg>
                     </span>
                     <span>
-                        <span class="brand-name">Seri Ilmu</span>
-                        <span class="brand-sub">Ship CMMS</span>
+                        <span class="brand-name">OSV Apex</span>
+                        <span class="brand-sub">Endeavour · CMMS</span>
                     </span>
                 </div>
 
@@ -85,7 +85,7 @@
             </main>
 
             <footer class="landing-footer">
-                Training Vessel Seri Ilmu · Ship CMMS · v{{ app()->version() }}
+                OSV Apex Endeavour · Ship CMMS · v{{ app()->version() }}
             </footer>
         </div>
     </body>

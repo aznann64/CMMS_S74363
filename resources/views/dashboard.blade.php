@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ship CMMS — {{ $vesselName }}</title>
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <title>Ship CMMS — {{ config('cmms.vessel_name', 'OSV Apex Endeavour') }}</title>
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @fonts
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v={{ file_exists(public_path('css/theme.css')) ? filemtime(public_path('css/theme.css')) : '1' }}">
+    @endif
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -25,8 +30,8 @@
                     </svg>
                 </span>
                 <span>
-                    <span class="brand-name">Seri Ilmu</span>
-                    <span class="brand-sub">Ship CMMS</span>
+                    <span class="brand-name">OSV Apex</span>
+                    <span class="brand-sub">Endeavour · CMMS</span>
                 </span>
             </div>
 
@@ -70,7 +75,7 @@
             <header class="topbar">
                 <div class="topbar-title">
                     <span class="eyebrow">Engineering Operations</span>
-                    <h1>{{ $vesselName }}</h1>
+                    <h1>{{ config('cmms.vessel_name', 'OSV Apex Endeavour') }}</h1>
                     <div class="vessel-line">
                         <span class="vessel-pill">Ship CMMS</span>
                         <span class="mono">{{ $today }}</span>
@@ -109,7 +114,7 @@
                         <div>
                             <span class="eyebrow">Overview</span>
                             <h2 id="overview-heading" class="sr-only">Asset and maintenance overview</h2>
-                            <p>Planned maintenance, active work orders, and stock readiness for the training vessel.</p>
+                            <p>Planned maintenance, active work orders, and stock readiness for OSV Apex Endeavour.</p>
                         </div>
                     </div>
 
