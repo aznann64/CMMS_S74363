@@ -11,11 +11,17 @@ class CmmsController extends Controller
         private function currentActor(Request $request): array
     {
         $user = $request->user();
-        $role = $user?->role ?? "Viewer";
+        $baseRole = $user?->role ?? "Viewer";
+        $sessionRole = $request->session()->get('cmms_role');
+        $allowedRoles = ["Chief Engineer", "Technician", "Viewer"];
+
+        $role = ($baseRole === 'Chief Engineer' && in_array($sessionRole, $allowedRoles, true))
+            ? $sessionRole
+            : $baseRole;
 
         return [
             "name" => $user?->name ?? "Viewer Amir",
-            "role" => in_array($role, ["Chief Engineer", "Technician", "Viewer"], true) ? $role : "Viewer",
+            "role" => in_array($role, $allowedRoles, true) ? $role : "Viewer",
         ];
     }
 
