@@ -8,18 +8,14 @@ use Illuminate\Support\Facades\DB;
 
 class CmmsController extends Controller
 {
-    private function currentActor(Request $request): array
+        private function currentActor(Request $request): array
     {
-        $role = $request->session()->get('cmms_role', 'Chief Engineer');
-        $names = [
-            'Chief Engineer' => 'Chief Eng. Harith',
-            'Technician' => 'Tech. Danish',
-            'Viewer' => 'Viewer Amir',
-        ];
+        $user = $request->user();
+        $role = $user?->role ?? "Viewer";
 
         return [
-            'name' => $names[$role] ?? 'Viewer Amir',
-            'role' => in_array($role, ['Chief Engineer', 'Technician', 'Viewer'], true) ? $role : 'Viewer',
+            "name" => $user?->name ?? "Viewer Amir",
+            "role" => in_array($role, ["Chief Engineer", "Technician", "Viewer"], true) ? $role : "Viewer",
         ];
     }
 
