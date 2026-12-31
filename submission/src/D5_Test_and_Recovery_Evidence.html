@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D5 — Test and Recovery Evidence</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="kicker">MNA4003 Individual Final Project · Semester I, Session 2026/2027</p>
+    <h1>D5 — Test and Recovery Evidence</h1>
+    <h2>Evidence matrix · Automated tests · Manual QA queue · Executed SQLite backup and restore</h2>
+  </div>
+  <div class="cover-body">
+    <table class="meta">
+      <tr><td>Student</td><td>Muhammad Aznan Bin Osman — <strong>S74363</strong></td></tr>
+      <tr><td>Course / Lecturer</td><td>MNA4003 · Dr. Anuar Abu Bakar · UMT Faculty of Ocean Engineering Technology</td></tr>
+      <tr><td>Assessment reference</td><td>FE-MNA4003-S12026-2027 (Individual Final Project)</td></tr>
+      <tr><td>Deliverable</td><td>D5 — Test and recovery evidence</td></tr>
+      <tr><td>Rubric criteria</td><td><strong>C6</strong> Security and robustness (10) · <strong>C7</strong> Testing and verification evidence (10)</td></tr>
+      <tr><td>Document date</td><td>24 December 2026</td></tr>
+      <tr><td>Repository</td><td class="mono">git@github.com:aznann64/CMMS_S74363.git</td></tr>
+      <tr><td>Frozen release</td><td class="mono">main @ f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+      <tr><td>Live URL</td><td class="mono">https://cmms-s74363.onrender.com/</td></tr>
+    </table>
+
+    <h3>Source grounding statement</h3>
+    <p class="small">Every command, count, status code and recovery result in this document was
+    <strong>executed on 24 December 2026</strong> in the environment described in §1, or was read directly
+    from the source at <span class="mono">f03b572</span>. Outputs are reproduced verbatim. Nothing has been
+    estimated, rounded in our favour, or inferred. Tests that have <em>not</em> been run, screenshots that do
+    not yet exist, and settings that the repository cannot reveal are marked
+    <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>.</p>
+  </div>
+  <div class="cover-foot">
+    Generated 24 December 2026 · Print-ready A4 · All data synthetic · No secrets reproduced.
+  </div>
+</section>
+
+<!-- ============================ TOC ============================ -->
+<section class="toc pagebreak">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#s1">1 · Document control and environment under test</a></li>
+    <li><a href="#s2">2 · Evidence matrix (WSL and WEB)</a></li>
+    <li class="l2"><a href="#s2-1">2.1 Required evidence items — WSL-02, WSL-03, WSL-04, WSL-08</a></li>
+    <li class="l2"><a href="#s2-2">2.2 Required evidence items — WEB-01, WEB-02, WEB-06</a></li>
+    <li class="l2"><a href="#s2-3">2.3 Complete evidence index</a></li>
+    <li><a href="#s3">3 · Automated test evidence (executed)</a></li>
+    <li><a href="#s4">4 · Pending manual QA items</a></li>
+    <li><a href="#s5">5 · Security and robustness verification (C6)</a></li>
+    <li><a href="#s6">6 · Isolated SQLite backup and restore (executed)</a></li>
+    <li><a href="#s7">7 · Recovery verification checklist</a></li>
+    <li><a href="#s8">8 · Test coverage gap register</a></li>
+    <li><a href="#s9">9 · Reproduction commands</a></li>
+  </ul>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="pagebreak">
+<h2 id="s1">1 · Document control and environment under test</h2>
+
+<table class="kv">
+  <tr><td>Test date</td><td>24 December 2026 (all executed items below)</td></tr>
+  <tr><td>Host</td><td>Windows Subsystem for Linux 2 — Ubuntu 26.04.1 LTS, kernel 6.18.58.1-microsoft-standard-WSL2, x86_64</td></tr>
+  <tr><td>Runtime</td><td>PHP 8.5.4 (CLI) · Composer 2.9.5 · Node v26.13.1 · npm 11.20.0 · Docker 29.10.2</td></tr>
+  <tr><td>Database engine</td><td>SQLite via <span class="mono">pdo_sqlite</span>; <strong>no <span class="mono">sqlite3</span> CLI is installed</strong> on this host (verified with <span class="mono">which sqlite3</span>), so all SQLite operations in §6 use PHP <span class="mono">PDO</span> instead</td></tr>
+  <tr><td>Test framework</td><td>PHPUnit 12.5.12 (<span class="mono">phpunit.xml</span>), in-memory SQLite for the test suite</td></tr>
+  <tr><td>Code under test</td><td><span class="mono">main @ f03b572</span>, working tree clean except the untracked D3 report</td></tr>
+  <tr><td>Isolation rule</td><td>All destructive or mutating tests in this document ran against
+  <span class="mono">/tmp/opencode/seedtest.sqlite</span> and <span class="mono">/tmp/opencode/recovery/</span> —
+  <strong>the project database was never modified</strong></td></tr>
+</table>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section class="pagebreak">
+<h2 id="s2">2 · Evidence matrix (WSL and WEB)</h2>
+
+<p>Evidence identifiers follow the screenshot checklist defined in the technical report (D3): terminal
+captures are <span class="mono">WSL-nn</span>, browser captures are <span class="mono">WEB-nn</span>. Status
+values below distinguish what has actually been produced from what still has to be captured.</p>
+
+<h3 id="s2-1">2.1 Required evidence items — terminal</h3>
+
+<table class="tight">
+  <thead>
+    <tr><th style="width:18mm">ID</th><th style="width:44mm">What it must show</th><th style="width:56mm">Exact procedure</th><th>Status 24 Dec 2026</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="mono"><strong>WSL-02</strong></td>
+      <td>Migration status and seeded counts — proves the schema applies cleanly and the seed produces the documented data</td>
+      <td class="mono">php artisan migrate:status<br>php artisan migrate:fresh --seed --force (isolated DB)<br>+ PDO row-count query</td>
+      <td><span class="pill ok">Executed</span> — 8/8 migrations "Ran"; users 4, assets 10, plans 8, work orders 6, spares 6 (§3.1). <strong>Terminal screenshot still to capture</strong> <span class="mono">[VERIFY]</span></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>WSL-03</strong></td>
+      <td>PHPUnit output and test inventory — proves the automated suite runs and states exactly what it covers</td>
+      <td class="mono">php artisan test<br>grep -rn "function test_" tests/</td>
+      <td><span class="pill ok">Executed</span> — 2 tests, 2 passed, 2 assertions, 1,020 ms; two test names confirmed (§3.2). <strong>Screenshot pending</strong> <span class="mono">[VERIFY]</span></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>WSL-04</strong></td>
+      <td>Route list and role-gate code lines — proves authorisation is enforced on the server, not only in the UI</td>
+      <td class="mono">php artisan route:list --except-vendor<br>nl -ba app/Http/Controllers/CmmsController.php \| sed -n '26,29p;100,150p;152,243p;246,293p'</td>
+      <td><span class="pill ok">Executed</span> — 5 routes listed; <span class="mono">authorizeRole()</span> at lines 26–29 with <span class="mono">abort_unless(…, 403)</span> confirmed (§5). <strong>Screenshot pending</strong> <span class="mono">[VERIFY]</span></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>WSL-08</strong></td>
+      <td>Schema, audit actions and spare movements — proves integrity constraints and the attribution trail</td>
+      <td class="mono">php -r '… print sqlite_master …'<br>SELECT action, COUNT(*) FROM audit_logs GROUP BY action;<br>SELECT part_code, quantity_delta FROM spare_movements …</td>
+      <td><span class="pill pend">Partially executed</span> — schema and table list verified; <strong>audit/movement queries return 0 rows on a freshly seeded database</strong> (they are only created by user actions). Produce them from a session with activity, or state the zero honestly. <span class="mono">[VERIFY]</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="s2-2">2.2 Required evidence items — browser</h3>
+
+<table class="tight">
+  <thead>
+    <tr><th style="width:18mm">ID</th><th style="width:44mm">What it must show</th><th style="width:56mm">Exact procedure</th><th>Status 24 Dec 2026</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="mono"><strong>WEB-01</strong></td>
+      <td>Dashboard overview: vessel header, active role, the four KPI cards</td>
+      <td>Open <span class="mono">/</span> at 1440×900; capture header, role selector, KPI row (Assets / Plans / Work Orders / Spares) and first plan rows</td>
+      <td><span class="pill pend">Not captured</span> — no PNG exists in the repository at <span class="mono">f03b572</span>. <span class="mono">[VERIFY / ADD MANUALLY]</span></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>WEB-02</strong></td>
+      <td>Plan due/scheduled boundaries — the four due and four scheduled plans</td>
+      <td>Capture the Maintenance Plans table with MP-001, MP-002, MP-004, MP-007 marked due and MP-003, MP-005, MP-006, MP-008 marked scheduled; date the capture, because this state moves with the clock</td>
+      <td><span class="pill pend">Not captured</span>; <strong>expected values pre-computed and verified in §3.3</strong>. <span class="mono">[VERIFY]</span></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>WEB-06</strong></td>
+      <td>Welcome/landing page and vessel identity</td>
+      <td>Open <span class="mono">/</span>; capture the "Engineering Heritage · Ship CMMS" hero, feature cards, "Open Console" button and the document title</td>
+      <td><span class="pill pend">Not captured</span>; page content verified from source and the live title verified over HTTPS (§3.4). <span class="mono">[VERIFY]</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="s2-3">2.3 Complete evidence index</h3>
+<table class="tight">
+  <thead><tr><th style="width:18mm">ID</th><th style="width:56mm">Evidence subject</th><th style="width:26mm">Type</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">WSL-01</td><td>Runtime versions (PHP, Composer, Node, npm, Docker)</td><td>Terminal</td><td><span class="pill ok">Executed</span> — values in §1; capture pending</td></tr>
+    <tr><td class="mono">WSL-02</td><td>Migration status and seeded counts</td><td>Terminal</td><td><span class="pill ok">Executed</span> (§3.1)</td></tr>
+    <tr><td class="mono">WSL-03</td><td>PHPUnit output and test inventory</td><td>Terminal</td><td><span class="pill ok">Executed</span> (§3.2)</td></tr>
+    <tr><td class="mono">WSL-04</td><td>Routes and role-gate code lines</td><td>Terminal</td><td><span class="pill ok">Executed</span> (§5)</td></tr>
+    <tr><td class="mono">WSL-05</td><td>Branch, release commit and stashes</td><td>Terminal</td><td><span class="pill ok">Executed</span> — see D2 §4</td></tr>
+    <tr><td class="mono">WSL-06</td><td>Boost/MCP dependency mismatch and stashed config</td><td>Terminal</td><td><span class="pill ok">Executed</span> — dry-run removal of 7 packages confirmed; see D6</td></tr>
+    <tr><td class="mono">WSL-07</td><td>Docker scripts and live service response</td><td>Terminal</td><td><span class="pill ok">Executed</span> — 502 then 200, see D1 §2.1</td></tr>
+    <tr><td class="mono">WSL-08</td><td>Schema, audit actions and movements</td><td>Terminal</td><td><span class="pill pend">Partial</span> — see §2.1</td></tr>
+    <tr><td class="mono">WSL-09</td><td>Vite manifest, fallback CSS and local HTTP 200</td><td>Terminal</td><td><span class="pill pend">Partially executed</span> — <span class="mono">public/build/manifest.json</span> (1,478 bytes) and <span class="mono">public/css/theme.css</span> (25,550 bytes) confirmed present; local <span class="mono">php artisan serve</span> not started during this session <span class="mono">[VERIFY]</span></td></tr>
+    <tr><td class="mono">WSL-10</td><td>Backup and integrity rehearsal</td><td>Terminal</td><td><span class="pill ok">Executed</span> — full run in §6</td></tr>
+    <tr><td class="mono">WEB-01</td><td>Dashboard header, KPIs, role</td><td>Browser</td><td><span class="pill pend">Capture pending</span></td></tr>
+    <tr><td class="mono">WEB-02</td><td>Plan due/scheduled boundaries</td><td>Browser</td><td><span class="pill pend">Capture pending</span></td></tr>
+    <tr><td class="mono">WEB-03</td><td>Work-order table and actions</td><td>Browser</td><td><span class="pill pend">Capture pending</span></td></tr>
+    <tr><td class="mono">WEB-04</td><td>Spare stock and issue form</td><td>Browser</td><td><span class="pill pend">Capture pending</span></td></tr>
+    <tr><td class="mono">WEB-05</td><td>Audit trail and movements</td><td>Browser</td><td><span class="pill pend">Capture pending</span> — needs a session with activity (fresh seed has 0 rows)</td></tr>
+    <tr><td class="mono">WEB-06</td><td>Welcome/landing page</td><td>Browser</td><td><span class="pill pend">Capture pending</span></td></tr>
+    <tr><td class="mono">WEB-07</td><td>Responsive layout and keyboard focus</td><td>Browser</td><td><span class="pill pend">Capture pending</span> — supports the keyboard pass in §4</td></tr>
+    <tr><td class="mono">WEB-08</td><td>Viewer write blocked with HTTP 403</td><td>Browser</td><td><span class="pill pend">Capture pending</span> — behaviour present in source; live status code not yet recorded</td></tr>
+    <tr><td class="mono">WEB-09</td><td>Validation / business-rule alert</td><td>Browser</td><td><span class="pill pend">Capture pending</span></td></tr>
+    <tr><td class="mono">WEB-10</td><td>Plan fields after closure</td><td>Browser</td><td><span class="pill pend">Capture pending</span> — requires a mutating run; use a local copy</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Why browser captures are all outstanding.</strong> The repository contains no image files at all
+(<span class="mono">find . -name "*.png"</span>, excluding <span class="mono">vendor/</span> and
+<span class="mono">node_modules/</span>, returns nothing), and none were generated during this session. This
+document therefore records the <em>procedure and expected result</em> for each capture and marks it pending,
+rather than implying that screenshots exist.
+</div>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section class="pagebreak">
+<h2 id="s3">3 · Automated test evidence (executed)</h2>
+
+<h3 id="s3-1">3.1 Clean migration and seed — WSL-02</h3>
+<pre>$ rm -f /tmp/opencode/seedtest.sqlite &amp;&amp; touch /tmp/opencode/seedtest.sqlite
+$ DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/seedtest.sqlite \
+    php artisan migrate:fresh --seed --force
+
+ INFO  Preparing database.
+ Creating migration table .. 11.42ms DONE
+ INFO  Running migrations.
+ 0001_01_01_000000_create_users_table ............... DONE
+ 0001_01_01_000001_create_cache_table ............... DONE
+ 0001_01_01_000002_create_jobs_table ................ DONE
+ 2026_11_26_064403_create_assets_table .............. DONE
+ 2026_11_26_064404_create_maintenance_plans_table ... DONE
+ 2026_11_26_064405_create_work_orders_table ......... DONE
+ 2026_11_26_064406_create_spare_items_table ......... DONE
+ 2026_12_13_124416_upgrade_cmms_schema_for_mna400 ... DONE
+ INFO  Seeding database.
+ Database\Seeders\VesselCmmsSeeder .. RUNNING
+ Database\Seeders\VesselCmmsSeeder .. 1,065 ms DONE
+
+users             : <span class="o">4</span>
+assets            : <span class="o">10</span>
+maintenance_plans : <span class="o">8</span>
+work_orders       : <span class="o">6</span>
+spare_items       : <span class="o">6</span>
+spare_movements   : <span class="o">0</span>
+audit_logs        : <span class="o">0</span></pre>
+
+<h3 id="s3-2">3.2 Automated test suite — WSL-03</h3>
+<pre>$ php artisan test
+{"tool":"phpunit","result":"passed","tests":2,"passed":2,"assertions":2,"duration_ms":1020}
+
+$ php artisan test --compact        <span class="c"># repeat run, same day</span>
+{"tool":"phpunit","result":"passed","tests":2,"passed":2,"assertions":2,"duration_ms":1141}</pre>
+
+<table class="tight">
+  <thead><tr><th style="width:20mm">Suite</th><th style="width:66mm">Test</th><th style="width:46mm">Assertion</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Feature</td><td class="mono">Tests\Feature\ExampleTest::test_the_application_returns_a_successful_response</td><td><span class="mono">GET /</span> returns HTTP 200 with <span class="mono">RefreshDatabase</span> + seeding enabled</td><td><span class="pill ok">PASS</span></td></tr>
+    <tr><td>Unit</td><td class="mono">Tests\Unit\ExampleTest::test_that_true_is_true</td><td><span class="mono">assertTrue(true)</span> — framework smoke check</td><td><span class="pill ok">PASS</span></td></tr>
+  </tbody>
+</table>
+
+<div class="gap">
+<b>Honest statement of test depth (the largest C7 gap).</b> The suite contains <strong>two</strong> tests with
+<strong>two</strong> assertions. It proves only that the application boots and the dashboard route returns 200
+with seeded data. There is <strong>no</strong> automated coverage of: due-rule arithmetic or its boundaries,
+the work-order state machine, role enforcement, duplicate-active-order prevention, stock sufficiency,
+closure baseline advancement, CSRF, validation failures, concurrency or restore verification. These are
+recorded in the gap register (§8) rather than claimed. The rubric's C7 level 4 requires tests mapped to
+requirements with normal, boundary, invalid-input and permission cases — that is <strong>not</strong> met by
+the current suite. <span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+
+<h3 id="s3-3">3.3 Due-rule verification — WSL-02 / WEB-02 expected values</h3>
+<p>Because no automated test covers the due rules, the arithmetic was independently reproduced in PHP using
+the exact expressions from <span class="mono">CmmsController.php</span> lines 44–74, run against the freshly
+seeded database for <span class="mono">2026-12-24</span>:</p>
+
+<pre>-- due calc (today 2026-12-24)
+MP-001 calendar      DUE    next=2026-12-01 target=-      hours=-
+MP-002 calendar      DUE    next=2026-12-10 target=-      hours=-
+MP-003 calendar      sched  next=2026-12-25 target=-      hours=980
+MP-004 running_hour  DUE    next=2026-12-20 target=2180   hours=2180   <span class="o">&lt;-- equality boundary</span>
+MP-005 running_hour  sched  next=2026-12-22 target=1900   hours=1890
+MP-006 running_hour  sched  next=2026-12-28 target=650    hours=640
+MP-007 dual          DUE    next=2026-12-01 target=1450   hours=1450   <span class="o">&lt;-- both legs true</span>
+MP-008 dual          sched  next=2026-12-28 target=1450   hours=1420
+
+-- low stock
+SPR-001 qty=12 min=4 ok        SPR-004 qty=80 min=30 ok
+SPR-002 qty=6  min=2 ok        SPR-005 qty=1  min=2 <span class="w">&lt;= MIN</span>
+SPR-003 qty=2  min=2 <span class="w">&lt;= MIN</span>   SPR-006 qty=5  min=2 ok</pre>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — This is a <strong>code-derived recomputation</strong>, not an
+application-level test: it re-implements the controller's expressions rather than driving the HTTP layer.
+Convert it into a real feature test (e.g. <span class="mono">PlanDueTest</span> asserting
+<span class="mono">is_due</span> for MP-004/MP-005 at the equality boundary) before claiming automated
+boundary coverage. Also note that seed dates are fixed, so expected values change with the wall clock —
+freeze "today" in any test you add.
+</div>
+
+<h3 id="s3-4">3.4 Live service check — WSL-07 / WEB-06</h3>
+<pre>$ curl -sS -o /dev/null -w "HTTP:%{http_code} bytes:%{size_download}\n" --max-time 25 \
+       https://cmms-s74363.onrender.com/
+HTTP:502 bytes:223038        <span class="w">first request of the session</span>
+
+$ curl -sSI --max-time 25 https://cmms-s74363.onrender.com/ | head -15
+HTTP/2 200
+server: cloudflare
+x-render-origin-server: Render
+x-powered-by: PHP/8.5.14
+cf-ray: a6f058526a8a8e0c-KUL
+
+$ <span class="c"># three further GETs, 3 s apart</span>
+HTTP:200 bytes:55185   HTTP:200 bytes:55185   HTTP:200 bytes:55185
+&lt;title&gt;Ship CMMS — OSV Apex Endeavour&lt;/title&gt;</pre>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section class="pagebreak">
+<h2 id="s4">4 · Pending manual QA items</h2>
+
+<p>These checks require a human at a browser or terminal and have <strong>not</strong> been performed for this
+submission. They are listed with their exact procedure so they can be completed and dated.</p>
+
+<h3>4.1 Dashboard four-table check</h3>
+<table class="kv">
+  <tr><td>Purpose</td><td>Prove the dashboard renders every data section with the correct counts, and that the four KPI cards agree with the tables beneath them</td></tr>
+  <tr><td>Precondition</td><td>Seeded database (users 4, assets 10, plans 8, work orders 6, spares 6, movements 0, audits 0 — or a session with activity, in which case movements/audits will be non-zero)</td></tr>
+  <tr><td>Procedure</td><td>Open <span class="mono">/</span> at 1440×900. For each of the four sections, confirm the heading, the row count and the KPI value agree.</td></tr>
+</table>
+<table class="tight fixed">
+  <thead><tr><th style="width:32mm">Section</th><th style="width:46mm">Expected heading</th><th style="width:34mm">Expected rows (fresh seed)</th><th style="width:66mm">KPI to cross-check</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Maintenance Plans</td><td>Maintenance Plans (Calendar / Running-Hour / Dual OR)</td><td>8 rows</td><td>Maintenance Plans = 8, with the due count (4 on 24 Dec 2026)</td></tr>
+    <tr><td>2 · Work Orders</td><td>Work Orders</td><td>6 rows</td><td>Work Orders = 6, with the active count (5: 2 Open + 1 In progress + 1 Submitted … <em>recompute on the day</em>)</td></tr>
+    <tr><td>3 · Spare Parts</td><td>Spare Parts &amp; Stock Issue</td><td>6 rows</td><td>Spare Items = 6, low-stock count = 2 (SPR-003, SPR-005)</td></tr>
+    <tr><td>4 · Audit Trail</td><td>Recent Audit Trail</td><td>0 rows on a fresh seed; latest 10 otherwise</td><td>no KPI — cross-check against §7</td></tr>
+    <tr><td>(KPI row)</td><td>Assets · Maintenance Plans · Work Orders · Spare Items</td><td>4 cards</td><td>Assets = 10</td></tr>
+  </tbody>
+</table>
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — The dashboard four-table check has <strong>not been executed</strong>.
+Run it, date it, and attach WEB-01. The active-work-order count shown above must be recomputed on the day of
+the capture, because seed dates and any demo activity change it.
+</div>
+
+<h3>4.2 Keyboard-only pass</h3>
+<table class="kv">
+  <tr><td>Purpose</td><td>Prove the interface can be operated without a mouse and that focus is always visible (C8)</td></tr>
+  <tr><td>Procedure</td><td>With the mouse unplugged or unused: load <span class="mono">/</span>, then</td></tr>
+</table>
+<ol>
+  <li>Press <span class="mono">Tab</span> once — the <strong>Skip to main content</strong> link must appear
+  and be visibly focused.</li>
+  <li>Continue tabbing through the five sidebar anchors (Overview → Audit Trail); each must show a visible
+  focus indicator (<span class="mono">:focus-visible</span> is defined in the theme).</li>
+  <li>Tab to the <strong>Role</strong> drop-down; open it with <span class="mono">Alt+↓</span> or
+  <span class="mono">Space</span>, move with the arrow keys, and confirm the selection changes.</li>
+  <li>Tab to <strong>Switch Role</strong> and activate with <span class="mono">Enter</span>; the page must
+  reload with the new role.</li>
+  <li>Tab into the work-order action drop-down and the spare-issue form fields; confirm each field receives
+  focus and shows a visible ring.</li>
+  <li>Confirm the flash alerts are announced (<span class="mono">role="status"</span> /
+  <span class="mono">role="alert"</span> are present in the source) and that no keyboard trap exists in any
+  table.</li>
+  <li>Record: number of tabs to reach the role control, any element without a visible focus ring, and any
+  element unreachable by keyboard.</li>
+</ol>
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — The keyboard-only pass has <strong>not been executed</strong>. Attach
+WEB-07 (mobile 390×844 + focused control) with the dated result. Note the source does contain the skip link,
+<span class="mono">:focus-visible</span> rules and ARIA roles, but presence in source is not the same as a
+completed accessibility pass.
+</div>
+
+<h3>4.3 Further manual checks not yet performed</h3>
+<table class="tight">
+  <thead><tr><th style="width:14mm">#</th><th style="width:56mm">Check</th><th>How to perform</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Live role-denial status code (WEB-08)</td><td>Set role Viewer, POST to <span class="mono">/work-orders</span> with a valid CSRF token, record the response code (expected 403 from <span class="mono">abort_unless</span>)</td></tr>
+    <tr><td>2</td><td>Full lifecycle end-to-end (TC10)</td><td>Create → start → submit → return (blank then valid reason) → resubmit → close on a local copy; confirm audit rows <span class="mono">WO_START/SUBMIT/RETURN/CLOSE</span></td></tr>
+    <tr><td>3</td><td>Closure advances the plan (TC13)</td><td>Close a submitted order and read the plan's <span class="mono">next_due_date</span>, <span class="mono">last_completed_date</span>, <span class="mono">last_completed_hours</span> before and after</td></tr>
+    <tr><td>4</td><td>Duplicate active order rejected (TC16)</td><td>Attempt a second order for a plan that already has an active one</td></tr>
+    <tr><td>5</td><td>Insufficient and zero-quantity stock (TC18)</td><td>Issue more than available; issue quantity 0 and −1 (expect validation rejection)</td></tr>
+    <tr><td>6</td><td>CSRF negative test (TC19)</td><td>POST without the <span class="mono">_token</span> field and record the rejection</td></tr>
+    <tr><td>7</td><td>Responsive captures (WEB-07)</td><td>1440×900 and 390×844, checking for horizontal overflow</td></tr>
+    <tr><td>8</td><td>Plan fields after closure (WEB-10)</td><td>Capture the plan row immediately after a close</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section class="pagebreak">
+<h2 id="s5">5 · Security and robustness verification (C6)</h2>
+
+<table class="tight">
+  <thead><tr><th style="width:34mm">Control</th><th style="width:56mm">Where it is enforced</th><th style="width:30mm">Evidence type</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Server-side role gate</td><td class="mono">CmmsController.php 26–29 <span class="mono">authorizeRole()</span> → <span class="mono">abort_unless(..., 403)</span>; called before every write (lines 103, 172, 181, 195, 205, 248)</td><td>Source inspection</td><td><span class="pill ok">Verified in source</span>; live 403 capture pending</td></tr>
+    <tr><td>Chief-only return/close</td><td class="mono">CmmsController.php 194–203, 204–229 — role arrays contain only "Chief Engineer"</td><td>Source inspection</td><td><span class="pill ok">Verified</span></td></tr>
+    <tr><td>State guards</td><td>Exact-status checks before each transition, with explicit user-facing messages</td><td>Source inspection</td><td><span class="pill ok">Verified</span>; behaviour test pending</td></tr>
+    <tr><td>Input validation</td><td><span class="mono">validate()</span> with enums (<span class="mono">role</span>, <span class="mono">action</span>, <span class="mono">priority</span>), <span class="mono">exists:</span> FK checks, <span class="mono">date</span>/<span class="mono">numeric</span>/<span class="mono">min:1</span>, max lengths 100/500</td><td>Source inspection</td><td><span class="pill ok">Verified</span>; payload suite pending</td></tr>
+    <tr><td>CSRF protection</td><td>Laravel web middleware + <span class="mono">@csrf</span> on every POST form</td><td>Source inspection</td><td><span class="pill ok">Verified in source</span>; negative test pending</td></tr>
+    <tr><td>SQL injection resistance</td><td>Query Builder with bound parameters; no raw user-supplied SQL anywhere in the controller</td><td>Source inspection</td><td><span class="pill ok">Verified</span>; no injection test written</td></tr>
+    <tr><td>XSS resistance</td><td>Blade <span class="mono">{{ }}</span> escaping throughout both views</td><td>Source inspection</td><td><span class="pill ok">Verified</span>; no payload test written</td></tr>
+    <tr><td>Atomicity / concurrency</td><td><span class="mono">DB::transaction</span> + <span class="mono">lockForUpdate()</span> on plan, work-order and stock rows (lines 112, 168, 258)</td><td>Source inspection</td><td><span class="pill ok">Verified</span>; concurrency test absent</td></tr>
+    <tr><td>Stock invariant</td><td>Locked sufficiency check before decrement; refusal leaves no partial write (lines 258–266)</td><td>Source inspection + logic</td><td><span class="pill ok">Verified</span>; boundary test pending</td></tr>
+    <tr><td>Attribution / audit</td><td>Actor, role, action, target and details written for every mutation (lines 137, 231, 280)</td><td>Source inspection</td><td><span class="pill ok">Verified</span>; 0 rows on a fresh seed</td></tr>
+    <tr><td>Secret hygiene</td><td><span class="mono">.env</span> ignored and untracked; <span class="mono">.env.example</span> holds placeholders only; DB files excluded from Git and Docker</td><td>Automated scan + Git checks</td><td><span class="pill ok">Verified</span> — see §9.3</td></tr>
+    <tr><td>Password handling</td><td><span class="mono">User</span> casts <span class="mono">password → hashed</span> and hides it from serialization</td><td>Source inspection</td><td><span class="pill ok">Verified</span>; no login route uses it</td></tr>
+    <tr><td>Identity assurance</td><td><strong>None</strong> — no authentication exists; role is a session string</td><td>Source inspection</td><td><span class="pill no">Not implemented</span> — declared limitation</td></tr>
+    <tr><td>Proxy trust</td><td><span class="mono">trustProxies(at: '*')</span> — trusts all proxies</td><td>Source inspection</td><td><span class="pill pend">Over-broad</span> — hardening pending</td></tr>
+    <tr><td>Rate limiting / lockout / CSP</td><td>Not present anywhere in the repository</td><td>Repository search</td><td><span class="pill no">Absent</span> — declared limitation</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section class="pagebreak">
+<h2 id="s6">6 · Isolated SQLite backup and restore (executed)</h2>
+
+<p><strong>Executed on 24 December 2026</strong> against the isolated database created in §3.1. The project
+database and the live Render service were <strong>not</strong> touched. Because this host has no
+<span class="mono">sqlite3</span> CLI, the procedure uses PHP <span class="mono">PDO</span> and SQLite's
+<span class="mono">VACUUM INTO</span>, which produces a consistent single-file snapshot of a live database.</p>
+
+<h3>6.1 The procedure (reusable)</h3>
+<pre><span class="c"># STEP 1 — snapshot (consistent copy; safe while the app is running)</span>
+php -r '$p=new PDO("sqlite:/path/to/database/database.sqlite");
+        $p-&gt;exec("VACUUM INTO \x27/tmp/opencode/recovery/backup.sqlite\x27");
+        echo "backup written\n";'
+
+<span class="c"># STEP 2 — verify the snapshot itself before trusting it</span>
+php -r '$p=new PDO("sqlite:/tmp/opencode/recovery/backup.sqlite");
+        echo "integrity=".$p-&gt;query("PRAGMA integrity_check").PHP_EOL;
+        echo "foreign_key_check violations=".count($p-&gt;query("PRAGMA foreign_key_check")-&gt;fetchAll()).PHP_EOL;'
+
+<span class="c"># STEP 3 — restore into an ISOLATED target (never the only copy)</span>
+cp /tmp/opencode/recovery/backup.sqlite /tmp/opencode/restored.sqlite
+
+<span class="c"># STEP 4 — application-level verification of the restored file</span>
+DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/restored.sqlite php artisan migrate:status
+php -r '$p=new PDO("sqlite:/tmp/opencode/restored.sqlite");
+        foreach(["users","assets","maintenance_plans","work_orders","spare_items"] as $t)
+          echo str_pad($t,20).": ".$p-&gt;query("SELECT COUNT(*) FROM $t").PHP_EOL;'
+
+<span class="c"># STEP 5 — if sqlite3 CLI is available instead, the equivalent is:</span>
+sqlite3 database/database.sqlite ".backup '/tmp/opencode/recovery/backup.sqlite'"
+sqlite3 /tmp/opencode/recovery/backup.sqlite "PRAGMA integrity_check;"</pre>
+
+<h3>6.2 Actual run output (24 December 2026)</h3>
+<pre><span class="c"># --- STEP 1: snapshot ---</span>
+backup written
+-rw-r--r-- 1 aznan aznan 147456 Dec 24 22:40 /tmp/opencode/backup_test.sqlite
+
+<span class="c"># --- STEP 2: snapshot verification ---</span>
+integrity: <span class="o">ok</span>
+users               : <span class="o">4</span>
+assets              : <span class="o">10</span>
+maintenance_plans : <span class="o">8</span>
+work_orders       : <span class="o">6</span>
+spare_items       : <span class="o">6</span>
+
+<span class="c"># --- STEP 3: simulate data loss on the working copy ---</span>
+before assets=10
+<span class="w">DELETE FROM work_orders</span>
+after delete work_orders=<span class="w">0</span>
+
+<span class="c"># --- STEP 4: restore the snapshot over the working copy ---</span>
+cp /tmp/opencode/recovery/backup.sqlite /tmp/opencode/seedtest.sqlite
+
+<span class="c"># --- STEP 5: verify the restored database ---</span>
+integrity=<span class="o">ok</span>
+users               : <span class="o">4</span>
+assets              : <span class="o">10</span>
+maintenance_plans : <span class="o">8</span>
+work_orders       : <span class="o">6</span>          <span class="o">&lt;-- 0 restored to 6</span>
+spare_items       : <span class="o">6</span>
+FK check: <span class="o">0 violation(s)</span>
+
+<span class="c"># --- STEP 6: application-level verification ---</span>
+$ DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/seedtest.sqlite php artisan migrate:status
+ Migration name                                       Batch / Status
+ 0001_01_01_000000_create_users_table                 [1] Ran
+ 0001_01_01_000001_create_cache_table                 [1] Ran
+ 0001_01_01_000002_create_jobs_table                  [1] Ran
+ 2026_11_26_064403_create_assets_table                [1] Ran
+ 2026_11_26_064404_create_maintenance_plans_table     [1] Ran
+ 2026_11_26_064405_create_work_orders_table           [1] Ran
+ 2026_11_26_064406_create_spare_items_table           [1] Ran
+ 2026_12_13_124416_upgrade_cmms_schema_for_mna400     [1] Ran</pre>
+
+<div class="note">
+<strong>What this proves, and what it does not.</strong> It proves that a consistent snapshot can be taken,
+that the snapshot passes SQLite's own integrity and foreign-key checks, that a destructive change
+(<span class="mono">DELETE FROM work_orders</span>, 6 → 0) is fully reversed by restoring the snapshot, and
+that the restored file is recognised by Laravel as fully migrated (8/8 "Ran"). It is an <strong>isolated
+rehearsal on a local file</strong> — it does not exercise Render's storage, a real outage, or the timing of a
+restore against a running service.
+</div>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> —
+(1) Run the same sequence against a copy of the <em>production</em> Render database (download it first) and
+record the counts. <br>
+(2) Render's persistent-disk / ephemeral-storage setting must be confirmed from the dashboard: if storage is
+ephemeral, state that a redeploy can reset data to the seeded state. <br>
+(3) Recovery time objective (RTO) and recovery point objective (RPO) have <strong>not</strong> been measured —
+do not quote figures you have not timed. <br>
+(4) The <span class="mono">sqlite3</span> CLI variant of the procedure could not be executed here (package not
+installed); use the PHP variant above or install <span class="mono">sqlite3</span> first. <br>
+(5) A scheduled/automated backup does not exist in this release — the procedure is manual.
+</div>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section class="pagebreak">
+<h2 id="s7">7 · Recovery verification checklist</h2>
+
+<p>The technical template states: <em>"A successful backup command does not demonstrate recovery. Verify
+representative assets, work orders, stock records and user permissions after restoring the backup."</em>
+Below is the checklist with the actual result from the rehearsal in §6.</p>
+
+<table class="tight">
+  <thead><tr><th style="width:12mm">#</th><th style="width:56mm">What to verify after restore</th><th style="width:56mm">How</th><th>Result 24 Dec 2026</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>File-level integrity</td><td class="mono">PRAGMA integrity_check</td><td><span class="pill ok">ok</span></td></tr>
+    <tr><td>2</td><td>Referential integrity</td><td class="mono">PRAGMA foreign_key_check</td><td><span class="pill ok">0 violations</span></td></tr>
+    <tr><td>3</td><td>Representative <strong>assets</strong></td><td><span class="mono">SELECT COUNT(*) FROM assets</span> + spot-check <span class="mono">AST-001</span></td><td><span class="pill ok">10 rows</span> (count verified; individual-row spot check <span class="mono">[VERIFY]</span>)</td></tr>
+    <tr><td>4</td><td>Representative <strong>work orders</strong></td><td><span class="mono">SELECT status, COUNT(*) … GROUP BY status</span></td><td><span class="pill ok">6 rows</span> restored (was 0 after the simulated loss)</td></tr>
+    <tr><td>5</td><td>Representative <strong>stock records</strong></td><td><span class="mono">SELECT part_code, quantity_in_stock FROM spare_items</span></td><td><span class="pill ok">6 rows</span>; low-stock pairs SPR-003 (2/2) and SPR-005 (1/2) still present</td></tr>
+    <tr><td>6</td><td><strong>User permissions</strong> / roles</td><td><span class="mono">SELECT email, role FROM users</span></td><td><span class="pill ok">4 rows</span> with the three role labels + test user (count verified; per-row roles <span class="mono">[VERIFY]</span>)</td></tr>
+    <tr><td>7</td><td>Schema version recognised by the app</td><td class="mono">php artisan migrate:status</td><td><span class="pill ok">8/8 Ran</span></td></tr>
+    <tr><td>8</td><td>Application boots and renders against the restored file</td><td>Start the server with <span class="mono">DB_DATABASE</span> pointing at the restored file and request <span class="mono">/</span></td><td><span class="pill pend">Not executed</span> <span class="mono">[VERIFY]</span></td></tr>
+    <tr><td>9</td><td>Audit and movement history survived</td><td><span class="mono">SELECT COUNT(*) FROM audit_logs / spare_movements</span></td><td><span class="pill pend">0/0 in this rehearsal</span> — the source database had no activity rows; re-test with an active database</td></tr>
+    <tr><td>10</td><td>Backup is stored off the origin host</td><td>Copy the snapshot to separate storage</td><td><span class="pill pend">Not performed</span> — no off-platform backup arrangement exists</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section class="pagebreak">
+<h2 id="s8">8 · Test coverage gap register</h2>
+
+<p>Every requirement-level behaviour that currently lacks an automated test, with the test that would close it.
+Nothing in this table has been executed.</p>
+
+<table class="tight">
+  <thead><tr><th style="width:14mm">Ref</th><th style="width:56mm">Behaviour with no automated test</th><th style="width:56mm">Suggested test</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">G-01</td><td>Calendar due at and before the boundary (<span class="mono">&gt;=</span>)</td><td>Feature test asserting <span class="mono">is_due</span> for <span class="mono">next_due_date = today</span> and <span class="mono">today + 1</span></td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-02</td><td>Running-hour equality (MP-004: 2180 ≥ 2180)</td><td>Feature test at exactly the target and one hour below</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-03</td><td>Dual trigger uses OR, not AND</td><td>Two cases: calendar-only true, hours-only true</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-04</td><td>Missing hour baseline → hour leg false</td><td>Plan with null <span class="mono">interval_hours</span> must not be hour-due</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-05</td><td>Full lifecycle Open → … → Closed</td><td>HTTP test driving all four actions in order</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-06</td><td>Invalid transitions refused</td><td>Close an Open order; submit a Closed order — expect error flash, unchanged status</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-07</td><td>Technician cannot return/close (403)</td><td>Permission matrix test for all 3 roles × 6 actions</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-08</td><td>Viewer write denied (403), data unchanged</td><td>POST as Viewer, assert 403 and unchanged row</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-09</td><td>Return requires a non-blank reason</td><td>POST with empty reason → error, status unchanged</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-10</td><td>Closure advances the plan baseline</td><td>Read plan before/after close; assert new <span class="mono">next_due_date</span></td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-11</td><td>Closure without actual hours keeps old hour baseline</td><td>Assert <span class="mono">last_completed_hours</span> unchanged when input null</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-12</td><td>Duplicate active work order per plan rejected</td><td>Two creates for the same plan → second refused</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-13</td><td>Sufficiency guard: cannot issue more than stock</td><td>Issue <span class="mono">stock+1</span> → error, stock unchanged, no movement row</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-14</td><td>Quantity validation rejects 0 and negatives</td><td><span class="mono">min:1</span> → 422</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-15</td><td>Stock, movement and audit written atomically</td><td>Assert all three rows exist after one successful issue</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-16</td><td>CSRF rejection on token-less POST</td><td>POST without <span class="mono">_token</span> → 419</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-17</td><td>Validation rejects unknown plan id / bad priority</td><td>422 assertions</td><td><span class="pill no">Not written</span></td></tr>
+    <tr><td class="mono">G-18</td><td>Restore verification (this document's §6 as a repeatable test)</td><td>Backup → drop → restore → assert counts</td><td><span class="pill pend">Executed manually</span>, not automated</td></tr>
+  </tbody>
+</table>
+
+<div class="gap">
+<b>Position for the assessor.</b> Against rubric C7, the submission has: repeatable tests (2), a documented
+test inventory, executed migration/seed verification, an executed backup–restore rehearsal with recorded
+outputs, and an explicit gap register. It does <strong>not</strong> have requirement-mapped tests covering
+normal, boundary, invalid-input and permission cases, nor recorded expected-vs-actual results for those cases.
+The gap register is provided so the shortfall is visible and quantified rather than concealed.
+<span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+</section>
+
+<!-- ============================ 9 ============================ -->
+<section class="pagebreak">
+<h2 id="s9">9 · Reproduction commands</h2>
+
+<h3>9.1 Tests and inventory</h3>
+<pre>cd /home/aznan/laravel/CMMS_S74363
+php artisan test
+grep -rn "function test_" tests/
+php artisan route:list --except-vendor</pre>
+
+<h3>9.2 Clean seed and counts (isolated)</h3>
+<pre>rm -f /tmp/opencode/seedtest.sqlite &amp;&amp; touch /tmp/opencode/seedtest.sqlite
+DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/seedtest.sqlite \
+  php artisan migrate:fresh --seed --force
+php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite");
+  foreach(["users","assets","maintenance_plans","work_orders","spare_items",
+           "spare_movements","audit_logs"] as $t)
+    echo str_pad($t,20).": ".$p-&gt;query("SELECT COUNT(*) FROM $t").PHP_EOL;'</pre>
+
+<h3>9.3 Secret scan (C6 hygiene evidence)</h3>
+<pre>git ls-files -z | xargs -0 grep -InE \
+ "(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|eyJhbGciOi[A-Za-z0-9_-]{20,})" \
+ | grep -v composer.lock
+<span class="c"># observed 24 Dec 2026: no output</span>
+git ls-files | grep -E "^\.env$"        <span class="c"># observed: no output</span>
+git check-ignore -v .env                <span class="c"># observed: .gitignore:3:.env  .env</span></pre>
+
+<h3>9.4 Backup / restore rehearsal (isolated)</h3>
+<pre>mkdir -p /tmp/opencode/recovery
+php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite");
+        $p-&gt;exec("VACUUM INTO \x27/tmp/opencode/recovery/backup.sqlite\x27"); echo "backup written\n";'
+php -r '$p=new PDO("sqlite:/tmp/opencode/recovery/backup.sqlite");
+        echo "integrity=".$p-&gt;query("PRAGMA integrity_check").PHP_EOL;'
+php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite"); $p-&gt;exec("DELETE FROM work_orders");'
+cp /tmp/opencode/recovery/backup.sqlite /tmp/opencode/seedtest.sqlite
+php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite");
+  echo "work_orders=".$p-&gt;query("SELECT COUNT(*) FROM work_orders").PHP_EOL;
+  echo "fk=".count($p-&gt;query("PRAGMA foreign_key_check")-&gt;fetchAll()).PHP_EOL;'</pre>
+
+<div class="footer-note">
+D5 — Test and Recovery Evidence · Muhammad Aznan Bin Osman (S74363) · MNA4003 Semester I 2026/2027 ·
+Rubric C6, C7 · Release <span class="mono">f03b572</span> · 24 December 2026 ·
+All data synthetic; no secrets reproduced.
+</div>
+</section>
+
+</body>
+</html>

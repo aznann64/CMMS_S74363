@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D2 — Source and Release</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="kicker">MNA4003 Individual Final Project · Semester I, Session 2026/2027</p>
+    <h1>D2 — Source and Release</h1>
+    <h2>Repository provenance, module map, schema and frozen-release instructions</h2>
+  </div>
+  <div class="cover-body">
+    <table class="meta">
+      <tr><td>Student</td><td>Muhammad Aznan Bin Osman — <strong>S74363</strong></td></tr>
+      <tr><td>Course / Lecturer</td><td>MNA4003 · Dr. Anuar Abu Bakar · UMT Faculty of Ocean Engineering Technology</td></tr>
+      <tr><td>Assessment reference</td><td>FE-MNA4003-S12026-2027 (Individual Final Project)</td></tr>
+      <tr><td>Deliverable</td><td>D2 — Source and release</td></tr>
+      <tr><td>Rubric criteria</td><td><strong>C2</strong> Database design and data integrity (10) · <strong>C3</strong> Core maintenance functions (25) · <strong>C5</strong> Deployment and reproducibility (10)</td></tr>
+      <tr><td>Document date</td><td>24 December 2026</td></tr>
+      <tr><td>Repository</td><td class="mono">git@github.com:aznann64/CMMS_S74363.git</td></tr>
+      <tr><td>Frozen release</td><td class="mono">main @ f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+      <tr><td>Live URL</td><td class="mono">https://cmms-s74363.onrender.com/</td></tr>
+    </table>
+
+    <h3>Source grounding statement</h3>
+    <p class="small">Every hash, date, file path, line reference and count in this document was read from
+    <span class="mono">git log</span> / <span class="mono">git show</span> / <span class="mono">git ls-files</span>
+    or from the working tree at <span class="mono">f03b572</span> in
+    <span class="mono">/home/aznan/laravel/CMMS_S74363</span>. No commit, tag, test result or file has been
+    invented. Anything that could not be confirmed is marked
+    <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>.</p>
+
+    <h3>Exclusions</h3>
+    <p class="small">D3 (technical report) is the student's own completed artefact and is not regenerated.
+    D7 (video/recording) is recorded separately by the student for C9 and is not generated.</p>
+  </div>
+  <div class="cover-foot">
+    Generated 24 December 2026 · Print-ready A4 · All data synthetic · No secrets reproduced.
+  </div>
+</section>
+
+<!-- ============================ TOC ============================ -->
+<section class="toc pagebreak">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#s1">1 · Document control and how this was verified</a></li>
+    <li><a href="#s2">2 · Git metadata for the frozen commit f03b572</a></li>
+    <li><a href="#s3">3 · Complete commit history and change statistics</a></li>
+    <li><a href="#s4">4 · Branch, remote, tag and working-tree state</a></li>
+    <li><a href="#s5">5 · Directory and module map</a></li>
+    <li><a href="#s6">6 · Migration summary (8 migrations)</a></li>
+    <li><a href="#s7">7 · Seeder summary and reproducibility</a></li>
+    <li><a href="#s8">8 · Database design and integrity (C2)</a></li>
+    <li><a href="#s9">9 · Core maintenance functions mapped to source (C3)</a></li>
+    <li><a href="#s10">10 · Release and tag instructions</a></li>
+    <li><a href="#s11">11 · Assessor access notes</a></li>
+    <li><a href="#s12">12 · Reproduction and verification commands</a></li>
+  </ul>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="pagebreak">
+<h2 id="s1">1 · Document control and how this was verified</h2>
+
+<table class="kv">
+  <tr><td>Local repository path</td><td class="mono">/home/aznan/laravel/CMMS_S74363</td></tr>
+  <tr><td>Verification date</td><td>24 December 2026</td></tr>
+  <tr><td>Tracked files</td><td>79 (<span class="mono">git ls-files | wc -l</span>)</td></tr>
+  <tr><td>Source tree size</td><td>Controller 294 lines · views 480 lines · seeders 162 lines · migrations 379 lines · theme.css 1,377 lines · tests 36 lines</td></tr>
+  <tr><td>Untracked files</td><td>1 — <span class="mono">docs/MNA4003_Report_S74363.md</span> (the student's D3 report; not part of the frozen release)</td></tr>
+  <tr><td>Stashes present</td><td>1 — <span class="mono">stash@{0}: On dev: boost-tooling-local</span> = <span class="mono">885a921</span></td></tr>
+  <tr><td>Git tags present</td><td>0 — <span class="mono">git tag -l</span> returns nothing (see §10)</td></tr>
+</table>
+
+<h3>Verification activities executed for this document</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:8mm">#</th><th style="width:46mm">Activity</th><th style="width:72mm">Command</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Commit identity of the release</td><td class="mono">git show -s --format=fuller f03b572</td><td>Full SHA, author, committer, date and subject captured (§2)</td></tr>
+    <tr><td>2</td><td>Tree and parent hashes</td><td class="mono">git show -s --format="%T %P" f03b572</td><td>tree <span class="mono">d026b08…</span>, parent <span class="mono">3facfd7…</span></td></tr>
+    <tr><td>3</td><td>Release diff</td><td class="mono">git diff --stat 3facfd7 f03b572</td><td>6 files, +25 / −13</td></tr>
+    <tr><td>4</td><td>Branch / remote alignment</td><td class="mono">git branch -vv &amp;&amp; git rev-parse main origin/main origin/dev</td><td>All three resolve to <span class="mono">f03b572…</span></td></tr>
+    <tr><td>5</td><td>History</td><td class="mono">git log --reverse --format=… --shortstat</td><td>6 commits, 2026-12-15 → 2026-12-20 (§3)</td></tr>
+    <tr><td>6</td><td>Tag inventory</td><td class="mono">git tag -l</td><td>Empty</td></tr>
+    <tr><td>7</td><td>File inventory</td><td class="mono">git ls-files</td><td>79 paths used for the module map (§5)</td></tr>
+    <tr><td>8</td><td>Schema applied on a clean database</td><td class="mono">php artisan migrate:fresh --seed --force</td> on an isolated file</td><td>All 8 migrations ran without error</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section class="pagebreak">
+<h2 id="s2">2 · Git metadata for the frozen commit f03b572</h2>
+
+<p>Source: <span class="mono">git show -s --format=fuller f03b572</span>, executed 24 December 2026.</p>
+
+<table class="kv">
+  <tr><td>Full SHA-1</td><td class="mono"><strong>f03b572dd570f26f0199fe13c2205cc239f1a3ec</strong></td></tr>
+  <tr><td>Abbreviated</td><td class="mono">f03b572</td></tr>
+  <tr><td>Author</td><td class="mono">Muhammad Aznan Bin Osman &lt;aznan@example.local&gt;</td></tr>
+  <tr><td>Author date</td><td class="mono">Sun Dec 20 19:37:53 2026 +0800</td></tr>
+  <tr><td>Committer</td><td class="mono">Muhammad Aznan Bin Osman &lt;aznan@example.local&gt;</td></tr>
+  <tr><td>Commit date</td><td class="mono">Sun Dec 20 19:37:53 2026 +0800</td></tr>
+  <tr><td>Subject</td><td>Fix HTTPS/fallback asset delivery and rename vessel to OSV Apex Endeavour</td></tr>
+  <tr><td>Parent</td><td class="mono">3facfd7ca4c86534b52f5b8c841ba1707a526d86</td></tr>
+  <tr><td>Tree</td><td class="mono">d026b08525cafd4706dcd97ab1ae131f4f7b49d2</td></tr>
+  <tr><td>Branches containing it</td><td><span class="mono">main</span> (current) and <span class="mono">dev</span> — both also the tip of <span class="mono">origin/main</span> and <span class="mono">origin/dev</span></td></tr>
+  <tr><td>Signature</td><td>Unsigned commit (no <span class="mono">gpgsig</span> header present)</td></tr>
+</table>
+
+<div class="note">
+<strong>E-mail note.</strong> The commit identity is the placeholder address
+<span class="mono">aznan@example.local</span> (RFC 2606 reserved <span class="mono">.local</span>-style
+example domain), not a personal address. It is reproduced here because it is public Git metadata and
+contains no personal contact information. Re-writing history to change it is <em>not</em> recommended after
+the release is frozen.
+</div>
+
+<h3>Files changed by the release commit</h3>
+<pre>$ git show --stat --format="" f03b572
+ .env.example                          |  2 ++
+ bootstrap/app.php                     |  2 +-
+ config/cmms.php                       |  5 +++++
+ database/seeders/VesselCmmsSeeder.php |  2 +-
+ resources/views/dashboard.blade.php   | 17 +++++++++++------
+ resources/views/welcome.blade.php     | 10 +++++-----
+ 6 files changed, 25 insertions(+), 13 deletions(-)</pre>
+
+<table class="tight">
+  <thead><tr><th style="width:44mm">File in release</th><th>What the release commit changed</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">config/cmms.php</td><td><strong>New file</strong> — exposes <span class="mono">cmms.vessel_name</span> from <span class="mono">CMMS_VESSEL_NAME</span>, default "OSV Apex Endeavour"</td></tr>
+    <tr><td class="mono">.env.example</td><td>Adds the <span class="mono">CMMS_VESSEL_NAME</span> key (value only, no secret)</td></tr>
+    <tr><td class="mono">bootstrap/app.php</td><td>Proxy trust adjustment behind the HTTPS fix (<span class="mono">trustProxies(at: '*')</span>)</td></tr>
+    <tr><td class="mono">database/seeders/VesselCmmsSeeder.php</td><td>Seeded <span class="mono">vessel_name</span> column value changed to "OSV Apex Endeavour"</td></tr>
+    <tr><td class="mono">resources/views/dashboard.blade.php</td><td>Vite-manifest detection with a fallback to <span class="mono">public/css/theme.css</span>; vessel name read from config</td></tr>
+    <tr><td class="mono">resources/views/welcome.blade.php</td><td>Same asset fallback; vessel identity in the title and brand block</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section class="pagebreak">
+<h2 id="s3">3 · Complete commit history and change statistics</h2>
+
+<p>Source: <span class="mono">git log --reverse --format="%h|%ad|%s" --date=short --shortstat</span>.
+Six commits, all authored by the same identity, spanning 15–20 December 2026.</p>
+
+<table class="tight">
+  <thead><tr><th style="width:16mm">Commit</th><th style="width:20mm">Date</th><th style="width:26mm">Size</th><th>Subject and significance</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">3283da4</td><td class="mono">2026-12-15</td><td>71 files<br>+11,854</td><td><strong>Initial commit: Ship CMMS (Training Vessel Seri Ilmu) with stabilized work order workflow.</strong> Establishes the Laravel skeleton, schema, controller, views, seeders and tests.</td></tr>
+    <tr><td class="mono">2cf12a5</td><td class="mono">2026-12-20</td><td>2 files<br>+15 / −15</td><td><strong>Fix assets table query, idempotent seeder, and FeatureTest database setup.</strong> Defect corrections: query correctness, <span class="mono">updateOrCreate</span> seeding, test database wiring.</td></tr>
+    <tr><td class="mono">1f32ab4</td><td class="mono">2026-12-20</td><td>4 files<br>+16</td><td><strong>Add Docker config and MNA4003 reference docs.</strong> Adds <span class="mono">docker/start.sh</span>, the rubric/manual/templates reference material.</td></tr>
+    <tr><td class="mono">51452ea</td><td class="mono">2026-12-20</td><td>2 files<br>+26</td><td><strong>Add root Dockerfile and .dockerignore for Render.</strong> Multi-stage image build for the single-service deployment.</td></tr>
+    <tr><td class="mono">3facfd7</td><td class="mono">2026-12-20</td><td>4 files<br>+1,847 / −350</td><td><strong>Apply Engineering Heritage theme to dashboard and welcome views.</strong> Introduces <span class="mono">public/css/theme.css</span> and the visual identity.</td></tr>
+    <tr><td class="mono"><strong>f03b572</strong></td><td class="mono">2026-12-20</td><td>6 files<br>+25 / −13</td><td><strong>Fix HTTPS/fallback asset delivery and rename vessel to OSV Apex Endeavour.</strong> — <em>frozen release</em></td></tr>
+  </tbody>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — The brief describes this project as originating from a
+"Training Vessel Seri Ilmu" brief; the initial commit subject uses that name while the release commit
+renames the vessel. Confirm the expected final vessel name before submission (cross-reference D1 §5.5).
+</div>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section class="pagebreak">
+<h2 id="s4">4 · Branch, remote, tag and working-tree state</h2>
+
+<table class="kv">
+  <tr><td>Remotes</td><td><span class="mono">origin &nbsp;git@github.com:aznann64/CMMS_S74363.git (fetch)</span><br><span class="mono">origin &nbsp;git@github.com:aznann64/CMMS_S74363.git (push)</span></td></tr>
+  <tr><td>Local branches</td><td><span class="mono">main</span> (current, checked out) and <span class="mono">dev</span></td></tr>
+  <tr><td>Remote branches</td><td><span class="mono">origin/main</span> and <span class="mono">origin/dev</span></td></tr>
+  <tr><td>Alignment check</td><td><span class="mono">git rev-parse main origin/main origin/dev</span> → all three return <span class="mono">f03b572dd570f26f0199fe13c2205cc239f1a3ec</span>. Nothing is ahead of or behind its upstream.</td></tr>
+  <tr><td>Tags</td><td><strong>None.</strong> <span class="mono">git tag -l</span> returns an empty list — no <span class="mono">v1.0.0</span> (or any) tag exists at the time of writing.</td></tr>
+  <tr><td>Working tree</td><td>One untracked file, <span class="mono">docs/MNA4003_Report_S74363.md</span>; no modified tracked files</td></tr>
+  <tr><td>Ignored artefacts</td><td><span class="mono">vendor/</span>, <span class="mono">node_modules/</span>, <span class="mono">.env</span>, <span class="mono">public/build/</span>, <span class="mono">storage/logs/</span>, <span class="mono">.phpunit.result.cache</span></td></tr>
+</table>
+
+<div class="gap">
+<b>Release-tag gap.</b> The evidence template for the final declaration expects
+"<em>tag v1.0.0, commit [SHA], deployed [date]</em>", and rubric C5 rewards a reproducible release.
+No tag exists in the repository, so the submission cannot yet claim a tagged release.
+Create it with the commands in §10, then re-record the tag name and date in the final declaration.
+<span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+
+<div class="note">
+<strong>Stash disclosure.</strong> One stash exists locally:
+<span class="mono">stash@{0}: On dev: boost-tooling-local</span> → commit
+<span class="mono">885a921d4a3288b122f4709bea353f47fc761a4e</span>, modifying
+<span class="mono">AGENTS.md</span>, <span class="mono">CLAUDE.md</span>, <span class="mono">composer.json</span>
+and <span class="mono">composer.lock</span> (+795 / −59). It carries the local Laravel Boost tooling
+installation. A second stash commit referenced in the technical report,
+<span class="mono">899a9283bb450241d710e6f55297c37537243739</span> ("untracked files on dev"), still exists as a
+dangling commit object and contains <span class="mono">.mcp.json</span>, <span class="mono">boost.json</span>,
+<span class="mono">opencode.json</span> and <span class="mono">.agents/skills/*</span>, but it no longer appears
+in <span class="mono">git stash list</span>. Neither stash is part of the frozen release.
+</div>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section class="pagebreak">
+<h2 id="s5">5 · Directory and module map</h2>
+
+<p>Complete module map of the 79 tracked paths at <span class="mono">f03b572</span>, grouped by responsibility.</p>
+
+<table class="tight">
+  <thead><tr><th style="width:44mm">Path</th><th style="width:20mm">Role</th><th>Contents and responsibility</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">app/Http/Controllers/CmmsController.php</td><td>Application</td><td><strong>The entire application logic (294 lines).</strong> Role resolution (<span class="mono">currentActor</span>), server-side authorisation (<span class="mono">authorizeRole</span>), dashboard assembly and due-rule calculation (<span class="mono">index</span>), work-order creation, four state transitions, spare issuance — each wrapped in a database transaction with row locks and audit writes.</td></tr>
+    <tr><td class="mono">app/Http/Controllers/Controller.php</td><td>Application</td><td>Framework base controller</td></tr>
+    <tr><td class="mono">app/Models/{Asset,MaintenancePlan,WorkOrder,SpareItem,User}.php</td><td>Domain</td><td>Five Eloquent models (145 lines total); <span class="mono">User</span> uses PHP attribute-based <span class="mono">#[Fillable]</span>/<span class="mono">#[Hidden]</span> and casts <span class="mono">password → hashed</span></td></tr>
+    <tr><td class="mono">app/Providers/AppServiceProvider.php</td><td>Application</td><td>Service registration</td></tr>
+    <tr><td class="mono">routes/web.php</td><td>Routing</td><td>5 HTTP routes (see D1 §4). <span class="mono">routes/console.php</span> holds the console route definitions.</td></tr>
+    <tr><td class="mono">database/migrations/ (8 files)</td><td>Schema</td><td>3 Laravel foundations + 4 CMMS entity tables + 1 upgrade migration (§6)</td></tr>
+    <tr><td class="mono">database/seeders/</td><td>Data</td><td><span class="mono">DatabaseSeeder</span> (demo user + delegation) and <span class="mono">VesselCmmsSeeder</span> (all vessel data, 138 lines)</td></tr>
+    <tr><td class="mono">database/factories/UserFactory.php</td><td>Data</td><td>Laravel user factory for tests</td></tr>
+    <tr><td class="mono">resources/views/dashboard.blade.php</td><td>UI</td><td>388 lines — sidebar, topbar with role selector, 4 KPI cards, plans, work orders, spares, audit sections</td></tr>
+    <tr><td class="mono">resources/views/welcome.blade.php</td><td>UI</td><td>92 lines — landing page with "Open Console" entry point</td></tr>
+    <tr><td class="mono">public/css/theme.css</td><td>UI asset</td><td>1,377 lines, hand-written "Engineering Heritage" theme; also the runtime fallback when the Vite manifest is absent</td></tr>
+    <tr><td class="mono">resources/css/app.css, resources/js/app.js, vite.config.js, package.json</td><td>Build</td><td>Vite 8 + Tailwind 4 pipeline; Bunny-hosted Instrument Sans</td></tr>
+    <tr><td class="mono">Dockerfile, .dockerignore, docker/start.sh</td><td>Deployment</td><td>Multi-stage image, build exclusions, boot script (migrate → seed → caches → <span class="mono">php -S</span>)</td></tr>
+    <tr><td class="mono">config/*.php (10 files)</td><td>Configuration</td><td>Standard Laravel config plus <span class="mono">config/cmms.php</span> (vessel name only)</td></tr>
+    <tr><td class="mono">bootstrap/app.php, bootstrap/providers.php</td><td>Bootstrap</td><td>Routing, health endpoint <span class="mono">/up</span>, proxy trust, exception handling</td></tr>
+    <tr><td class="mono">tests/Feature/ExampleTest.php, tests/Unit/ExampleTest.php, tests/TestCase.php, phpunit.xml</td><td>Testing</td><td>PHPUnit 12 configuration; in-memory SQLite for tests (§12)</td></tr>
+    <tr><td class="mono">composer.json, composer.lock, artisan</td><td>Dependencies</td><td>PHP ≥ 8.3, <span class="mono">laravel/framework ^13.17</span> locked at <span class="mono">v13.44.1</span>, dev tooling incl. PHPUnit 12.5.12</td></tr>
+    <tr><td class="mono">docs/FE-MNA4003-S12026-2027_*.xlsx/.pdf/.docx</td><td>Assessment</td><td>The course rubric, student manual and evidence templates (read-only references)</td></tr>
+    <tr><td class="mono">AGENTS.md, CLAUDE.md</td><td>AI workflow</td><td>Laravel Boost bootstrap instructions retained in the release (see D6)</td></tr>
+    <tr><td class="mono">README.md</td><td>Documentation</td><td><strong>Stock Laravel README</strong> — contains zero CMMS content (gap list in D4 §7)</td></tr>
+    <tr><td class="mono">storage/**/.gitignore, .gitattributes, .editorconfig, .npmrc, .gitignore</td><td>Repository hygiene</td><td>Directory scaffolding and ignore rules; no secret material</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section class="pagebreak">
+<h2 id="s6">6 · Migration summary (8 migrations)</h2>
+
+<table class="tight">
+  <thead><tr><th style="width:62mm">Migration file</th><th style="width:16mm">Lines</th><th>What it creates or changes</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">0001_01_01_000000_create_users_table</td><td>49</td><td><span class="mono">users</span>, <span class="mono">password_reset_tokens</span>, <span class="mono">sessions</span> (Laravel foundation; sessions back the demo role)</td></tr>
+    <tr><td class="mono">0001_01_01_000001_create_cache_table</td><td>35</td><td><span class="mono">cache</span>, <span class="mono">cache_locks</span></td></tr>
+    <tr><td class="mono">0001_01_01_000002_create_jobs_table</td><td>59</td><td><span class="mono">jobs</span>, <span class="mono">job_batches</span>, <span class="mono">failed_jobs</span></td></tr>
+    <tr><td class="mono">2026_11_26_064403_create_assets_table</td><td>31</td><td><span class="mono">assets</span>: <span class="mono">asset_code</span> UNIQUE, name, category, location, status (default Operational)</td></tr>
+    <tr><td class="mono">2026_11_26_064404_create_maintenance_plans_table</td><td>33</td><td><span class="mono">maintenance_plans</span>: <span class="mono">plan_code</span> UNIQUE, FK <span class="mono">asset_id → assets</span> <strong>cascadeOnDelete</strong>, interval_days default 30, nullable next_due_date</td></tr>
+    <tr><td class="mono">2026_11_26_064405_create_work_orders_table</td><td>34</td><td><span class="mono">work_orders</span>: <span class="mono">wo_number</span> UNIQUE, FK asset cascade, FK <span class="mono">maintenance_plan_id</span> <strong>nullOnDelete</strong>, priority/status defaults</td></tr>
+    <tr><td class="mono">2026_11_26_064406_create_spare_items_table</td><td>33</td><td><span class="mono">spare_items</span>: <span class="mono">part_code</span> UNIQUE, unit, quantity_in_stock, minimum_stock, nullable FK asset nullOnDelete</td></tr>
+    <tr><td class="mono">2026_12_13_124416_upgrade_cmms_schema_for_mna400</td><td>105</td><td>Guarded upgrade (<span class="mono">Schema::hasColumn</span> checks, so it is safe to re-run): adds <span class="mono">users.role</span>; asset columns <span class="mono">vessel_name, subsystem, criticality, has_hour_meter, current_hours</span>; plan columns <span class="mono">trigger_type, interval_hours, last_completed_date, last_completed_hours, is_active</span>; work-order columns <span class="mono">assigned_to, return_reason, completion_notes, actual_completed_date, actual_completed_hours, approved_by, approved_at</span>; and creates <strong><span class="mono">spare_movements</span></strong> (FK spare cascade, FK work_order nullOnDelete, quantity_delta, actor_name, actor_role, reason) and <strong><span class="mono">audit_logs</span></strong> (actor_name, actor_role, action, target_type, target_code, details)</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Migration behaviour observed.</strong> Running <span class="mono">php artisan migrate:fresh --seed --force</span>
+on an isolated database executed all eight migrations in order with no errors and no warnings on
+24 December 2026. The upgrade migration's <span class="mono">hasColumn</span> guards mean it is idempotent —
+it can be re-applied to an existing database without failing.
+</div>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — The <span class="mono">down()</span> method of the upgrade migration only
+drops <span class="mono">audit_logs</span> and <span class="mono">spare_movements</span>; it does not remove the
+columns it added. A full <span class="mono">migrate:rollback</span> of that step therefore leaves the schema
+partially rolled back. Record this as a known schema-lifecycle limitation (or fix it before tagging) — do not
+claim reversible migrations.
+</div>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section class="pagebreak">
+<h2 id="s7">7 · Seeder summary and reproducibility</h2>
+
+<table class="kv">
+  <tr><td>Entry point</td><td><span class="mono">database/seeders/DatabaseSeeder.php</span> (24 lines)</td></tr>
+  <tr><td>Vessel data</td><td><span class="mono">database/seeders/VesselCmmsSeeder.php</span> (138 lines), called conditionally with <span class="mono">if (class_exists(VesselCmmsSeeder::class))</span></td></tr>
+  <tr><td>Idempotency</td><td>Every write uses <span class="mono">firstOrCreate</span> or <span class="mono">updateOrCreate</span> keyed on a natural unique code (<span class="mono">email</span>, <span class="mono">asset_code</span>, <span class="mono">plan_code</span>, <span class="mono">wo_number</span>, <span class="mono">part_code</span>) — re-seeding does not duplicate rows</td></tr>
+  <tr><td>Executed by</td><td><span class="mono">docker/start.sh</span> at container boot (<span class="mono">php artisan db:seed --force || true</span>) and by <span class="mono">php artisan migrate:fresh --seed</span> locally</td></tr>
+</table>
+
+<table class="tight">
+  <thead><tr><th style="width:34mm">Seed group</th><th style="width:16mm">Count</th><th>Keys produced</th></tr></thead>
+  <tbody>
+    <tr><td>Users</td><td>4</td><td>3 role personas + 1 test user (e-mail addresses only; no credentials printed in this document)</td></tr>
+    <tr><td>Assets</td><td>10</td><td><span class="mono">AST-001</span> … <span class="mono">AST-010</span> across 8 ship systems, with criticality, hour-meter flags and readings</td></tr>
+    <tr><td>Maintenance plans</td><td>8</td><td><span class="mono">MP-001</span> … <span class="mono">MP-008</span>: 3 calendar, 3 running-hour, 2 dual</td></tr>
+    <tr><td>Work orders</td><td>6</td><td><span class="mono">WO-2026-001</span> … <span class="mono">WO-2026-006</span> covering Open / In progress / Submitted / Closed</td></tr>
+    <tr><td>Spare items</td><td>6</td><td><span class="mono">SPR-001</span> … <span class="mono">SPR-006</span>, one at minimum and one below minimum</td></tr>
+    <tr><td>Spare movements</td><td>0</td><td><em>Not seeded</em> — created only when a part is issued</td></tr>
+    <tr><td>Audit logs</td><td>0</td><td><em>Not seeded</em> — created only when an action is performed</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Reproducibility statement.</strong> A clean checkout plus
+<span class="mono">composer install</span>, <span class="mono">touch database/database.sqlite</span>,
+<span class="mono">php artisan migrate --seed</span> reproduces exactly the row counts above. The counts were
+re-verified on 24 December 2026 against a brand-new database file (D1 §5.1). Because all dates in the seed
+are fixed calendar dates, the <em>due status</em> of plans changes with the wall clock while the
+<em>row counts</em> do not.
+</div>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section class="pagebreak">
+<h2 id="s8">8 · Database design and integrity (C2)</h2>
+
+<p>Seven application tables plus Laravel's cache/job/session tables. Relationships as implemented:</p>
+
+<pre>users (role label only)            audit_logs (actor_name free text, no FK)
+assets 1──* maintenance_plans 1──* work_orders
+assets 1──* spare_items      1──* spare_movements *──0..1 work_orders
+        └──────────────────────────┘</pre>
+
+<table class="tight">
+  <thead><tr><th style="width:32mm">Table</th><th style="width:46mm">Keys and relationships</th><th style="width:46mm">Integrity mechanisms present</th><th>Limitations</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">assets</td><td>PK <span class="mono">id</span>; <span class="mono">asset_code</span> UNIQUE</td><td>Unique code prevents duplicate registration</td><td>No CHECK on status/criticality; deleting an asset cascades to plans and work orders</td></tr>
+    <tr><td class="mono">maintenance_plans</td><td>PK id; <span class="mono">plan_code</span> UNIQUE; FK asset_id CASCADE</td><td>FK enforces that every plan belongs to a real asset</td><td>Interval columns are unvalidated integers/decimals at the DB level</td></tr>
+    <tr><td class="mono">work_orders</td><td>PK id; <span class="mono">wo_number</span> UNIQUE; FK asset CASCADE; FK plan NULL ON DELETE</td><td>Unique work-order number; plan deletion nulls the link rather than orphaning</td><td><span class="mono">status</span>/<span class="mono">priority</span> constrained by controller validation, not by SQL CHECK</td></tr>
+    <tr><td class="mono">spare_items</td><td>PK id; <span class="mono">part_code</span> UNIQUE; FK asset NULL ON DELETE</td><td>Unique part code; nullable asset link</td><td>No CHECK preventing negative <span class="mono">quantity_in_stock</span></td></tr>
+    <tr><td class="mono">spare_movements</td><td>PK id; FK spare CASCADE; FK work_order NULL ON DELETE</td><td>Movement cannot exist without a part; negative delta records an issue</td><td>No running-balance column; balance is derived</td></tr>
+    <tr><td class="mono">audit_logs</td><td>PK id (no FK)</td><td>Every write path inserts actor/action/target/details</td><td>Actor is mutable free text; no immutability or retention control</td></tr>
+    <tr><td class="mono">users</td><td>PK id; UNIQUE email; <span class="mono">role</span> default Viewer</td><td>Password hashed by cast; <span class="mono">password</span>/<span class="mono">remember_token</span> hidden from serialization</td><td>No login route uses it; role is never read for authorisation (session string is)</td></tr>
+  </tbody>
+</table>
+
+<h3>Transaction and concurrency controls (verified in source)</h3>
+<table class="tight">
+  <thead><tr><th style="width:40mm">Write path</th><th style="width:52mm">Protection</th><th>Source lines</th></tr></thead>
+  <tbody>
+    <tr><td>Work-order creation</td><td><span class="mono">DB::transaction</span> + <span class="mono">lockForUpdate()</span> on the plan row + "active work order already exists" check</td><td class="mono">CmmsController.php 111–121</td></tr>
+    <tr><td>State transitions</td><td><span class="mono">DB::transaction</span> + <span class="mono">lockForUpdate()</span> on the work-order row + state guard + role gate</td><td class="mono">CmmsController.php 167–243</td></tr>
+    <tr><td>Spare issuance</td><td><span class="mono">DB::transaction</span> + <span class="mono">lockForUpdate()</span> on the stock row + insufficient-stock guard + atomic stock/movement/audit writes</td><td class="mono">CmmsController.php 257–292</td></tr>
+    <tr><td>Closure baseline advance</td><td>Plan update occurs inside the same transaction as the close</td><td class="mono">CmmsController.php 217–227</td></tr>
+    <tr><td>Input validation</td><td><span class="mono">$request-&gt;validate</span> with enumerated role/action/priority, <span class="mono">exists:</span> rules, date/numeric formats, <span class="mono">min:1</span> quantity, max lengths</td><td class="mono">CmmsController.php 33, 105, 155, 251</td></tr>
+  </tbody>
+</table>
+
+<div class="gap">
+<b>Integrity limitations to declare (do not overstate).</b> (1) No SQL <span class="mono">CHECK</span>
+constraints for status, priority, trigger type or non-negative stock — these are enforced only in PHP.
+(2) <span class="mono">cascadeOnDelete</span> from <span class="mono">assets</span> would erase dependent plans,
+work orders and movements; no delete route is exposed, so it is a schema risk rather than a reachable defect.
+(3) SQLite suits a single-service demonstration but is not a multi-writer production database; the rubric's
+C2 descriptors are written against <strong>PostgreSQL</strong>, which this repository does not use.
+(4) Foreign-key enforcement in SQLite was not separately asserted.
+<span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+</section>
+
+<!-- ============================ 9 ============================ -->
+<section class="pagebreak">
+<h2 id="s9">9 · Core maintenance functions mapped to source (C3)</h2>
+
+<table class="tight">
+  <thead><tr><th style="width:44mm">Required function</th><th style="width:58mm">Implementation</th><th>Location</th></tr></thead>
+  <tbody>
+    <tr><td>Asset register</td><td>Seeded 10-asset register rendered on the dashboard</td><td class="mono">VesselCmmsSeeder.php 27–39 · dashboard.blade.php</td></tr>
+    <tr><td>Calendar trigger</td><td><span class="mono">$today &gt;= $plan-&gt;next_due_date</span> (inclusive, so equality is due)</td><td class="mono">CmmsController.php 49</td></tr>
+    <tr><td>Running-hour trigger</td><td><span class="mono">current_hours &gt;= last_completed_hours + interval_hours</span>, false when any term is null</td><td class="mono">CmmsController.php 51–58</td></tr>
+    <tr><td>Dual trigger</td><td><span class="mono">'dual' =&gt; ($calDue || $hoursDue)</span> — <strong>OR</strong> semantics</td><td class="mono">CmmsController.php 60–65</td></tr>
+    <tr><td>Due labelling</td><td>"Due / Action Needed" vs "Scheduled"; no separate Overdue label</td><td class="mono">CmmsController.php 70</td></tr>
+    <tr><td>Work-order lifecycle</td><td>Open → In progress → Submitted → Closed with return to In progress</td><td class="mono">CmmsController.php 171–229</td></tr>
+    <tr><td>Approval / closure</td><td>Chief-Engineer-only <span class="mono">close</span>; stamps <span class="mono">approved_by</span> and <span class="mono">approved_at</span></td><td class="mono">CmmsController.php 204–229</td></tr>
+    <tr><td>Next-due advance</td><td><span class="mono">next_due_date = actual_completed_date + interval_days</span>, baseline hours updated when actual hours supplied</td><td class="mono">CmmsController.php 217–227</td></tr>
+    <tr><td>Stock balances</td><td>Locked check, decrement, negative movement row</td><td class="mono">CmmsController.php 257–278</td></tr>
+    <tr><td>Dashboard</td><td>4 KPI cards (assets, plans + due count, work orders + active count, spares + low-stock count) plus 4 data sections</td><td class="mono">CmmsController.php 41–98 · dashboard.blade.php 112–360</td></tr>
+    <tr><td>Audit trail</td><td><span class="mono">CREATE_WORK_ORDER</span>, <span class="mono">WO_START/SUBMIT/RETURN/CLOSE</span>, <span class="mono">ISSUE_SPARE</span> rows, latest 10 shown</td><td class="mono">CmmsController.php 137, 231, 280</td></tr>
+    <tr><td>Exports / reports</td><td><strong>Not implemented</strong> — no export route or view exists</td><td class="mono">routes/web.php (absent)</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Function coverage honesty.</strong> The rubric's top C3 level mentions "exports" remaining consistent.
+This repository has no export feature at all (no CSV/print route, no export view). If the assessment requires
+exports, that is a scope gap to declare, not a feature to describe. Cross-check against the approved brief.
+<span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+</section>
+
+<!-- ============================ 10 ============================ -->
+<section class="pagebreak">
+<h2 id="s10">10 · Release and tag instructions</h2>
+
+<p>The repository is already frozen at <span class="mono">f03b572</span> and pushed. Tagging is the remaining
+release step. Run from the repository root:</p>
+
+<pre><span class="c"># 1. Confirm you are on the release commit and the tree is clean</span>
+cd /home/aznan/laravel/CMMS_S74363
+git status --short --branch
+git rev-parse HEAD          <span class="c"># must print f03b572dd570f26f0199fe13c2205cc239f1a3ec</span>
+
+<span class="c"># 2. Create an annotated release tag (recorded in the final declaration)</span>
+git tag -a v1.0.0 -m "MNA4003 Individual Final Project release — commit f03b572 — 24 December 2026"
+
+<span class="c"># 3. Publish the tag with the already-pushed branch</span>
+git push origin main --follow-tags
+git push origin v1.0.0
+
+<span class="c"># 4. Verify from a clean clone that the release reproduces</span>
+git clone https://github.com/aznann64/CMMS_S74363.git /tmp/opencode/verify-clone
+cd /tmp/opencode/verify-clone &amp;&amp; git checkout v1.0.0
+composer install
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan test</pre>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — Steps 2–4 have <strong>not</strong> been executed: as of 24 December 2026
+<span class="mono">git tag -l</span> is empty. Execute them, then record the resulting tag object, the clone
+result and the test output as D2 release evidence. The repository also has no CI workflow
+(<span class="mono">.github/</span> is excluded by <span class="mono">.dockerignore</span> and absent from
+<span class="mono">git ls-files</span>), so reproducibility is demonstrated by the manual sequence above.
+</div>
+
+<h3>Deployment release notes (what the assessor will see)</h3>
+<ul>
+  <li>Render builds the image from the root <span class="mono">Dockerfile</span> and runs
+  <span class="mono">docker/start.sh</span>, which migrates, seeds and caches on every boot.</li>
+  <li>Because <span class="mono">db:seed --force || true</span> swallows seed failures, a boot log that shows
+  a seeding error will still appear "successful" — check the logs explicitly.</li>
+  <li>The database file lives inside the container unless a Render persistent disk is attached; a redeploy
+  can therefore reset data to the seeded state.</li>
+  <li><span class="mono">APP_DEBUG</span> must be <span class="mono">false</span> and
+  <span class="mono">APP_URL</span> must be the public HTTPS origin in the Render environment.</li>
+</ul>
+</section>
+
+<!-- ============================ 11 ============================ -->
+<section class="pagebreak">
+<h2 id="s11">11 · Assessor access notes</h2>
+
+<table class="kv">
+  <tr><td>Repository URL</td><td class="mono">https://github.com/aznann64/CMMS_S74363</td><td></td></tr>
+  <tr><td>Clone URL (SSH)</td><td class="mono">git@github.com:aznann64/CMMS_S74363.git</td></tr>
+  <tr><td>Branch to inspect</td><td class="mono">main</td></tr>
+  <tr><td>Commit to inspect</td><td class="mono">f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+  <tr><td>Verification one-liner</td><td class="mono">git clone https://github.com/aznann64/CMMS_S74363.git &amp;&amp; cd CMMS_S74363 &amp;&amp; git rev-parse HEAD</td></tr>
+  <tr><td>Local run</td><td class="mono">composer install &amp;&amp; cp .env.example .env &amp;&amp; php artisan key:generate &amp;&amp; touch database/database.sqlite &amp;&amp; php artisan migrate --seed &amp;&amp; php artisan serve</td></tr>
+  <tr><td>Automated tests</td><td class="mono">php artisan test</td></tr>
+  <tr><td>Live instance</td><td class="mono">https://cmms-s74363.onrender.com/</td></tr>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — Three access facts cannot be established from the repository and must be
+confirmed before submission:<br>
+(1) <strong>Repository visibility</strong> — whether the GitHub repository is public or private. If private,
+supply access through the lecturer's approved channel and record how it was supplied.<br>
+(2) <strong>Live availability window</strong> — Render free-tier instances sleep; record the expected
+availability period and the fallback (local Docker run) if the service is asleep during marking.<br>
+(3) <strong>Assessor credentials</strong> — none are required, because the application has no login; anyone
+with the URL can use the role selector. This is a disclosed limitation, not an access arrangement.
+</div>
+
+<div class="note">
+<strong>What an assessor can verify without asking anything:</strong> the commit hash and its history; the
+79 tracked files; the 5 application routes; the 8 migrations; the seeded row counts; the two automated tests;
+and the live HTTPS page. <strong>What they cannot verify from the repository:</strong> the Render environment
+variables, the Docker image build log, the database persistence setting, and any screenshot evidence — all of
+which are marked above for manual completion.
+</div>
+</section>
+
+<!-- ============================ 12 ============================ -->
+<section class="pagebreak">
+<h2 id="s12">12 · Reproduction and verification commands</h2>
+
+<h3>12.1 Prove the release identity</h3>
+<pre>cd /home/aznan/laravel/CMMS_S74363
+git show -s --format=fuller f03b572
+git show -s --format="%T %P" f03b572
+git diff --stat 3facfd7 f03b572
+git rev-parse main origin/main origin/dev   <span class="c"># all three: f03b572dd570f26f0199fe13c2205cc239f1a3ec</span>
+git tag -l                                  <span class="c"># currently empty</span>
+git log --oneline -6</pre>
+
+<h3>12.2 Inventory the release contents</h3>
+<pre>git ls-files | wc -l                        <span class="c"># 79</span>
+git ls-files | sed 's#/.*##' | sort | uniq -c | sort -rn
+php artisan route:list --except-vendor       <span class="c"># 5 application routes</span>
+ls -1 database/migrations/ | wc -l           <span class="c"># 8</span></pre>
+
+<h3>12.3 Reproduce the schema and data from scratch</h3>
+<pre>rm -f /tmp/opencode/seedtest.sqlite &amp;&amp; touch /tmp/opencode/seedtest.sqlite
+DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/seedtest.sqlite \
+  php artisan migrate:fresh --seed --force
+php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite");
+  foreach(["users","assets","maintenance_plans","work_orders","spare_items"] as $t)
+    echo str_pad($t,20).": ".$p-&gt;query("SELECT COUNT(*) FROM $t").PHP_EOL;'</pre>
+
+<h3>12.4 Run the test suite</h3>
+<pre>php artisan test
+<span class="c"># observed 24 Dec 2026: tests 2, passed 2, assertions 2, duration 1020 ms</span>
+<span class="c"># repeat run:                                     tests 2, passed 2, assertions 2, duration 1141 ms</span>
+grep -rn "function test_" tests/</pre>
+
+<h3>12.5 Inspect the schema of any database file</h3>
+<pre>php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite");
+  foreach($p-&gt;query("SELECT name FROM sqlite_master WHERE type=\"table\" ORDER BY name") as $r)
+    echo $r["name"].PHP_EOL;'</pre>
+
+<div class="footer-note">
+D2 — Source and Release · Muhammad Aznan Bin Osman (S74363) · MNA4003 Semester I 2026/2027 ·
+Rubric C2, C3, C5 · Release <span class="mono">f03b572</span> · 24 December 2026 ·
+All data synthetic; no secrets reproduced.
+</div>
+</section>
+
+</body>
+</html>
