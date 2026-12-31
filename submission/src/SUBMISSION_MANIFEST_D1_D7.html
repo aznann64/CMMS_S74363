@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SUBMISSION MANIFEST — D1 to D7</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="kicker">MNA4003 Individual Final Project · Semester I, Session 2026/2027</p>
+    <h1>Submission Manifest — D1 to D7</h1>
+    <h2>Deliverable register · Frozen-release consistency check · Rubric C1–C9 audit · Secret scan · Open-items register</h2>
+  </div>
+  <div class="cover-body">
+    <table class="meta">
+      <tr><td>Student</td><td>Muhammad Aznan Bin Osman — <strong>S74363</strong></td></tr>
+      <tr><td>Course / Lecturer</td><td>MNA4003 · Dr. Anuar Abu Bakar · UMT Faculty of Ocean Engineering Technology</td></tr>
+      <tr><td>Assessment reference</td><td>FE-MNA4003-S12026-2027 (Individual Final Project)</td></tr>
+      <tr><td>Deliverable</td><td>SUBMISSION_MANIFEST_D1_D7 — master index of the whole package</td></tr>
+      <tr><td>Rubric criteria</td><td>All nine: <strong>C1–C9</strong> (maximum 100 marks · assessment weight 0.4)</td></tr>
+      <tr><td>Document date</td><td>24 December 2026</td></tr>
+      <tr><td>Repository</td><td class="mono">git@github.com:aznann64/CMMS_S74363.git</td></tr>
+      <tr><td>Frozen release</td><td class="mono">main @ f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+      <tr><td>Live URL</td><td class="mono">https://cmms-s74363.onrender.com/</td></tr>
+    </table>
+
+    <h3>Purpose of this document</h3>
+    <p class="small">This manifest is the single entry point for marking. It states exactly which files are
+    submitted, which were generated from the repository and which are the student's own work, proves that the
+    whole package refers to one frozen release, audits coverage against the nine rubric criteria, records the
+    automated secret/PII scan, and consolidates every
+    <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>
+    item from the package into one numbered register (§6).</p>
+
+    <h3>Anti-fabrication statement</h3>
+    <p class="small">No test count, HTTP status, recovery output, screenshot, credential, API key or secret in
+    this package was invented. Every command quoted was executed on 24 December 2026, or is explicitly labelled
+    as not yet executed. AI model versions that the provider does not disclose are recorded as
+    <strong>"not exposed by the provider"</strong>. Absent features (exports, authentication, tags, screenshots)
+    are declared as absent, not described as present.</p>
+  </div>
+  <div class="cover-foot">
+    Generated 24 December 2026 · Print-ready A4 · All data synthetic · No secrets reproduced.
+  </div>
+</section>
+
+<!-- ============================ TOC ============================ -->
+<section class="toc pagebreak">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#s1">1 · Deliverable register (D1–D7)</a></li>
+    <li><a href="#s2">2 · What was generated and what was not</a></li>
+    <li><a href="#s3">3 · Frozen-release consistency check across the package</a></li>
+    <li><a href="#s4">4 · Rubric coverage audit (C1–C9)</a></li>
+    <li class="l2"><a href="#s4-1">4.1 Criterion-by-criterion evidence map</a></li>
+    <li class="l2"><a href="#s4-2">4.2 Honest self-assessment against the level descriptors</a></li>
+    <li><a href="#s5">5 · Secrets, PII and redaction scan</a></li>
+    <li><a href="#s6">6 · Consolidated open-items register [VERIFY / ADD MANUALLY]</a></li>
+    <li><a href="#s7">7 · Package file inventory</a></li>
+    <li><a href="#s8">8 · Copy-pasteable verification commands</a></li>
+  </ul>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="pagebreak">
+<h2 id="s1">1 · Deliverable register (D1–D7)</h2>
+
+<table class="tight fixed">
+  <thead><tr>
+    <th style="width:10mm">ID</th><th style="width:34mm">Deliverable</th>
+    <th style="width:56mm">File / location in this package</th>
+    <th style="width:26mm">Rubric</th><th style="width:24mm">Status</th><th style="width:28mm">Notes</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td class="mono"><strong>D1</strong></td>
+      <td>Hosted system — deployment, configuration and live behaviour</td>
+      <td class="mono">submission/S74363_MNA4003_D1_Hosted_System.pdf<br>+ live site https://cmms-s74363.onrender.com/</td>
+      <td>C3, C5, C6</td>
+      <td><span class="pill ok">Generated</span></td>
+      <td>15 pages · built from the repository at <span class="mono">f03b572</span> plus executed live checks; screenshot slots are explicit placeholders</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>D2</strong></td>
+      <td>Source and release — provenance, module map, schema, release procedure</td>
+      <td class="mono">submission/D2_Source_and_Release.pdf<br>+ github.com/aznann64/CMMS_S74363 @ f03b572</td>
+      <td>C2, C3, C5</td>
+      <td><span class="pill ok">Generated</span></td>
+      <td>16 pages · all Git metadata read from the repository; release-tag step documented but not yet executed (V-01)</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>D3</strong></td>
+      <td>Technical report</td>
+      <td class="mono">docs/MNA4003_Report_S74363.md</td>
+      <td>C1, C2, C4</td>
+      <td><span class="pill info">Student-completed</span></td>
+      <td><strong>Not regenerated by this package</strong> — the student's own written report, present in the working tree as an untracked file. Not part of the frozen commit.</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>D4</strong></td>
+      <td>User and deployment guides</td>
+      <td class="mono">submission/D4_User_Deployment_Guides.pdf</td>
+      <td>C5, C8</td>
+      <td><span class="pill ok">Generated</span></td>
+      <td>17 pages · end-user handbook for three roles, WSL setup with observed versions, Render runbook, troubleshooting, README gap list</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>D5</strong></td>
+      <td>Test and recovery evidence</td>
+      <td class="mono">submission/D5_Test_and_Recovery_Evidence.pdf</td>
+      <td>C6, C7</td>
+      <td><span class="pill ok">Generated</span></td>
+      <td>16 pages · executed test/seed/backup outputs reproduced verbatim; pending checks marked, not claimed</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>D6</strong></td>
+      <td>AI and provenance records (evidence templates)</td>
+      <td class="mono">submission/D6_Evidence_Templates.pdf</td>
+      <td>C4</td>
+      <td><span class="pill ok">Generated</span></td>
+      <td>27 pages · all seven template forms populated: charter, 8 requirement records, 6 decision records, 2 role cards, skill record, MCP record, recovery record, declaration</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>D7</strong></td>
+      <td>Recording and demonstration (individual explanation)</td>
+      <td class="mono">[VERIFY / ADD MANUALLY] — link/URL to be inserted before upload</td>
+      <td>C9</td>
+      <td><span class="pill pend">Student-recorded</span></td>
+      <td><strong>Not generated by this package</strong> — recorded separately by the student. The 15-minute demonstration plan is in D3 §13.</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>MANIFEST</strong></td>
+      <td>This document</td>
+      <td class="mono">submission/SUBMISSION_MANIFEST_D1_D7.pdf</td>
+      <td>all</td>
+      <td><span class="pill ok">Generated</span></td>
+      <td>Index, consistency proof, rubric audit, scan summary and open-items register</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Naming note.</strong> D1 carries the full student-ID filename required by the brief
+(<span class="mono">S74363_MNA4003_D1_Hosted_System.pdf</span>); the remaining files use the brief's
+short names. The HTML sources for every generated PDF live beside them in
+<span class="mono">submission/src/</span> together with <span class="mono">styles.css</span> and
+<span class="mono">render.py</span> (the WeasyPrint batch renderer), so the whole package can be rebuilt with
+<span class="mono">python3 render.py</span>.
+</div>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section class="pagebreak">
+<h2 id="s2">2 · What was generated and what was not</h2>
+
+<table class="tight fixed">
+  <thead><tr><th style="width:44mm">Item</th><th style="width:30mm">Origin</th><th style="width:104mm">Explanation</th></tr></thead>
+  <tbody>
+    <tr><td>D1, D2, D4, D5, D6 PDFs</td><td><span class="pill ok">Generated for this package</span></td>
+      <td>Written from repository inspection and executed commands only; the sources are plain HTML/CSS in <span class="mono">submission/src/</span>.</td></tr>
+    <tr><td>D3 technical report</td><td><span class="pill info">Student's own work</span></td>
+      <td>Already completed by the student (<span class="mono">docs/MNA4003_Report_S74363.md</span>). This package reads it as an input (evidence IDs, decision records, test IDs) but does not rewrite it.</td></tr>
+    <tr><td>D7 recording</td><td><span class="pill info">Student-recorded</span></td>
+      <td>A video/oral artefact for C9; it cannot be generated here. Only its manifest row and placeholder exist.</td></tr>
+    <tr><td>Test counts and timings</td><td><span class="pill ok">Executed</span></td>
+      <td><span class="mono">php artisan test</span> was run twice on 24 Dec 2026 (2 tests, 2 passed, 2 assertions; 1,020 ms / 1,141 ms). No other test figure is quoted anywhere.</td></tr>
+    <tr><td>Migration/seed counts</td><td><span class="pill ok">Executed</span></td>
+      <td>Run against an isolated database file; the project database and the live service were never modified.</td></tr>
+    <tr><td>Backup/restore results</td><td><span class="pill ok">Executed</span></td>
+      <td>Snapshot → integrity check → simulated data loss → restore → re-verification, all on isolated files (D5 §6).</td></tr>
+    <tr><td>Live HTTP results</td><td><span class="pill ok">Executed</span></td>
+      <td>One cold-start <strong>502</strong>, then <strong>200</strong> on four further requests — both recorded; neither is hidden.</td></tr>
+    <tr><td>Screenshots (WSL-/WEB- evidence)</td><td><span class="pill pend">Not produced</span></td>
+      <td>The repository contains no image files at <span class="mono">f03b572</span>. Every slot is an explicit placeholder (V-14).</td></tr>
+    <tr><td>Release tag v1.0.0</td><td><span class="pill pend">Not created</span></td>
+      <td><span class="mono">git tag -l</span> is empty; the exact creation procedure is in D2 §10 (V-01).</td></tr>
+    <tr><td>Docker image build / container run</td><td><span class="pill pend">Not executed</span></td>
+      <td>Commands in D4 §3.3 are derived from the Dockerfile and start script; they were not run for this package (V-10).</td></tr>
+    <tr><td>Keyboard-only pass, dashboard four-table check</td><td><span class="pill pend">Not executed</span></td>
+      <td>Procedures written out in D5 §4.1–4.2 (V-15, V-16).</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section class="pagebreak">
+<h2 id="s3">3 · Frozen-release consistency check across the package</h2>
+
+<p>Every generated PDF must refer to the same release. A programmatic text scan was run over the rendered
+PDFs on 24 December 2026, searching each document for ten required strings.</p>
+
+<h3>3.1 Strings searched (expected in every document)</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:70mm">String</th><th style="width:36mm">Meaning</th><th style="width:72mm">Why it must appear</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">f03b572dd570f26f0199fe13c2205cc239f1a3ec</td><td>Full release SHA</td><td>Unambiguous release identity</td></tr>
+    <tr><td class="mono">f03b572</td><td>Abbreviated SHA</td><td>Cross-reference in prose and commands</td></tr>
+    <tr><td class="mono">S74363</td><td>Student ID</td><td>Attribution</td></tr>
+    <tr><td class="mono">Muhammad Aznan Bin Osman</td><td>Student name</td><td>Attribution</td></tr>
+    <tr><td class="mono">24 December 2026</td><td>Document date</td><td>Single submission date</td></tr>
+    <tr><td class="mono">cmms-s74363.onrender.com</td><td>Live URL</td><td>Hosted-system identity</td></tr>
+    <tr><td class="mono">aznann64/CMMS_S74363</td><td>Repository slug</td><td>Source identity</td></tr>
+    <tr><td class="mono">FE-MNA4003-S12026-2027</td><td>Assessment reference</td><td>Correct assessment</td></tr>
+    <tr><td class="mono">Dr. Anuar Abu Bakar</td><td>Lecturer</td><td>Correct course</td></tr>
+    <tr><td class="mono">[VERIFY / ADD MANUALLY]</td><td>Open-item marker</td><td>Every document exposes its own gaps</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Observed result</h3>
+<pre>file                                    pages   missing strings   secret-like matches
+S74363_MNA4003_D1_Hosted_System.pdf        15   none              0
+D2_Source_and_Release.pdf                  16   none              0
+D4_User_Deployment_Guides.pdf              17   none              0
+D5_Test_and_Recovery_Evidence.pdf          16   none              0
+D6_Evidence_Templates.pdf                  27   none              0
+SUBMISSION_MANIFEST_D1_D7.pdf              (this document — re-run §8.6 after printing to include it)</pre>
+
+<h3>3.3 Git alignment of the release itself</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:60mm">Check</th><th style="width:56mm">Command</th><th style="width:62mm">Observed 24 Dec 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Local HEAD</td><td class="mono">git rev-parse HEAD</td><td class="mono">f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+    <tr><td>Branch tips</td><td class="mono">git branch -vv</td><td><span class="mono">main</span> and <span class="mono">dev</span> both at <span class="mono">f03b572</span>, each tracking its origin branch</td></tr>
+    <tr><td>Remote alignment</td><td class="mono">git rev-parse main origin/main origin/dev</td><td>All three identical (<span class="mono">f03b572…</span>)</td></tr>
+    <tr><td>Tags</td><td class="mono">git tag -l</td><td><strong>Empty</strong> — no tag exists (V-01)</td></tr>
+    <tr><td>History length</td><td class="mono">git log --oneline | wc -l</td><td>6 commits, 2026-12-15 → 2026-12-20</td></tr>
+    <tr><td>Tracked files</td><td class="mono">git ls-files | wc -l</td><td>79</td></tr>
+    <tr><td>Working tree</td><td class="mono">git status --short</td><td>One untracked file: <span class="mono">docs/MNA4003_Report_S74363.md</span> (D3) — nothing modified, nothing committed or pushed during this task</td></tr>
+  </tbody>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — After creating the release tag (V-01) and completing any pre-submission
+commit, re-run §8.1 and §8.6 and confirm the SHA quoted in every document still matches. If the release
+changes, the documents must be regenerated with <span class="mono">python3 submission/src/render.py</span>.
+</div>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section class="pagebreak">
+<h2 id="s4">4 · Rubric coverage audit (C1–C9)</h2>
+
+<p class="small">Source: <span class="mono">docs/FE-MNA4003-S12026-2027_Rubric.xlsx</span>
+(Marking and Descriptors sheets). Maximum marks per criterion total 100; the assessment weight is 0.4 and the
+marking basis is <span class="mono">weight × level ÷ 4</span>. The level assignments in §4.2 are
+<strong>self-assessed indicators for the student's own review</strong> — the final level for each criterion is
+the assessor's judgement.</p>
+
+<h3 id="s4-1">4.1 Criterion-by-criterion evidence map</h3>
+
+<table class="tight fixed">
+  <thead><tr>
+    <th style="width:10mm">C</th><th style="width:44mm">Criterion (max marks)</th>
+    <th style="width:60mm">Where the evidence sits</th><th style="width:64mm">Key executed facts supporting it</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td class="mono"><strong>C1</strong></td>
+      <td>Requirements and maritime relevance (10)</td>
+      <td>D3 report · D6 §2 charter, §3 REQ-01…REQ-08 · D1 §5 seeded scenario</td>
+      <td>10-asset / 8-system scenario, three named roles, 8 requirements traced to files and lines; invented intervals explicitly declared as not class-approved</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C2</strong></td>
+      <td>Database design and data integrity (10)</td>
+      <td>D2 §6 migrations, §7 seeders, §8 integrity analysis · D5 §3.1 executed seed</td>
+      <td>8 migrations run clean on an isolated DB; unique codes, FK behaviours, transactions + <span class="mono">lockForUpdate()</span> verified in source; limits declared (no SQL CHECK, SQLite not PostgreSQL)</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C3</strong></td>
+      <td>Core maintenance functions (25)</td>
+      <td>D1 §4–§6 · D2 §9 function map · D4 §2 user workflows · D5 §3.3 due-rule recomputation</td>
+      <td>5 routes; 4-state lifecycle with Chief-only close; calendar/hour/dual-OR rules recomputed for 24 Dec 2026 (4 due / 4 scheduled incl. the 2180 ≥ 2180 boundary); stock guard and audit writes verified in source. <strong>Exports: not implemented</strong></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C4</strong></td>
+      <td>AI workflow and development judgement (10)</td>
+      <td>D6 §4 DR-01…DR-06 · §5 two role cards · §6 skill record · §7 MCP record</td>
+      <td>Six decision records with accepted/rejected proposals, two bounded roles, one reusable skill (provenance declared), MCP configuration + root-cause failure + documented read-only equivalent</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C5</strong></td>
+      <td>Deployment and reproducibility (10)</td>
+      <td>D1 §2–§3 · D2 §10–§12 · D4 §3–§4 · D6 §8 recovery record</td>
+      <td>Dockerfile + start.sh + .env.example; live HTTPS 200 with student-ID hostname; clean-clone reproduction procedure written and partially executed; backup/restore rehearsed</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C6</strong></td>
+      <td>Security and robustness (10)</td>
+      <td>D1 §3, §6 · D5 §5 control table · §9.3 secret scan</td>
+      <td>Server-side <span class="mono">authorizeRole()</span> → 403 before every write; validation enums; CSRF/Blade escaping/QueryBuilder; audit attribution; zero secret matches across 79 tracked files. <strong>No authentication — declared</strong></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C7</strong></td>
+      <td>Testing and verification evidence (10)</td>
+      <td>D5 §3 executed tests, §6 executed restore, §8 gap register, §7 checklist</td>
+      <td><span class="mono">php artisan test</span> → 2/2 passed (twice); migration/seed counts verified; backup→loss→restore→verify executed with outputs; 18-item gap register of tests <em>not</em> written</td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C8</strong></td>
+      <td>Usability and documentation (5)</td>
+      <td>D4 entire document · D1 §7–§8 placeholders</td>
+      <td>Role-by-role task flows, verbatim guard messages, 16-row troubleshooting table, WSL/Render runbooks; repo README gap quantified (18/18 topics missing). <strong>Keyboard/responsive captures pending</strong></td>
+    </tr>
+    <tr>
+      <td class="mono"><strong>C9</strong></td>
+      <td>Individual demonstration and explanation (10)</td>
+      <td>D7 (student-recorded) · D3 §13 demonstration plan</td>
+      <td>Not assessable from documents alone; the recording and oral explanation are the student's own task (V-28)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="s4-2">4.2 Honest self-assessment against the level descriptors</h3>
+
+<table class="tight fixed">
+  <thead><tr>
+    <th style="width:10mm">C</th><th style="width:46mm">Descriptor level 4 requires…</th>
+    <th style="width:24mm">Self-assessed level</th><th style="width:98mm">Why — the gap that would block level 4</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="mono">C1</td><td>Coherent scenario, justified critical equipment, requirements traced to design <em>and tests</em>, relevant sources used accurately</td>
+      <td><span class="pill pend">3</span></td>
+      <td>Requirements trace to design (D6 §3) but many have <em>no automated test</em>; external maritime sources/citations are not listed in the package (V-31)</td></tr>
+    <tr><td class="mono">C2</td><td><strong>PostgreSQL</strong> schema with relationships and constraints; migrations + seed reproduce it; transactions explained</td>
+      <td><span class="pill pend">3</span></td>
+      <td>Schema is SQLite, not PostgreSQL (rubric wording); no SQL CHECK constraints; upgrade migration's <span class="mono">down()</span> is incomplete (V-05)</td></tr>
+    <tr><td class="mono">C3</td><td>Workflow reliable, triggers correct at boundaries, approval/next-due/stock/dashboard <em>and exports</em> consistent</td>
+      <td><span class="pill pend">3</span></td>
+      <td><strong>Exports do not exist</strong> in the repository — level 4 names them explicitly (V-30); boundary correctness is evidenced by recomputation, not by automated tests</td></tr>
+    <tr><td class="mono">C4</td><td>One reusable skill, two bounded roles, documented read-only MCP <em>or approved equivalent</em>, six substantive honest decision records linking to reviewed code and tests</td>
+      <td><span class="pill pend">3–4</span></td>
+      <td>All structural elements present (6 DRs, 2 roles, skill, MCP/equivalent), but verbatim prompts and access routes are pending (V-21), the skill file is not in the release (V-22), and MCP itself never connected (V-23)</td></tr>
+    <tr><td class="mono">C5</td><td>Clean-checkout reproduction with Docker + PostgreSQL, Cloudflare path, HTTPS, student-ID domain, dependencies/persistence/recovery explained</td>
+      <td><span class="pill pend">3</span></td>
+      <td>Live HTTPS + student-ID domain + Docker config are done; the clean-clone run at a tag has not been executed (V-01/V-02), persistence setting unverified (V-09), no PostgreSQL (V-05 note)</td></tr>
+    <tr><td class="mono">C6</td><td>Roles enforced server-side incl. direct requests, secrets protected, inputs validated, errors safe, attributable actions, least privilege</td>
+      <td><span class="pill pend">2–3</span></td>
+      <td>Server-side gates, validation, audit and secret hygiene are evidenced; level 3 explicitly requires <em>reliable authentication</em>, which does not exist — declared limitation; live 403 capture pending (V-17)</td></tr>
+    <tr><td class="mono">C7</td><td>Repeatable tests <em>mapped to requirements</em> covering normal, boundary, invalid-input and permission cases plus persistence/restore, with expected vs actual</td>
+      <td><span class="pill pend">2</span></td>
+      <td>Only two smoke tests exist; boundary/permission/invalid-input cases are untested (V-19). Mitigating evidence: executed seed verification, executed restore rehearsal, expected-vs-actual recorded for what <em>was</em> run, and an explicit 18-item gap register</td></tr>
+    <tr><td class="mono">C8</td><td>Clear accessible task flows, useful validation feedback, suitable screen sizes, accurate instructions enabling independent completion</td>
+      <td><span class="pill pend">3</span></td>
+      <td>D4 gives complete instructions and the UI has skip-link/focus/ARIA in source, but the keyboard pass and responsive captures are not done (V-15/V-16) and the repository README itself contains no project documentation</td></tr>
+    <tr><td class="mono">C9</td><td>Accurate explanation of architecture, data, logic, security and AI decisions; requirement traced through code, data and tests</td>
+      <td><span class="pill pend">—</span></td>
+      <td>Assessed only through the student's D7 recording and oral answers; no document-based claim is made here</td></tr>
+  </tbody>
+</table>
+
+<div class="gap">
+<b>Audit position.</b> The package does not claim level 4 anywhere. Where a top level names a feature this
+repository does not have (exports, PostgreSQL, authentication), the absence is declared rather than
+re-described. Where evidence exists but has not been executed (screenshots, tag, clean-clone run, keyboard
+pass), the item is in the §6 register instead of being counted as done.
+</div>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section class="pagebreak">
+<h2 id="s5">5 · Secrets, PII and redaction scan</h2>
+
+<h3>5.1 Tracked-source scan (executed 24 December 2026)</h3>
+<pre><span class="c"># key-material patterns across all 79 tracked files</span>
+git ls-files -z | xargs -0 grep -InE \
+ "(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|eyJhbGciOi[A-Za-z0-9_-]{20,})" \
+ | grep -v composer.lock
+<span class="c"># observed: NO OUTPUT — zero matches</span>
+
+git ls-files | grep -E "^\.env$"          <span class="c"># observed: NO OUTPUT — no .env tracked</span>
+git check-ignore -v .env                  <span class="c"># observed: .gitignore:3:.env  .env</span></pre>
+
+<h3>5.2 Results summary</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:50mm">Check</th><th style="width:30mm">Result</th><th style="width:98mm">Detail</th></tr></thead>
+  <tbody>
+    <tr><td>AWS / GitHub / OpenAI-style / private-key / Slack / Google / JWT patterns in tracked files</td><td><span class="pill ok">0 matches</span></td><td>Run over all 79 tracked paths; <span class="mono">composer.lock</span> excluded from the pattern pass (hash-like strings only) and separately reviewed</td></tr>
+    <tr><td><span class="mono">.env</span> tracked or committed</td><td><span class="pill ok">No</span></td><td>Ignored by <span class="mono">.gitignore</span> line 3; only <span class="mono">.env.example</span> is tracked, containing placeholder keys and <span class="mono">CMMS_VESSEL_NAME</span> — no secret values</td></tr>
+    <tr><td>Database files in Git or Docker image</td><td><span class="pill ok">No</span></td><td><span class="mono">.dockerignore</span> excludes local SQLite files; no <span class="mono">.sqlite</span> is tracked</td></tr>
+    <tr><td>E-mail addresses outside <span class="mono">composer.lock</span></td><td><span class="pill ok">Reviewed</span></td><td>Only demo identities: <span class="mono">*.local</span> seed addresses, <span class="mono">hello@example.com</span> (framework), <span class="mono">taylor@laravel.com</span> (framework), and the Git commit identity <span class="mono">aznan@example.local</span> — a reserved example domain, not a real address</td></tr>
+    <tr><td>Personal names in the package</td><td><span class="pill ok">Expected</span></td><td>Student name/ID, lecturer name and seeded persona names appear by design (assessment attribution); no crew, owner or vessel-operator personal data exists because all data is synthetic</td></tr>
+    <tr><td>Passwords / API keys / tokens in the rendered PDFs</td><td><span class="pill ok">0 matches</span></td><td>Text-scan of every generated PDF for the same key-material patterns returned zero hits (§3.2)</td></tr>
+    <tr><td>Screenshot files (potential hidden data)</td><td><span class="pill ok">None exist</span></td><td>No PNG/image files are tracked at <span class="mono">f03b572</span>; nothing to redact — and nothing to submit yet (V-14)</td></tr>
+    <tr><td>Runtime credentials in this document set</td><td><span class="pill ok">None reproduced</span></td><td>No Render dashboard value, <span class="mono">APP_KEY</span>, database password or AI token is printed anywhere in D1–D6; configuration is described by <em>key name only</em></td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Residual items a reviewer should still confirm manually:</strong> (1) the Render environment variable
+values (never visible from the repository — confirm in the dashboard that <span class="mono">APP_DEBUG</span>
+is false and that no secret is pasted into a public field); (2) any screenshot added later must be checked for
+token/session leakage in the URL bar or flash messages before upload (V-14).
+</div>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section class="pagebreak">
+<h2 id="s6">6 · Consolidated open-items register [VERIFY / ADD MANUALLY]</h2>
+
+<p>Every marker of this type found in D1, D2, D4, D5 and D6, consolidated and de-duplicated. "Blocks?"
+indicates whether the item must be resolved before the package is uploaded.</p>
+
+<h3>6.1 Release, repository and consistency</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:12mm">ID</th><th style="width:76mm">Open item</th><th style="width:34mm">Source</th><th style="width:56mm">Blocks?</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">V-01</td><td>Create and push the annotated release tag <span class="mono">v1.0.0</span> on <span class="mono">f03b572</span> (procedure in D2 §10), then record tag + date in D6 §2/§8</td><td>D2 §4, §10 · D6 §2, §8</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-02</td><td>Run the clean-clone reproduction at the tag (clone → composer install → migrate --seed → test) and keep the output</td><td>D2 §10</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-03</td><td>Confirm repository visibility (public/private) and how assessor access is supplied through the approved channel</td><td>D2 §11 · D6 §10</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-04</td><td>Reconcile the vessel name with the lecturer: release displays <em>OSV Apex Endeavour</em>; legacy "Training Vessel Seri Ilmu" remains in the upgrade migration line 19 and <span class="mono">CmmsController.php:90</span> (unused)</td><td>D1 §5.5 · D2 §3 · D6 §2</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-05</td><td>Decide: fix the upgrade migration's <span class="mono">down()</span> before tagging, or declare the partial-rollback limitation — do not claim reversible migrations</td><td>D2 §6, §8</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-06</td><td>Confirm the expected asset-code scheme (brief says A01–A10; repository uses AST-001…AST-010)</td><td>D1 §5.5</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-07</td><td>Note the framework-version conflict: brief says Laravel 11, repository pins <span class="mono">v13.44.1</span> — disclosed in D1 §1; confirm which the assessor expects</td><td>D1 §1</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-31</td><td>List the external maritime sources/standards referenced by the requirements (C1 level 4 "relevant sources accurately")</td><td>D6 §3 · §4.2</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-30</td><td>Confirm whether the assessment requires exports; the repository has none and C3 level 4 names them</td><td>D2 §9 · D1 §9</td><td><span class="pill no">Yes</span></td></tr>
+  </tbody>
+</table>
+
+<h3>6.2 Deployment and hosting</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:12mm">ID</th><th style="width:76mm">Open item</th><th style="width:34mm">Source</th><th style="width:56mm">Blocks?</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">V-08</td><td>Record the Render environment configuration (key names present; <span class="mono">APP_DEBUG=false</span>, <span class="mono">APP_URL</span>, <span class="mono">APP_KEY</span> set) without printing secret values</td><td>D1 §3 · D4 §4.2</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-09</td><td>Confirm whether a Render persistent disk is attached; if not, state that a redeploy resets data to the seeded state</td><td>D4 §4.2 · D6 §8</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-10</td><td>Execute the local Docker build/run commands (D4 §3.3) and capture the output before claiming container reproduction</td><td>D4 §3.3</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-11</td><td>Capture the Render deploy log (migrate → seed → caches → listening) and run one deliberate redeploy/restart test with duration and data-survival result</td><td>D4 §4.2 · D6 §8</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-12</td><td>Record the exact Cloudflare DNS setting (proxied vs DNS-only) from the dashboard; do not claim a Cloudflare <em>Tunnel</em> — none exists in the repository</td><td>D6 §8</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-13</td><td>Record the lecturer-approved availability window for the live URL and the approved end date; note Render free-tier cold-start behaviour (first request 502)</td><td>D1 §2.1 · D2 §11 · D6 §8</td><td><span class="pill no">Yes</span></td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 Evidence captures and manual QA</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:12mm">ID</th><th style="width:76mm">Open item</th><th style="width:34mm">Source</th><th style="width:56mm">Blocks?</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">V-14</td><td>Capture <strong>all</strong> WSL-01…WSL-10 and WEB-01…WEB-10 screenshots (none exist in the repository) and insert them into the placeholder slots in D1 §8, D4 §7 and D5 §2</td><td>D1 §8 · D4 §7 · D5 §2.3</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-15</td><td>Run the dashboard four-table check (headings, row counts, KPI agreement) and date the result; recompute active-work-order count on the day</td><td>D5 §4.1</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-16</td><td>Run the keyboard-only pass (skip link, focus rings, role selector, no keyboard trap) and attach WEB-07</td><td>D5 §4.2</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-17</td><td>Record live status codes: Viewer write → 403 (WEB-08), blank return reason → error, CSRF-less POST → 419</td><td>D1 §4 · D5 §4.3</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-18</td><td>Produce WSL-08 audit/movement queries from a session <em>with activity</em> (fresh seed legitimately returns 0 rows), and complete WSL-09 with a local <span class="mono">php artisan serve</span> 200</td><td>D5 §2.1, §2.3</td><td><span class="pill pend">Advisory</span></td></tr>
+  </tbody>
+</table>
+
+<h3>6.4 Testing and recovery</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:12mm">ID</th><th style="width:76mm">Open item</th><th style="width:34mm">Source</th><th style="width:56mm">Blocks?</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">V-19</td><td>Write the automated tests in the gap register G-01…G-17 (boundary, invalid-input, permission, lifecycle, CSRF) — or accept the declared C7 shortfall</td><td>D5 §8 · D6 §3</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-20</td><td>Boot the application against the <em>restored</em> database file (checklist item 8); optionally repeat the restore against a copy of production data; do not quote RTO/RPO figures that were never timed</td><td>D5 §6, §7</td><td><span class="pill pend">Advisory</span></td></tr>
+  </tbody>
+</table>
+
+<h3>6.5 AI records and provenance (C4)</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:12mm">ID</th><th style="width:76mm">Open item</th><th style="width:34mm">Source</th><th style="width:56mm">Blocks?</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">V-21</td><td>Insert the verbatim prompt excerpts for DR-01…DR-06 from session history and complete each "tool, model, version and access route" field with the actual product/access route</td><td>D6 §4</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-22</td><td>Extract <span class="mono">testing-best-practices</span> from stash commit <span class="mono">899a928</span> and commit it (or formally declare the fallback), record one dated invocation, and confirm the lecturer accepts the MIT upstream skill</td><td>D6 §6</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-23</td><td>MCP: either remediate (<span class="mono">laravel/boost</span> in <span class="mono">require-dev</span> + portable config + one recorded read-only call) or keep the documented "approved equivalent" wording — do not claim a working MCP</td><td>D6 §7 · DR-06</td><td><span class="pill pend">Advisory</span></td></tr>
+  </tbody>
+</table>
+
+<h3>6.6 Charter, costs and declarations</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:12mm">ID</th><th style="width:76mm">Open item</th><th style="width:34mm">Source</th><th style="width:56mm">Blocks?</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">V-24</td><td>Complete the cost-ceiling / institutional-support / AI-cost fields from the provider billing pages and the lecturer's approved ceiling</td><td>D6 §2</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-25</td><td>Confirm the lecturer-approved host and student-identifier hostname requirement against <span class="mono">cmms-s74363.onrender.com</span></td><td>D6 §2</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-26</td><td>Replace the template's indicative week-by-week milestone dates with the lecturer-confirmed dates</td><td>D6 §2</td><td><span class="pill pend">Advisory</span></td></tr>
+    <tr><td class="mono">V-27</td><td>Sign or apply the course-approved electronic declaration (D6 §9.1)</td><td>D6 §9.1</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-28</td><td>Record D7 and insert its link/URL into the evidence manifest</td><td>D6 §9.2 · §1</td><td><span class="pill no">Yes</span></td></tr>
+    <tr><td class="mono">V-29</td><td>Retain the submission receipt and any lecturer-approved arrangements</td><td>D6 §10</td><td><span class="pill no">Yes</span></td></tr>
+  </tbody>
+</table>
+
+<div class="gap">
+<b>Count:</b> 31 consolidated items — <strong>16 marked "Blocks?" (must be resolved before upload)</strong>
+and 15 advisory. Each generated document also carries its own inline markers so a reader never has to leave
+the page to see what is unconfirmed.
+</div>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section class="pagebreak">
+<h2 id="s7">7 · Package file inventory</h2>
+
+<table class="tight fixed">
+  <thead><tr>
+    <th style="width:66mm">File</th><th style="width:16mm">Pages</th><th style="width:22mm">Size (KB)</th>
+    <th style="width:44mm">HTML source</th><th style="width:30mm">Build command</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="mono">submission/S74363_MNA4003_D1_Hosted_System.pdf</td><td>15</td><td>724.7</td><td class="mono">submission/src/D1_Hosted_System.html</td><td rowspan="6" style="vertical-align:middle"><span class="mono">cd submission/src<br>&amp;&amp; python3 render.py</span><br><br>WeasyPrint 70.0 · outputs to <span class="mono">submission/</span></td></tr>
+    <tr><td class="mono">submission/D2_Source_and_Release.pdf</td><td>16</td><td>523.8</td><td class="mono">submission/src/D2_Source_and_Release.html</td></tr>
+    <tr><td class="mono">submission/D4_User_Deployment_Guides.pdf</td><td>17</td><td>675.1</td><td class="mono">submission/src/D4_User_Deployment_Guides.html</td></tr>
+    <tr><td class="mono">submission/D5_Test_and_Recovery_Evidence.pdf</td><td>16</td><td>534.0</td><td class="mono">submission/src/D5_Test_and_Recovery_Evidence.html</td></tr>
+    <tr><td class="mono">submission/D6_Evidence_Templates.pdf</td><td>27</td><td>509.6</td><td class="mono">submission/src/D6_Evidence_Templates.html</td></tr>
+    <tr><td class="mono">submission/SUBMISSION_MANIFEST_D1_D7.pdf</td><td>— (this file)</td><td>—</td><td class="mono">submission/src/SUBMISSION_MANIFEST_D1_D7.html</td></tr>
+    <tr><td class="mono">docs/MNA4003_Report_S74363.md</td><td>—</td><td>—</td><td colspan="2">D3 — student's own report, untracked in Git, not part of this build</td></tr>
+    <tr><td class="mono">submission/src/styles.css</td><td>—</td><td>—</td><td colspan="2">Shared print stylesheet (A4 @page rules, running header/footer, TOC page numbers, table/code/box styles)</td></tr>
+    <tr><td class="mono">submission/src/render.py</td><td>—</td><td>—</td><td colspan="2">Batch renderer: HTML → PDF with page-count reporting</td></tr>
+  </tbody>
+</table>
+
+<p class="small">Page counts and sizes were read from the files on disk after rendering. D3 and D7 are not
+build outputs of this package.</p>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section class="pagebreak">
+<h2 id="s8">8 · Copy-pasteable verification commands</h2>
+
+<h3>8.1 Prove the release identity</h3>
+<pre>cd /home/aznan/laravel/CMMS_S74363
+git show -s --format=fuller f03b572
+git rev-parse main origin/main origin/dev   <span class="c"># must all print f03b572dd570f26f0199fe13c2205cc239f1a3ec</span>
+git tag -l                                  <span class="c"># empty until V-01 is done</span>
+git status --short --branch</pre>
+
+<h3>8.2 Inventory the release</h3>
+<pre>git ls-files | wc -l                        <span class="c"># 79</span>
+php artisan route:list --except-vendor       <span class="c"># 5 application routes</span>
+ls -1 database/migrations/ | wc -l           <span class="c"># 8</span></pre>
+
+<h3>8.3 Run the tests</h3>
+<pre>php artisan test
+<span class="c"># observed 24 Dec 2026: tests 2, passed 2, assertions 2 (1020 ms; repeat 1141 ms)</span>
+grep -rn "function test_" tests/</pre>
+
+<h3>8.4 Reproduce schema and data on an isolated database</h3>
+<pre>rm -f /tmp/opencode/seedtest.sqlite &amp;&amp; touch /tmp/opencode/seedtest.sqlite
+DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/seedtest.sqlite \
+  php artisan migrate:fresh --seed --force
+php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite");
+  foreach(["users","assets","maintenance_plans","work_orders","spare_items"] as $t)
+    echo str_pad($t,20).": ".$p-&gt;query("SELECT COUNT(*) FROM $t").PHP_EOL;'
+<span class="c"># observed: 4 / 10 / 8 / 6 / 6</span></pre>
+
+<h3>8.5 Secret scan (reproduces §5.1)</h3>
+<pre>git ls-files -z | xargs -0 grep -InE \
+ "(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|eyJhbGciOi[A-Za-z0-9_-]{20,})" \
+ | grep -v composer.lock
+<span class="c"># observed: no output</span>
+git check-ignore -v .env                    <span class="c"># .gitignore:3:.env  .env</span></pre>
+
+<h3>8.6 Cross-document consistency scan (reproduces §3)</h3>
+<pre>cd submission &amp;&amp; python3 - <<'PY'
+import pymupdf, glob, re
+need = ["f03b572dd570f26f0199fe13c2205cc239f1a3ec","S74363","Muhammad Aznan Bin Osman",
+        "24 December 2026","cmms-s74363.onrender.com","aznann64/CMMS_S74363",
+        "FE-MNA4003-S12026-2027","Dr. Anuar Abu Bakar","[VERIFY / ADD MANUALLY]"]
+sec = re.compile(r"AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY")
+for f in sorted(glob.glob("*.pdf")):
+    t = "\n".join(p.get_text() for p in pymupdf.open(f))
+    print(f, "missing:", [s for s in need if s not in t], "secrets:", len(sec.findall(t)))
+PY</pre>
+
+<h3>8.7 Live service checks</h3>
+<pre>curl -sS -o /dev/null -w "HTTP:%{http_code} bytes:%{size_download}\n" --max-time 25 https://cmms-s74363.onrender.com/
+curl -sSI --max-time 25 https://cmms-s74363.onrender.com/ | head -12
+curl -sS --max-time 25 https://cmms-s74363.onrender.com/ | grep -o "&lt;title&gt;[^&lt;]*&lt;/title&gt;"
+<span class="c"># observed 24 Dec 2026: first request 502 (cold start), then 200 ×4, 55,185 bytes,
+# title: Ship CMMS — OSV Apex Endeavour, server: cloudflare, x-render-origin-server: Render</span></pre>
+
+<h3>8.8 Rebuild this package</h3>
+<pre>cd /home/aznan/laravel/CMMS_S74363/submission/src
+python3 render.py            <span class="c"># renders every HTML source to PDF in submission/</span>
+python3 render.py D1         <span class="c"># renders one document by name fragment</span></pre>
+
+<div class="footer-note">
+SUBMISSION MANIFEST D1–D7 · Muhammad Aznan Bin Osman (S74363) · MNA4003 Semester I 2026/2027 ·
+Rubric C1–C9 · Release <span class="mono">f03b572</span> · 24 December 2026 ·
+All data synthetic; no secrets reproduced.
+</div>
+</section>
+
+</body>
+</html>

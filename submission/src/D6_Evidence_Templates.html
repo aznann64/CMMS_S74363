@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D6 — Evidence Templates</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="kicker">MNA4003 Individual Final Project · Semester I, Session 2026/2027</p>
+    <h1>D6 — Evidence Templates</h1>
+    <h2>Completed student evidence forms: charter, requirements, AI decisions, agent roles, skills, MCP, recovery, declaration</h2>
+  </div>
+  <div class="cover-body">
+    <table class="meta">
+      <tr><td>Student</td><td>Muhammad Aznan Bin Osman — <strong>S74363</strong></td></tr>
+      <tr><td>Course / Lecturer</td><td>MNA4003 · Dr. Anuar Abu Bakar · UMT Faculty of Ocean Engineering Technology</td></tr>
+      <tr><td>Assessment reference</td><td>FE-MNA4003-S12026-2027 (Individual Final Project)</td></tr>
+      <tr><td>Deliverable</td><td>D6 — AI and provenance records</td></tr>
+      <tr><td>Rubric criterion</td><td><strong>C4</strong> AI workflow and development judgement (10)</td></tr>
+      <tr><td>Document date</td><td>24 December 2026</td></tr>
+      <tr><td>Repository</td><td class="mono">git@github.com:aznann64/CMMS_S74363.git</td></tr>
+      <tr><td>Frozen release</td><td class="mono">main @ f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+      <tr><td>Forms source</td><td class="mono">docs/FE-MNA4003-S12026-2027_Student_Templates.docx</td></tr>
+    </table>
+
+    <h3>Source grounding statement</h3>
+    <p class="small">Every form below is populated from the actual repository at
+    <span class="mono">f03b572</span>, from Git metadata, from commands executed on 24 December 2026, and from
+    the student's own completed technical report (<span class="mono">docs/MNA4003_Report_S74363.md</span>).
+    Fields whose underlying fact could not be confirmed are marked
+    <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>
+    instead of being filled with an invented value. Per the template's own instruction, any AI model version
+    that the provider does not disclose is recorded as <strong>"not exposed by the provider"</strong>.
+    No password, API key, token or secret value appears in any form.</p>
+
+    <h3>Exclusions</h3>
+    <p class="small">D3 (technical report) is the student's own completed artefact. D7 (video/recording) is
+    recorded separately by the student for C9. Neither is regenerated here.</p>
+  </div>
+  <div class="cover-foot">
+    Generated 24 December 2026 · Print-ready A4 · All data synthetic · No secrets reproduced.
+  </div>
+</section>
+
+<!-- ============================ TOC ============================ -->
+<section class="toc pagebreak">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#s1">1 · How these forms were completed</a></li>
+    <li><a href="#s2">2 · Project charter</a></li>
+    <li><a href="#s3">3 · Requirement and test records (REQ-01 … REQ-08)</a></li>
+    <li><a href="#s4">4 · AI decision records (DR-01 … DR-06)</a></li>
+    <li><a href="#s5">5 · Bounded agent role cards (Role A, Role B)</a></li>
+    <li><a href="#s6">6 · Reusable skill record</a></li>
+    <li><a href="#s7">7 · MCP connection record</a></li>
+    <li><a href="#s8">8 · Deployment recovery and risk record</a></li>
+    <li><a href="#s9">9 · Final declaration and evidence manifest</a></li>
+    <li><a href="#s10">10 · Final review checklist</a></li>
+  </ul>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="pagebreak">
+<h2 id="s1">1 · How these forms were completed</h2>
+<table class="kv">
+  <tr><td>Forms covered</td><td>All seven form types in <span class="mono">FE-MNA4003-S12026-2027_Student_Templates.docx</span>: Project charter · Requirement and test record · AI decision record · Bounded agent role card · Reusable skill record · MCP connection record · Deployment recovery and risk record · Final declaration and evidence manifest</td></tr>
+  <tr><td>Duplication rule applied</td><td>The template states "Duplicate this record for at least six substantive development episodes" — six AI decision records are provided (DR-01 … DR-06). Requirement records are duplicated per significant requirement (8 provided).</td></tr>
+  <tr><td>Evidence convention</td><td><span class="pill ok">Verified</span> = confirmed by a command run on 24 Dec 2026 or by reading source at <span class="mono">f03b572</span> · <span class="pill pend">Pending</span> = procedure documented but not executed · <span class="pill no">Not implemented</span> = absent from the repository and declared as a deviation</td></tr>
+  <tr><td>Guidance-text handling</td><td>All template guidance text has been replaced with actual project content; illustrative examples supplied by the template (e.g. the Viewer-cannot-close example, the AND/OR dual-trigger example) were <em>not</em> adopted as if they had occurred — they are marked as template examples where relevant.</td></tr>
+  <tr><td>Confidentiality rule applied</td><td>The template instructs: "Keep passwords, API keys and real vessel or crew data out of these forms." No credential value, token or key appears anywhere in this document.</td></tr>
+</table>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section class="pagebreak">
+<h2 id="s2">2 · Project charter</h2>
+
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field (as in template)</th><th>Completed entry</th></tr>
+
+    <tr><td><strong>Student name and ID</strong></td><td>Muhammad Aznan Bin Osman — S74363</td></tr>
+
+    <tr><td><strong>Project and fictional vessel name</strong></td><td>
+      <strong>Ship CMMS</strong> — a computerized maintenance management system for a single fictional
+      offshore support vessel.<br>
+      <em>Display name in the released build:</em> <strong>OSV Apex Endeavour</strong>
+      (<span class="mono">config/cmms.php</span>, <span class="mono">.env.example → CMMS_VESSEL_NAME</span>,
+      both Blade views, seeded <span class="mono">vessel_name</span> column; confirmed by the live page title
+      on 24 Dec 2026).<br>
+      <em>Legacy name still present in two dead code sites:</em> "Training Vessel Seri Ilmu" — column default
+      in <span class="mono">2026_12_13_124416_upgrade_cmms_schema_for_mna400.php</span> line 19 and the unused
+      <span class="mono">'vesselName'</span> variable in <span class="mono">CmmsController.php</span> line 90.<br>
+      <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>
+      Confirm with the lecturer which name the submission should carry and reconcile the two dead sites
+      (cross-reference D1 §5.5).
+    </td></tr>
+
+    <tr><td><strong>Selected ship systems and maintenance problem</strong></td><td>
+      <strong>Systems (10 assets, 8 systems):</strong> Propulsion (AST-001/002 main engines), Transmission
+      (AST-003/004 gearboxes), Electrical power (AST-005 generator set), Bilge (AST-006), Fire main
+      (AST-007), Steering (AST-008), Cooling (AST-009), Compressed air (AST-010).<br>
+      <strong>Problem:</strong> planned maintenance is tracked informally across systems with no single source
+      of truth for due status, no role-based control over who may start, approve or close a job, and no
+      auditable history of completion, approval or spare-part use. This CMMS provides one trustworthy record
+      of assets, maintenance plans, due calculations, the work-order lifecycle, spare movements and audit
+      events.<br>
+      <span class="pill ok">Verified</span> asset list and problem framing from
+      <span class="mono">database/seeders/VesselCmmsSeeder.php</span> lines 27–39 and the D3 report.
+    </td></tr>
+
+    <tr><td><strong>Primary users and the problem each user must solve</strong></td><td>
+      <table class="tight" style="margin:1mm 0 0 0">
+        <thead><tr><th style="width:34mm">User (seeded persona)</th><th style="width:30mm">Role</th><th>Problem solved / need</th></tr></thead>
+        <tbody>
+          <tr><td>Chief Eng. Harith</td><td>Chief Engineer</td><td>Manage plans and assignments, review completion evidence, return or close work, view history. Needs assurance that plan baselines advance <em>only</em> on approved closure and that every approval is attributable.</td></tr>
+          <tr><td>Tech. Danish</td><td>Technician</td><td>Read assigned work, record progress, submit completion and permitted spare usage. Needs a clear view of due work and a simple way to capture evidence without being able to approve his own job.</td></tr>
+          <tr><td>Viewer Amir</td><td>Viewer</td><td>Read authorised screens and reports only. Needs reliable status visibility with no ability to change records.</td></tr>
+          <tr><td>Test User</td><td>Viewer</td><td>Test/demo account created by <span class="mono">DatabaseSeeder</span>; not a real identity.</td></tr>
+        </tbody>
+      </table>
+      <span class="pill ok">Verified</span> — role gates at <span class="mono">CmmsController.php</span> lines 103, 172, 181, 195, 205, 248.
+    </td></tr>
+
+    <tr><td><strong>Scope and exclusions</strong></td><td>
+      <strong>In scope:</strong> one vessel; 10 assets; 8 maintenance plans (3 calendar, 3 running-hour, 2
+      dual-trigger); 6 seed work orders across Open / In progress / Submitted / Closed; 6 spare items
+      including one at minimum stock and one below; 3 server-enforced roles; SQLite schema with 8 migrations
+      and an idempotent seed script; due rules (calendar / hours / dual <strong>OR</strong>, equality = due);
+      transactional closure that advances plan baselines; audit events; Docker local execution; Render
+      single-service publication; an executed isolated backup-and-restore rehearsal (D5 §6).<br>
+      <strong>Exclusions:</strong> real vessel, crew or manufacturer data; manufacturer- or class-approved
+      intervals; predictive maintenance or condition monitoring; offline operation; multi-vessel fleet;
+      production ship use; authentication/login; PostgreSQL; Cloudflare Tunnel; exports; optional AI beyond
+      review; fabricated serial numbers or approvals.<br>
+      <span class="pill ok">Verified</span> against <span class="mono">git ls-files</span> (no PostgreSQL,
+      Tunnel, export or auth code present) and the executed migration run.
+    </td></tr>
+
+    <tr><td><strong>Chosen framework and reason</strong></td><td>
+      <strong>Laravel (PHP) with SQLite.</strong> Reason: built-in server-side authorisation primitives,
+      migrations and seeding, database transactions and row locks, and a single coherent MVC application that
+      is easier to explain and verify. The <span class="mono">Dockerfile</span> + <span class="mono">docker/start.sh</span>
+      pair supports reproducible execution in a single container.<br>
+      <em>Version note:</em> the repository pins <span class="mono">laravel/framework v13.44.1</span>
+      (<span class="mono">composer.lock</span>; <span class="mono">php artisan --version</span> on 24 Dec 2026),
+      not Laravel 11. <span class="pill ok">Verified</span> — see D1 §1 consistency finding.<br>
+      <em>Deviation:</em> the course rubric's C2/C5 descriptors assume PostgreSQL; this release uses SQLite.
+      Declared as a deviation, not restated as PostgreSQL.
+    </td></tr>
+
+    <tr><td><strong>Chatbot and coding harness with access route</strong></td><td>
+      <table class="tight" style="margin:1mm 0 0 0">
+        <thead><tr><th style="width:34mm">Tool</th><th style="width:52mm">Role in this project</th><th>Model / version and access route</th></tr></thead>
+        <tbody>
+          <tr><td>Chatbot (requirement drafting, explanation, code review)</td><td>Drafting requirement wording, explaining Laravel behaviour, reviewing diffs before commit</td><td><strong>Model version: not exposed by the provider.</strong> Access route: <span class="mono">[VERIFY / ADD MANUALLY]</span> record the exact product and access route (subscription or API) from your own account history.</td></tr>
+          <tr><td>Coding harness — <strong>OpenCode</strong></td><td>Repository inspection and edits, project instructions (<span class="mono">AGENTS.md</span>, <span class="mono">CLAUDE.md</span>), skills, MCP configuration, running tests and Git</td><td>Version: OpenCode CLI run locally in WSL2. <strong>Model version: not exposed by the provider.</strong> Access route: <span class="mono">[VERIFY / ADD MANUALLY]</span> record subscription or API. The D3 report records one observed display string for a session on 20 Dec 2026 (<span class="mono">opencode/deepseek-v4.1-flash-free</span>) — retain that as the session record rather than a general claim.</td></tr>
+          <tr><td>Laravel Boost (agent tooling)</td><td>MCP server + skills for Laravel guidance</td><td>Stale local install: <span class="mono">laravel/boost v2.11.2</span>, <span class="mono">laravel/mcp v1.4.0</span> (from <span class="mono">vendor/composer/installed.json</span>); <strong>not</strong> in the release <span class="mono">composer.json</span> — see §7.</td></tr>
+        </tbody>
+      </table>
+      <strong>Expected cost and usage limit:</strong> <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span> — state your subscription or API cost and usage limit from the provider's billing page. The D3 report records evidenced direct spend as USD 0 on local open-source tooling, with Render/AI plan costs pending confirmation; do not quote a figure you cannot evidence.
+    </td></tr>
+
+    <tr><td><strong>Approved host and student ID hostname</strong></td><td>
+      <strong>Host:</strong> Render single web service running the application and SQLite in one container
+      (<span class="mono">Dockerfile</span> → <span class="mono">docker/start.sh</span>).<br>
+      <strong>Publication:</strong> the hostname resolves through Cloudflare to the Render origin
+      (<span class="mono">server: cloudflare</span>, <span class="mono">x-render-origin-server: Render</span>,
+      observed 24 Dec 2026). No Cloudflare <em>Tunnel</em> configuration exists in the repository.<br>
+      <strong>Hostname:</strong> <span class="mono">https://cmms-s74363.onrender.com/</span> — incorporates the
+      student identifier <span class="mono">s74363</span>. Verified reachable (HTTP 200 after a cold-start
+      502) on 24 Dec 2026.<br>
+      <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>
+      Confirm with the lecturer whether this satisfies the "student identifier domain" requirement, and record
+      the lecturer-approved host/hostname if a different one is mandated.
+    </td></tr>
+
+    <tr><td><strong>Cost ceiling and institutional support</strong></td><td>
+      <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>
+      <strong>This field cannot be completed from the repository.</strong> Enter: (a) the lecturer-approved
+      spending ceiling in MYR covering hosting, domain, database and AI usage; (b) the provider limits or
+      alerts enabled; (c) any lecturer-provided host or managed subdomain; (d) the course-approved fallback
+      for blocked tools. The D3 report records evidenced direct spend of USD 0 on local open-source tooling
+      with Render plan/disk and AI usage costs still to be confirmed — carry that forward only if it remains
+      accurate at submission time.
+    </td></tr>
+
+    <tr><td><strong>Milestone dates and final release reference</strong></td><td>
+      <table class="tight" style="margin:1mm 0 0 0">
+        <thead><tr><th style="width:24mm">Milestone</th><th style="width:40mm">Evidenced date / artefact</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline commit</td><td class="mono">3283da4 — 2026-12-15</td><td><span class="mono">git log</span></td></tr>
+          <tr><td>Schema, seed data and roles in place</td><td>Commits <span class="mono">2cf12a5</span> … <span class="mono">51452ea</span> — 2026-12-20</td><td><span class="mono">git log --shortstat</span></td></tr>
+          <tr><td>Deployment config (Dockerfile, start.sh)</td><td class="mono">1f32ab4, 51452ea — 2026-12-20</td><td><span class="mono">git log</span></td></tr>
+          <tr><td>Interface theme</td><td class="mono">3facfd7 — 2026-12-20</td><td><span class="mono">git log</span></td></tr>
+          <tr><td><strong>Final release</strong></td><td>Tag <strong>v1.0.0 — not yet created</strong> · commit <span class="mono">f03b572dd570f26f0199fe13c2205cc239f1a3ec</span> (2026-12-20) · deployed to <span class="mono">https://cmms-s74363.onrender.com/</span></td><td><span class="mono">git tag -l</span> returns empty on 24 Dec 2026 — <span class="mono">[VERIFY / ADD MANUALLY]</span> create the tag per D2 §10 and record the date</td></tr>
+          <tr><td>Assessment submission date</td><td>24 December 2026</td><td>This package</td></tr>
+        </tbody>
+      </table>
+      Week-by-week dates from the template remain <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span> — the template marks them "indicative; confirmed dates to be set by the lecturer".
+    </td></tr>
+
+    <tr><td><strong>Declaration</strong></td><td>
+      "My project uses synthetic demonstration data. I will identify invented maintenance intervals. I will
+      explain and verify the implementation I submit." — <span class="pill ok">Accepted</span>. The invented
+      intervals (14/30 days; 200/250/300 running hours) and invented hour-meter readings are identified in
+      D1 §7 and D3; none is manufacturer- or class-approved.
+    </td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section class="pagebreak">
+<h2 id="s3">3 · Requirement and test records</h2>
+<p>One record per significant requirement, each linked to an identifier used across the report, the tests and
+the final manifest. Where no automated test exists, the record says so explicitly rather than implying one.</p>
+
+<!-- REQ-01 -->
+<h3>REQ-01 — Calendar due rule with inclusive boundary</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-01 · Calendar due (inclusive)</td></tr>
+    <tr><td>User role and user need</td><td>Chief Engineer / Technician — must see every plan whose service date has been reached, including one falling exactly today</td></tr>
+    <tr><td>Required behaviour</td><td>A calendar-trigger plan is marked <em>Due / Action Needed</em> when <span class="mono">today &gt;= next_due_date</span>, otherwise <em>Scheduled</em>. Dates use <span class="mono">Asia/Kuala_Lumpur</span>.</td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td>Boundary: <span class="mono">next_due_date = today</span> must be <strong>due</strong>; <span class="mono">next_due_date = today + 1</span> must be <strong>scheduled</strong>. Seed examples: MP-001 (2026-12-01) due, MP-002 (2026-12-10) due, MP-003 (2026-12-25) scheduled as at 2026-12-24.</td></tr>
+    <tr><td>Maritime basis or source</td><td>Planned-maintenance practice: calendar-based scheduled machinery surveys; the specific intervals here are <strong>invented for training</strong> and are not class-approved</td></tr>
+    <tr><td>Design or database element</td><td><span class="mono">maintenance_plans.trigger_type = 'calendar'</span>, <span class="mono">interval_days</span>, <span class="mono">next_due_date</span>, <span class="mono">last_completed_date</span></td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">app/Http/Controllers/CmmsController.php line 49 · migration 2026_11_26_064404 · f03b572</td></tr>
+    <tr><td>Test ID and test setup</td><td class="mono">G-01 (D5 §8) — NOT WRITTEN</td><br>Interim check executed24 Dec 2026: PHP re-implementation of line 49 against an isolated seeded database for 2026-12-24</td></tr>
+    <tr><td>Expected result</td><td>MP-001 DUE, MP-002 DUE, MP-003 Scheduled</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill ok">As expected</span> — recomputation returned <span class="mono">MP-001 DUE / MP-002 DUE / MP-003 sched</span> (D5 §3.3). <strong>Not</strong> an application-level test.</td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D5 §3.3; retest by writing G-01 and running <span class="mono">php artisan test</span></td></tr>
+  </tbody>
+</table>
+
+<!-- REQ-02 -->
+<h3>REQ-02 — Running-hour due rule at the equality boundary</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-02 · Running-hour due (equality)</td></tr>
+    <tr><td>User role and user need</td><td>Technician — knows when an hour-metered asset has reached its service target</td></tr>
+    <tr><td>Required behaviour</td><td>Due when <span class="mono">current_hours &gt;= last_completed_hours + interval_hours</span>; false when any term is null</td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td>MP-004: 2180.0 ≥ 1930 + 250 = 2180.0 → <strong>due</strong> (equality). MP-005: 1890 &lt; 1600 + 300 = 1900 → scheduled. MP-006: 640 &lt; 650 → scheduled.</td></tr>
+    <tr><td>Maritime basis or source</td><td>Running-hour servicing of engines/pumps; interval values invented for training</td></tr>
+    <tr><td>Design or database element</td><td><span class="mono">assets.current_hours</span>, <span class="mono">maintenance_plans.interval_hours</span>, <span class="mono">last_completed_hours</span>, <span class="mono">trigger_type='running_hour'</span></td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">CmmsController.php lines 51–58 · f03b572</td></tr>
+    <tr><td>Test ID and test setup</td><td class="mono">G-02 — NOT WRITTEN</td><br>Interim: recomputation for 2026-12-24 on isolated seeded data</td></tr>
+    <tr><td>Expected result</td><td>MP-004 DUE; MP-005 Scheduled; MP-006 Scheduled</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill ok">As expected</span> (D5 §3.3). No application-level test.</td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D5 §3.3 · D1 §5.3</td></tr>
+  </tbody>
+</table>
+
+<!-- REQ-03 -->
+<h3>REQ-03 — Dual trigger uses OR, not AND</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-03 · Dual trigger (OR)</td></tr>
+    <tr><td>User role and user need</td><td>Chief Engineer — a plan must become due if <em>either</em> the date or the hours target is reached</td></tr>
+    <tr><td>Required behaviour</td><td><span class="mono">'dual' =&gt; ($calDue || $hoursDue)</span></td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td>Calendar leg true + hours leg false → due; hours leg true + calendar leg false → due; both false → scheduled. Seed examples: MP-007 both true (due); MP-008 both false (scheduled).</td></tr>
+    <tr><td>Maritime basis or source</td><td>Time-and-usage based servicing, standard planned-maintenance concept; the AND variant was explicitly rejected</td></tr>
+    <tr><td>Design or database element</td><td><span class="mono">maintenance_plans.trigger_type = 'dual'</span></td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">CmmsController.php lines 60–65 · f03b572</td></tr>
+    <tr><td>Test ID and test setup</td><td class="mono">G-03 — NOT WRITTEN</td><br>Interim recomputation for 2026-12-24</td></tr>
+    <tr><td>Expected result</td><td>MP-007 DUE, MP-008 Scheduled</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill ok">As expected</span> (D5 §3.3). No application-level test.</td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D5 §3.3 · decision record DR-03</td></tr>
+  </tbody>
+</table>
+
+<!-- REQ-04 -->
+<h3>REQ-04 — Role-gated work-order actions (server-side)</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-04 · Server-side role enforcement</td></tr>
+    <tr><td>User role and user need</td><td>All roles — a Viewer must not be able to change any record, even by sending a request directly</td></tr>
+    <tr><td>Required behaviour</td><td>Every write route checks the session role on the server and aborts with HTTP 403 when the role is not permitted. Return and close are Chief Engineer only.</td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td>Viewer + any write route → 403 and <strong>no row changed</strong>. Technician + return/close → 403. Chief Engineer + all six actions → allowed subject to state guards.</td></tr>
+    <tr><td>Maritime basis or source</td><td>Engine-room responsibility split: only the Chief Engineer approves and closes planned work</td></tr>
+    <tr><td>Design or database element</td><td>Session key <span class="mono">cmms_role</span>; <span class="mono">authorizeRole()</span> helper; no database column is consulted for authorisation</td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">CmmsController.php lines 11–29 (currentActor, authorizeRole) and 103, 172, 181, 195, 205, 248 · f03b572</td></tr>
+    <tr><td>Test ID and test setup</td><td class="mono">G-07, G-08 (D5 §8) — NOT WRITTEN</td><br>Manual: select Viewer, attempt a write, record the status code</td></tr>
+    <tr><td>Expected result</td><td>HTTP 403 with message <span class="mono">"Unauthorized action for role: Viewer"</span>; database unchanged</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill pend">Source-verified only</span> — the 403 path is present in source and was not exercised over HTTP during this session. <span class="mono">[VERIFY / ADD MANUALLY]</span> capture WEB-08.</td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D1 §4 · D5 §5 · screenshot WEB-08</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Template example not adopted.</strong> The template's illustrative record ("A Viewer cannot close a
+work order… record your own implementation and observed result") is an <em>example only</em>. REQ-04 records
+this project's own implementation and its actual, still-pending observation; the example was not copied as
+though it were a performed test.
+</div>
+
+<!-- REQ-05 -->
+<h3>REQ-05 — Duplicate active work order per plan is rejected</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-05 · One active work order per plan</td></tr>
+    <tr><td>User role and user need</td><td>Chief Engineer / Technician — avoids duplicate jobs for the same plan</td></tr>
+    <tr><td>Required behaviour</td><td>Inside a transaction, lock the plan row; if a work order for that plan is already Open, In progress or Submitted, refuse creation with an error message</td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td>Existing status Closed → a new order <em>is</em> allowed. Existing status Open / In progress / Submitted → refused with <span class="mono">"Active work order already exists for plan {code}."</span></td></tr>
+    <tr><td>Maritime basis or source</td><td>Job-control discipline: one open job card per planned task</td></tr>
+    <tr><td>Design or database element</td><td>No unique constraint in SQL — enforced by the locked existence check; <span class="mono">work_orders.maintenance_plan_id</span></td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">CmmsController.php lines 111–121 · f03b572</td></tr>
+    <tr><td>Test ID and test setup</td><td class="mono">G-12 — NOT WRITTEN</td></tr>
+    <tr><td>Expected result</td><td>Second create refused; row count unchanged</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill pend">Not executed</span> — code path verified by inspection only. <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D5 §4.3 check 4 · worked example 5 in D4 §2.8</td></tr>
+  </tbody>
+</table>
+
+<!-- REQ-06 -->
+<h3>REQ-06 — Spare stock cannot go negative</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-06 · Stock sufficiency guard</td></tr>
+    <tr><td>User role and user need</td><td>Technician — issuing a part must never oversell the store</td></tr>
+    <tr><td>Required behaviour</td><td>Lock the stock row, compare quantity against stock, refuse with an informative message, otherwise decrement, write a negative movement and an audit entry atomically</td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td>Quantity &gt; stock → refused, stock unchanged. Quantity = stock → allowed, stock 0. Quantity &lt; 1 → validation error. Seed boundary parts: SPR-003 (2/2), SPR-005 (1/2).</td></tr>
+    <tr><td>Maritime basis or source</td><td>Store-keeping control over spares consumption</td></tr>
+    <tr><td>Design or database element</td><td><span class="mono">spare_items.quantity_in_stock</span>, <span class="mono">minimum_stock</span>, <span class="mono">spare_movements.quantity_delta</span> (negative for issues)</td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">CmmsController.php lines 246–293 · f03b572</td></tr>
+    <tr><td>Test ID and test setup</td><td class="mono">G-13, G-14, G-15 — NOT WRITTEN</td></tr>
+    <tr><td>Expected result</td><td>Over-issue refused with <span class="mono">"Insufficient stock for {part} (Available: {n} {unit})."</span> and no partial write</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill pend">Source-verified only</span> — guard, lock and atomic writes confirmed by inspection; no automated or live test executed. <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D5 §5 · worked example 6 in D4 §2.8 · screenshot WEB-04</td></tr>
+  </tbody>
+</table>
+
+<!-- REQ-07 -->
+<h3>REQ-07 — Closure is attributed and advances the plan baseline</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-07 · Approved closure advances next due</td></tr>
+    <tr><td>User role and user need</td><td>Chief Engineer — only approved work may move the plan forward, and the approval must be attributable</td></tr>
+    <tr><td>Required behaviour</td><td>Close only from Submitted, only as Chief Engineer; stamp <span class="mono">approved_by</span>/<span class="mono">approved_at</span>; set <span class="mono">next_due_date = actual_completed_date + interval_days</span>, <span class="mono">last_completed_date = actual_completed_date</span>, and <span class="mono">last_completed_hours = actual_completed_hours ?? existing</span>; write a <span class="mono">WO_CLOSE</span> audit row</td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td>Closing without actual hours must <em>not</em> blank the hour baseline (documented risk: the running-hour next-due may then be stale). Back-dated completion dates move next-due accordingly.</td></tr>
+    <tr><td>Maritime basis or source</td><td>Defect/ job closure by the responsible engineer, after which the next interval starts</td></tr>
+    <tr><td>Design or database element</td><td><span class="mono">work_orders.approved_by, approved_at, actual_completed_date, actual_completed_hours</span>; <span class="mono">maintenance_plans.last_completed_*, next_due_date</span></td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">CmmsController.php lines 204–243 · f03b572</td></tr>
+    <tr><td>Test ID and test setup</td><td class="mono">G-10, G-11 — NOT WRITTEN</td></tr>
+    <tr><td>Expected result</td><td>Plan's <span class="mono">next_due_date</span> equals completion date + interval; approver recorded</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill pend">Not executed</span> — mutation test pending; must run on a local copy (D5 §4.3 check 3). <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D5 §4.3 · screenshot WEB-10</td></tr>
+  </tbody>
+</table>
+
+<!-- REQ-08 -->
+<h3>REQ-08 — Reproducible, secret-free release</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Requirement ID and short name</td><td class="mono">REQ-08 · Clean reproduction without secrets</td></tr>
+    <tr><td>User role and user need</td><td>Assessor — must be able to obtain the source, install, migrate, seed and test without any private credential</td></tr>
+    <tr><td>Required behaviour</td><td>A clean clone at the frozen commit installs from the lock file, creates its own database and key, migrates and seeds deterministically, and contains no secret material</td></tr>
+    <tr><td>Acceptance condition and boundary values</td><td><span class="mono">git ls-files</span> contains no <span class="mono">.env</span>; secret-pattern scan returns no matches; <span class="mono">migrate:fresh --seed</span> yields the documented counts</td></tr>
+    <tr><td>Maritime basis or source</td><td>Not applicable — assessment reproducibility requirement</td></tr>
+    <tr><td>Design or database element</td><td><span class="mono">.gitignore</span>, <span class="mono">.dockerignore</span>, <span class="mono">.env.example</span>, <span class="mono">composer.lock</span>, <span class="mono">Dockerfile</span></td></tr>
+    <tr><td>Implementation file or commit</td><td class="mono">f03b572 (release) · full history in D2 §3</td></tr>
+    <tr><td>Test ID and test setup</td><td>Executed 24 Dec 2026: tracked-file inventory, secret-pattern scan, clean migrate+seed on an isolated file</td></tr>
+    <tr><td>Expected result</td><td>79 tracked files; no secret matches; counts users 4 / assets 10 / plans 8 / WOs 6 / spares 6</td></tr>
+    <tr><td>Observed result and pass or fail</td><td><span class="pill ok">PASS</span> — all three observed as expected (D1 §1, D2 §1, D5 §9.3). Clean-clone run and tag creation still pending (D2 §10).</td></tr>
+    <tr><td>Evidence path and retest reference</td><td>D2 §10 · D5 §9.3 · SUBMISSION_MANIFEST §5</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section class="pagebreak">
+<h2 id="s4">4 · AI decision records</h2>
+<p>Six substantive development episodes, one record each, as required by the template and rubric C4.
+Records are reconstructed from commits, local repository state and the student's technical report; fields
+that require the original chat transcript are marked pending rather than paraphrased as if quoted.</p>
+
+<!-- DR-01 -->
+<h3>DR-01 — Scope and foundation</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Record ID and date</td><td class="mono">DR-01 · development phase 2026-12-15 → 2026-12-20</td></tr>
+    <tr><td>Tool, model, version and access route</td><td>Chatbot + OpenCode coding harness (local, WSL2). <strong>Model version: not exposed by the provider.</strong> Access route <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Purpose and relevant requirement</td><td>Establish the project scope and the initial application skeleton — supports C1 (maritime scenario) and C3 (core workflow)</td></tr>
+    <tr><td>Prompt excerpt and context provided</td><td>Context given: build a ship CMMS demonstrating planning and work-order control for a single training vessel. <span class="pill pend">Verbatim prompt text</span> <span class="mono">[VERIFY / ADD MANUALLY — retrieve from session log]</span></td></tr>
+    <tr><td>AI proposal or output summary</td><td>Laravel application with Blade views and SQLite; synthetic vessel; three-role dashboard; migrations and a seed script producing assets, plans, work orders and spares</td></tr>
+    <tr><td>Accepted, modified or rejected with reason</td><td><strong>Accepted</strong> for the single-vessel teaching prototype. <strong>Rejected:</strong> telemetry integration, purchasing, class/statutory workflows — out of scope and impossible to evidence honestly in one project</td></tr>
+    <tr><td>Your changes and technical explanation</td><td>Implemented the schema, controller and views; kept every domain table in one SQLite database so the whole data model can be explained in a single pass</td></tr>
+    <tr><td>Files, commit and evidence links</td><td class="mono">3283da4</td> (71 files, +11,854) — initial commit; later shaped by <span class="mono">1f32ab4, 51452ea, 3facfd7, f03b572</span></td></tr>
+    <tr><td>Validation method, test ID and observed result</td><td>Seeded counts re-verified 24 Dec 2026: assets 10, plans 8, work orders 6, spares 6 (D5 §3.1) — <span class="pill ok">matches design</span>. Requirement records REQ-01…REQ-08</td></tr>
+    <tr><td>Skill or agent role used and permission boundary</td><td>Role A (implementation assistant) — see §5. Boundary: no destructive database action, no policy change without review</td></tr>
+    <tr><td>Limitations, source checks and cost if known</td><td>Scope is a teaching prototype; intervals invented. Cost: <span class="mono">[VERIFY / ADD MANUALLY]</span> (D3 records USD 0 evidenced direct spend on local OSS)</td></tr>
+  </tbody>
+</table>
+
+<!-- DR-02 -->
+<h3>DR-02 — Defect correction and idempotent seeding</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Record ID and date</td><td class="mono">DR-02 · 2026-12-20</td></tr>
+    <tr><td>Tool, model, version and access route</td><td>OpenCode coding harness (local, WSL2). <strong>Model version: not exposed by the provider.</strong> Access route <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Purpose and relevant requirement</td><td>Fix defects blocking a repeatable install and test run — supports C5 (reproducibility) and C7 (testing)</td></tr>
+    <tr><td>Prompt excerpt and context provided</td><td>Context given: error output from a failed seed and a failed feature test. <span class="pill pend">Verbatim prompt text</span> <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>AI proposal or output summary</td><td>Observed defects recorded: a model syntax error; <span class="mono">Undefined array key "completion_notes"</span> at controller line 188; <span class="mono">UNIQUE constraint failed: users.email</span> from re-seeding; a missing test <span class="mono">APP_KEY</span>; and <span class="mono">no such table: assets</span> during tests. Proposed: guard the nullable completion input, switch to update-or-create seeding, and wire the test database/refresh logic</td></tr>
+    <tr><td>Accepted, modified or rejected with reason</td><td><strong>Accepted</strong> — minimal fixes only. Retained the seeded viewer accounts rather than deleting them, because they are demo personas</td></tr>
+    <tr><td>Your changes and technical explanation</td><td>Trimmed completion notes with a default when blank (lines 186–191); every seeder write now uses <span class="mono">updateOrCreate</span> on a natural key; feature test uses <span class="mono">RefreshDatabase</span> with <span class="mono">$seed = true</span>; <span class="mono">phpunit.xml</span> supplies an in-memory SQLite database</td></tr>
+    <tr><td>Files, commit and evidence links</td><td class="mono">2cf12a5</td> — "Fix assets table query, idempotent seeder, and FeatureTest database setup" (2 files, +15/−15)</td></tr>
+    <tr><td>Validation method, test ID and observed result</td><td><span class="mono">php artisan test</span> executed twice on 24 Dec 2026 → <span class="o">2 tests, 2 passed, 2 assertions</span> (1,020 ms and 1,141 ms). Clean re-seed executed → counts stable, no unique-constraint errors. <span class="pill ok">Fixes verified</span>; test <em>depth</em> still insufficient (D5 §8)</td></tr>
+    <tr><td>Skill or agent role used and permission boundary</td><td>Role A with Role B review (§5). Boundary: fixes must not change business rules</td></tr>
+    <tr><td>Limitations, source checks and cost if known</td><td>Negative/boundary tests were never written, so regression protection is thin. Cost: not exposed / <span class="mono">[VERIFY]</span></td></tr>
+  </tbody>
+</table>
+
+<!-- DR-03 -->
+<h3>DR-03 — Due-calculation semantics (AND rejected in favour of OR)</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Record ID and date</td><td class="mono">DR-03 · 2026-12-20</td></tr>
+    <tr><td>Tool, model, version and access route</td><td>Chatbot for rule explanation + OpenCode for the edit. <strong>Model version: not exposed by the provider.</strong> Access route <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Purpose and relevant requirement</td><td>Define correct due semantics — supports REQ-01, REQ-02, REQ-03 and rubric C3 ("calendar, running-hour and dual triggers are correct at boundaries")</td></tr>
+    <tr><td>Prompt excerpt and context provided</td><td>Context given: a plan must become due when the date is reached <em>or</em> the hours target is reached, and equality must count as due. <span class="pill pend">Verbatim prompt text</span> <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>AI proposal or output summary</td><td>Use inclusive comparisons (<span class="mono">&gt;=</span>) and <strong>OR</strong> for the dual trigger, evaluated in the vessel's timezone</td></tr>
+    <tr><td>Accepted, modified or rejected with reason</td><td><strong>Accepted</strong> OR and inclusive equality. <strong>Rejected:</strong> an AND interpretation of the dual trigger (would wrongly suppress MP-007-style cases), and exclusive comparison (MP-004 at exactly 2180/2180 must be due). <em>Note: the template's example of an AI AND suggestion is illustrative — no such incident is claimed to have occurred.</em></td></tr>
+    <tr><td>Your changes and technical explanation</td><td>Implemented the match expression over <span class="mono">trigger_type</span> with <span class="mono">||</span> for dual, <span class="mono">&gt;=</span> in both legs, null-safe hour arithmetic, and <span class="mono">Asia/Kuala_Lumpur</span> as the date base</td></tr>
+    <tr><td>Files, commit and evidence links</td><td class="mono">CmmsController.php lines 44–74 · f03b572</td></tr>
+    <tr><td>Validation method, test ID and observed result</td><td>Independent recomputation on 24 Dec 2026 against seeded data: 4 due / 4 scheduled, including the MP-004 equality case (D5 §3.3). <span class="pill pend">Automated boundary tests G-01…G-04 not written</span></td></tr>
+    <tr><td>Skill or agent role used and permission boundary</td><td>Role B (review) checked the arithmetic against the seeded numbers before acceptance</td></tr>
+    <tr><td>Limitations, source checks and cost if known</td><td>Recomputation is not an application test; fixed seed dates mean expectations drift with the wall clock</td></tr>
+  </tbody>
+</table>
+
+<!-- DR-04 -->
+<h3>DR-04 — Role boundary versus authentication</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Record ID and date</td><td class="mono">DR-04 · 2026-12-20</td></tr>
+    <tr><td>Tool, model, version and access route</td><td>Chatbot for security review + OpenCode. <strong>Model version: not exposed by the provider.</strong> Access route <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Purpose and relevant requirement</td><td>Decide how far to claim role security — supports REQ-04 and rubric C6</td></tr>
+    <tr><td>Prompt excerpt and context provided</td><td>Context given: three roles with differing write permissions and a requirement that a Viewer cannot change records. <span class="pill pend">Verbatim prompt text</span> <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>AI proposal or output summary</td><td>Central <span class="mono">authorizeRole()</span> gate returning 403, Chief-only return/close, CSRF-protected forms, enumerated validation on role/action/priority</td></tr>
+    <tr><td>Accepted, modified or rejected with reason</td><td><strong>Accepted</strong> the server-side gates. <strong>Rejected:</strong> presenting them as <em>authentication</em>. No login was added; the session role selector remains a disclosed weakness. This distinction is stated in D1 §6, D4 §2.1 and D5 §5 rather than glossed over</td></tr>
+    <tr><td>Your changes and technical explanation</td><td>All authorization decisions read the session role inside the request and abort before any write; audit rows record the role that acted</td></tr>
+    <tr><td>Files, commit and evidence links</td><td class="mono">CmmsController.php lines 11–29, 103, 172, 181, 195, 205, 248 · routes/web.php · f03b572</td></tr>
+    <tr><td>Validation method, test ID and observed result</td><td>Source inspection of every call site (D5 §5). <span class="pill pend">Live 403 capture (WEB-08) and role matrix test G-07 pending</span> <span class="mono">[VERIFY]</span></td></tr>
+    <tr><td>Skill or agent role used and permission boundary</td><td>Role B (read-only review) reported that identity is unverified; the finding was retained in the submission rather than removed</td></tr>
+    <tr><td>Limitations, source checks and cost if known</td><td>Principal security gap of the release: no authentication, spoofable actor, no rate limiting. Declared, not hidden</td></tr>
+  </tbody>
+</table>
+
+<!-- DR-05 -->
+<h3>DR-05 — HTTPS and asset-delivery fallback on the hosted service</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Record ID and date</td><td class="mono">DR-05 · 2026-12-20 (release commit)</td></tr>
+    <tr><td>Tool, model, version and access route</td><td>OpenCode coding harness (local, WSL2) + browser/curl checks. <strong>Model version: not exposed by the provider.</strong> Access route <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Purpose and relevant requirement</td><td>Make the hosted instance serve correctly over HTTPS and render styled pages without a built manifest — supports C5</td></tr>
+    <tr><td>Prompt excerpt and context provided</td><td>Context given: reports that assets did not load behind the proxy and that the vessel identity needed to match the renamed vessel. <span class="pill pend">Verbatim prompt text</span> <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>AI proposal or output summary</td><td>Trust proxy headers so HTTPS is detected; add a <span class="mono">config/cmms.php</span> vessel-name setting; make both views fall back to <span class="mono">public/css/theme.css</span> when <span class="mono">public/build/manifest.json</span> is absent; rename the vessel</td></tr>
+    <tr><td>Accepted, modified or rejected with reason</td><td><strong>Accepted</strong> the fallback and config approach. <strong>Rejected:</strong> claiming a production-grade proxy configuration — <span class="mono">trustProxies(at: '*')</span> is deliberately broad and is recorded as a hardening gap; also rejected fabricating a "live pass" while the service was returning errors</td></tr>
+    <tr><td>Your changes and technical explanation</td><td>Six files changed (+25/−13): config key, env example, proxy setting, seeder value, and both views' asset-loading conditionals</td></tr>
+    <tr><td>Files, commit and evidence links</td><td class="mono">f03b572</td> — full diffstat in D2 §2</td></tr>
+    <tr><td>Validation method, test ID and observed result</td><td>Live check executed 24 Dec 2026: first request <strong>HTTP 502</strong> (cold start), then <strong>HTTP 200</strong> ×4 with 55,185-byte body and title <span class="mono">Ship CMMS — OSV Apex Endeavour</span> (D1 §2.1). Fallback file present: <span class="mono">public/css/theme.css</span> 25,550 bytes. <span class="pill ok">Working, with a disclosed cold-start 502</span></td></tr>
+    <tr><td>Skill or agent role used and permission boundary</td><td>Role A proposed, Role B checked that no secret or environment value was committed</td></tr>
+    <tr><td>Limitations, source checks and cost if known</td><td>Broad proxy trust; APP_DEBUG state unverified; Render storage persistence unverified; no forced-HTTPS test recorded</td></tr>
+  </tbody>
+</table>
+
+<!-- DR-06 -->
+<h3>DR-06 — Boost/MCP root cause and the documented fallback</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Record ID and date</td><td class="mono">DR-06 · 2026-12-20, re-verified 2026-12-24</td></tr>
+    <tr><td>Tool, model, version and access route</td><td>OpenCode CLI. The technical report records the displayed model string for this session as <span class="mono">opencode/deepseek-v4.1-flash-free</span> on 20 Dec 2026. General model version for other sessions: <strong>not exposed by the provider.</strong> Access route <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>Purpose and relevant requirement</td><td>Explain why the MCP tooling referenced by the project instructions is unavailable in the release, and choose a defensible fallback — supports C4 ("documented read-only MCP workflow or <strong>approved equivalent</strong>")</td></tr>
+    <tr><td>Prompt excerpt and context provided</td><td>Context given: C4 requires MCP evidence; the harness could not reach <span class="mono">boost:mcp</span>. <span class="pill pend">Verbatim prompt text</span> <span class="mono">[VERIFY / ADD MANUALLY]</span></td></tr>
+    <tr><td>AI proposal or output summary</td><td>Compare the manifest, vendor tree, caches and stashes. Findings: <span class="mono">composer.json</span>/<span class="mono">composer.lock</span> at the release contain <strong>no</strong> <span class="mono">laravel/boost</span>; a local stash carries the Boost install; the MCP config invokes <span class="mono">wsl.exe</span> with absolute Windows-side paths</td></tr>
+    <tr><td>Accepted, modified or rejected with reason</td><td><strong>Accepted</strong> the root-cause analysis and the fallback (direct read-only repository inspection, shell, PHPUnit, SQLite read queries, browser checks, official docs). <strong>Rejected:</strong> claiming MCP works from a stale vendor tree, and guessing at configuration or secrets</td></tr>
+    <tr><td>Your changes and technical explanation</td><td>No release change. Evidence gathered: <span class="mono">composer install --dry-run</span> removes 7 packages including <span class="mono">laravel/boost v2.11.2</span> and <span class="mono">laravel/mcp v1.4.0</span>; stash <span class="mono">885a921</span> modifies AGENTS/CLAUDE/composer files; dangling stash commit <span class="mono">899a928</span> holds <span class="mono">.mcp.json</span>, <span class="mono">boost.json</span>, <span class="mono">opencode.json</span> and <span class="mono">.agents/skills/*</span></td></tr>
+    <tr><td>Files, commit and evidence links</td><td class="mono">composer.json, composer.lock, AGENTS.md, CLAUDE.md (release) · stash 885a921 · dangling commit 899a928 · see §7</td></tr>
+    <tr><td>Validation method, test ID and observed result</td><td><span class="o">composer install --dry-run</span> executed 24 Dec 2026 → removals listed: symfony/yaml, symfony/polyfill-php83, orchestra/sidekick, laravel/roster, laravel/mcp, laravel/boost, composer/semver. <span class="pill ok">Root cause evidenced</span>; clean-clone reproduction still pending</td></tr>
+    <tr><td>Skill or agent role used and permission boundary</td><td>Role B (read-only) performed the analysis; no repository file was modified</td></tr>
+    <tr><td>Limitations, source checks and cost if known</td><td>Not proof of a working read-only MCP. Remediation (add <span class="mono">laravel/boost</span> to <span class="mono">require-dev</span>, commit portable config, verify after clean install) is <strong>not applied</strong> at <span class="mono">f03b572</span>. Cost: not exposed</td></tr>
+  </tbody>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — For all six records: insert the verbatim prompt excerpts from your session
+history, and complete the "Tool, model, version and access route" fields with your actual product and access
+route (subscription or API). The template requires prompts to be <em>actual</em>; this document deliberately
+does not reconstruct wording that may not match the original.
+</div>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section class="pagebreak">
+<h2 id="s5">5 · Bounded agent role cards</h2>
+
+<h3>Role card A — Implementation assistant</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Role name and development task</td><td><strong>A — Implementation assistant.</strong> Inspect code and logs; explain Laravel behaviour; propose minimal patches; set up seeding and tests; draft UI markup and report sections</td></tr>
+    <tr><td>Inputs and expected output</td><td><em>Inputs:</em> repository paths, error output, feature requests, seeded data. <em>Expected output:</em> a minimal, reviewable diff plus an explanation of what it changes — never an unexplained rewrite</td></tr>
+    <tr><td>Allowed files, tools and actions</td><td><span class="mono">app/</span>, <span class="mono">routes/</span>, <span class="mono">database/</span>, <span class="mono">resources/views/</span>, <span class="mono">tests/</span>, <span class="mono">config/</span>; read-only shell and Git; running <span class="mono">php artisan test</span> and isolated-database migrations</td></tr>
+    <tr><td>Actions that require your review</td><td>Any change to business rules (due logic, role arrays, closure arithmetic); any migration change; any change to <span class="mono">composer.json</span>/<span class="mono">composer.lock</span>; anything touching <span class="mono">.env</span>, secrets or deployment configuration; deleting or rewriting an existing test</td></tr>
+    <tr><td>Hard boundaries</td><td>No production credentials or deployment actions; no invented test results, status codes or screenshots; no policy or requirement change without explicit approval; no destructive database action against anything other than an isolated file; no claim that MCP, PostgreSQL or Cloudflare Tunnel works when it does not</td></tr>
+    <tr><td>Observed result and your verification</td><td>Applied across commits <span class="mono">2cf12a5 … f03b572</span>. Verified by: re-running the suite (2 passed), re-seeding an isolated database (counts match), inspecting each diffstat, and re-reading the changed lines. One accepted outcome was that a proposed broad proxy trust was recorded as a <em>gap</em> rather than presented as best practice (DR-05)</td></tr>
+  </tbody>
+</table>
+
+<h3>Role card B — Review and verification assistant</h3>
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Role name and development task</td><td><strong>B — Review/verification assistant.</strong> Read-only review of diffs and logic; edge-case and security analysis; test design suggestions; interpretation of command output; evidence checklists</td></tr>
+    <tr><td>Inputs and expected output</td><td><em>Inputs:</em> proposed changes, controller/view source, test output, deployment logs. <em>Expected output:</em> findings ordered by severity, each pointing at a file and line</td></tr>
+    <tr><td>Allowed files, tools and actions</td><td><strong>Read-only</strong> across the repository; shell commands that do not mutate state; running the test suite; reading (not writing) the database through read queries</td></tr>
+    <tr><td>Actions that require your review</td><td>Any write at all — Role B must propose, not apply. Any statement that would be published as evidence (a pass, a status code, a count) must be independently confirmed before it is written down</td></tr>
+    <tr><td>Hard boundaries</td><td>Must report defects <em>before</em> tests are written; cannot certify safety, class compliance or live availability; cannot mark a pending item as complete; cannot approve its own findings</td></tr>
+    <tr><td>Observed result and your verification</td><td>Used to produce: the security control review (D5 §5), the test-gap register (D5 §8), the MCP root-cause analysis (DR-06) and the README gap list (D4 §6). Verified by re-running each cited command on 24 Dec 2026 — every command in this package was executed, not transcribed</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>C4 cross-check.</strong> The rubric's top C4 level requires "two bounded agent roles" and "a reusable
+skill" — both are provided here and in §6. It also requires "a documented read-only MCP workflow <em>or
+approved equivalent</em>": §7 documents the MCP configuration, its root-cause failure in the release, and the
+read-only fallback actually used.
+</div>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section class="pagebreak">
+<h2 id="s6">6 · Reusable skill record</h2>
+
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Skill purpose and supported harness</td><td><strong><span class="mono">testing-best-practices</span></strong> — Laravel test design and review: selecting coverage, naming and structuring tests, choosing assertions and test data, isolating dependencies, testing HTTP and security boundaries, improving suite performance and reviewing test value. Supported harness: OpenCode (and Claude Code, per the companion configuration).</td></tr>
+    <tr><td>Instruction file or procedure location</td><td class="mono">.agents/skills/testing-best-practices/SKILL.md<br>.agents/skills/testing-best-practices/rules/{assertions,endpoint-tests,finding-features,isolation,naming,performance,review,security,test-data}.md<br>.claude/skills/testing-best-practices/SKILL.md (mirror)<br>Location: dangling stash commit 899a9283bb450241d710e6f55297c37537243739 — <strong>NOT present in the release commit f03b572</strong></td></tr>
+    <tr><td>Provenance</td><td>Front matter states <span class="mono">name: testing-best-practices</span>, <span class="mono">license: MIT</span>, <span class="mono">metadata.author: laravel</span>. It is <strong>Laravel-authored MIT content, not original student work</strong> — declared here so provenance is not misstated. Companion skills present in the same commit: <span class="mono">laravel-best-practices</span>, <span class="mono">infer-conventions</span>, <span class="mono">deploying-to-cloud</span>, <span class="mono">tailwindcss-development</span>.</td></tr>
+    <tr><td>Inputs, steps and expected result</td><td><em>Inputs:</em> the code under test and nearby tests. <em>Steps (as written in the skill):</em> read the code and neighbouring tests; identify every decision (branch, validation, calculation, authorisation); select the applicable rule files; <strong>report each defect in the code before writing a test</strong>; write feature tests first; run the smallest covering set; the tests must pass. <em>Expected result:</em> a test suite organised around observable contracts and project conventions.</td></tr>
+    <tr><td>Actual invocation and evidence</td><td class="pill pend">Partially evidenced — <span class="mono">[VERIFY / ADD MANUALLY]</span><br>The skill's method is visible in this submission's output: defects and gaps are reported before tests (D5 §8 gap register; D1 §9 limitations), tests are run at the smallest scope (<span class="mono">php artisan test</span>), and project conventions are followed. However, <strong>the skill file itself is not in the release</strong>, and no invocation log or per-run transcript was retained. To evidence it properly: extract the file from <span class="mono">899a928</span>, commit it on a branch, and record one dated invocation.</td></tr>
+    <tr><td>Adaptation</td><td>Not adapted. The rules were used as published; no project-specific variant exists.</td></tr>
+  </tbody>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — To convert this into a complete C4 skill record: (1)
+<span class="mono">git show 899a928:.agents/skills/testing-best-practices/SKILL.md &gt; …</span> and commit it
+(or formally declare the fallback), (2) record one dated invocation with its input and output, (3) confirm
+whether the lecturer accepts MIT-licensed upstream skills as satisfying "one reusable skill" or requires an
+original adaptation.
+</div>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section class="pagebreak">
+<h2 id="s7">7 · MCP connection record</h2>
+
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+    <tr><td>Publisher, official source and endpoint or package</td><td>
+      <strong>Publisher:</strong> Laravel (official Laravel Boost package).<br>
+      <strong>Official source:</strong> <span class="mono">laravel/boost</span> on Packagist, providing the
+      <span class="mono">boost:mcp</span> artisan command via <span class="mono">laravel/mcp</span>.<br>
+      <strong>Endpoint (as configured locally):</strong> a <em>local stdio</em> server, not a network endpoint —<br>
+      <span class="mono">wsl.exe /usr/bin/php8.5 /home/aznan/laravel/CMMS_S74363/artisan boost:mcp</span><br>
+      recorded verbatim from <span class="mono">.mcp.json</span> and <span class="mono">opencode.json</span> in
+      dangling commit <span class="mono">899a928</span>.
+    </td></tr>
+    <tr><td>Project scope, read permissions and excluded actions</td><td>
+      <strong>Intended scope:</strong> read-only Laravel guidance — schema/dependency inspection, documentation
+      lookup, conventions and test guidance for this repository.<br>
+      <strong>Excluded actions (by intent):</strong> no writes to the repository, no database mutation, no
+      deployment or credential access, no execution of destructive commands.<br>
+      <strong>Actual state in the release:</strong> <span class="pill no">not connected</span>. The configuration
+      files are absent from <span class="mono">f03b572</span> and <span class="mono">laravel/boost</span> is not
+      a dependency in <span class="mono">composer.json</span>.
+    </td></tr>
+    <tr><td>One actual tool call, returned information and your check</td><td>
+      <span class="pill pend">No MCP tool call was made in the release configuration</span>
+      — <span class="mono">[VERIFY / ADD MANUALLY]</span> if you retain a transcript of an earlier call.<br>
+      <strong>What was actually executed instead (24 Dec 2026), and the check applied:</strong>
+      <table class="tight" style="margin:1mm 0 0 0">
+        <thead><tr><th style="width:44mm">Command</th><th style="width:44mm">Returned</th><th>Check / conclusion</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">composer show / read vendor/composer/installed.json</td><td><span class="mono">laravel/boost v2.11.2</span>, <span class="mono">laravel/mcp v1.4.0</span> present in the <em>local</em> vendor tree</td><td>Stale local install — not evidence of a working MCP in a clean checkout</td></tr>
+          <tr><td class="mono">grep boost composer.json composer.lock</td><td>No matches</td><td>The release cannot install Boost</td></tr>
+          <tr><td class="mono">composer install --dry-run --no-scripts</td><td>7 removals incl. <span class="mono">laravel/boost</span>, <span class="mono">laravel/mcp</span></td><td><strong>Confirms</strong> a clean install deletes the MCP tooling</td></tr>
+          <tr><td class="mono">git show 899a928:.mcp.json</td><td>The <span class="mono">wsl.exe … boost:mcp</span> command above</td><td>Windows-side absolute path — non-portable, would fail on another host</td></tr>
+          <tr><td class="mono">git stash list</td><td><span class="mono">stash@{0}: On dev: boost-tooling-local</span> = <span class="mono">885a921</span></td><td>Boost install exists only in a local stash</td></tr>
+        </tbody>
+      </table>
+    </td></tr>
+    <tr><td>Revocation method or approved equivalent if unavailable</td><td>
+      <strong>Revocation (as designed):</strong> delete the <span class="mono">laravel-boost</span> entry from
+      <span class="mono">.mcp.json</span> and <span class="mono">opencode.json</span>, remove
+      <span class="mono">laravel/boost</span> from <span class="mono">composer.json</span>, and run
+      <span class="mono">composer update</span> — the server then never starts.<br>
+      <strong>Approved equivalent actually used (the fallback):</strong> read-only direct repository inspection
+      (<span class="mono">git</span>, <span class="mono">grep</span>, file reads), shell command execution,
+      PHPUnit, SQLite read queries, browser/curl checks against the live service, and official documentation
+      lookups. This is the workflow documented throughout D1, D2 and D5.<br>
+      <strong>Honest status:</strong> this fallback is <em>not</em> proof that a read-only MCP ran; it is the
+      "approved equivalent" the rubric permits, and it is declared as such.
+    </td></tr>
+    <tr><td>Remediation (not applied at f03b572)</td><td>
+      Add <span class="mono">laravel/boost</span> to <span class="mono">require-dev</span> and commit the lock
+      file; commit portable MCP configuration (no <span class="mono">wsl.exe</span> absolute paths) or formally
+      document the fallback; commit or formally retire the skills; verify after a clean install; then record one
+      real read-only tool call here. <span class="mono">[VERIFY / ADD MANUALLY]</span>
+    </td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section class="pagebreak">
+<h2 id="s8">8 · Deployment recovery and risk record</h2>
+
+<p class="small">Template instruction followed: <em>"Use an isolated restoration target. Keep secret values
+outside this form. Record command names, configuration locations and evidence paths that an assessor can
+follow."</em> The full executed run is in D5 §6.</p>
+
+<table class="tight">
+  <tbody>
+    <tr><th style="width:52mm">Field</th><th>Entry</th></tr>
+
+    <tr><td>Release tag, commit SHA and deployed hostname</td><td>
+      Tag: <strong>v1.0.0 — not yet created</strong> <span class="mono">[VERIFY / ADD MANUALLY]</span><br>
+      Commit: <span class="mono">f03b572dd570f26f0199fe13c2205cc239f1a3ec</span> (<span class="mono">main</span>,
+      also <span class="mono">origin/main</span> and <span class="mono">origin/dev</span>)<br>
+      Hostname: <span class="mono">https://cmms-s74363.onrender.com/</span>
+    </td></tr>
+
+    <tr><td>Host, framework, Docker and PostgreSQL versions</td><td>
+      <strong>Host:</strong> Render single web service, Docker runtime, origin observed as
+      <span class="mono">gcp-us-west1-1.origin.onrender.com</span> behind Cloudflare.<br>
+      <strong>Framework:</strong> Laravel <strong>13.44.1</strong> (<span class="mono">composer.lock</span>),
+      PHP <strong>8.5.4</strong> locally / PHP <strong>8.5.14</strong> reported by the live service
+      (<span class="mono">x-powered-by</span>).<br>
+      <strong>Docker:</strong> build stages <span class="mono">composer:2</span> and
+      <span class="mono">php:8.5-cli</span> with <span class="mono">pdo_sqlite</span>; local Docker
+      <strong>29.10.2</strong>.<br>
+      <strong>PostgreSQL:</strong> <span class="pill no">not used</span> — the rubric references PostgreSQL;
+      this release uses SQLite. Deviation declared (D1 §9, D2 §8).
+    </td></tr>
+
+    <tr><td>Cloudflare route and origin service</td><td>
+      Observed 24 Dec 2026: <span class="mono">server: cloudflare</span>,
+      <span class="mono">cf-ray: a6f058526a8a8e0c-KUL</span>,
+      <span class="mono">x-render-origin-server: Render</span>, DNS CNAME chain
+      <span class="mono">cmms-s74363.onrender.com → gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net</span>.
+      This indicates Cloudflare-proxied DNS in front of the Render origin.
+      <strong>No Cloudflare Tunnel configuration exists in the repository</strong> — a Tunnel must not be claimed.
+      <span class="mono">[VERIFY / ADD MANUALLY]</span> record the exact DNS/DNS-only vs proxied setting from
+      the Cloudflare dashboard.
+    </td></tr>
+
+    <tr><td>Clean startup and migration procedure</td><td>
+      Local: <span class="mono">composer install → cp .env.example .env → php artisan key:generate → touch
+      database/database.sqlite → php artisan migrate --seed → php artisan serve</span>.<br>
+      Container: <span class="mono">docker/start.sh</span> = create dirs/db file →
+      <span class="mono">config:clear</span> → <span class="mono">migrate --force</span> →
+      <span class="mono">db:seed --force || true</span> → <span class="mono">config:cache</span>,
+      <span class="mono">route:cache</span>, <span class="mono">view:cache</span> →
+      <span class="mono">php -S 0.0.0.0:$PORT -t public</span>.<br>
+      <em>Executed</em> on 24 Dec 2026 (isolated file): 8/8 migrations + seeder completed (D5 §3.1).
+      <span class="pill pend">Container boot not executed</span> <span class="mono">[VERIFY]</span>.
+    </td></tr>
+
+    <tr><td>Persistent data location and backup method</td><td>
+      <strong>Location:</strong> <span class="mono">database/database.sqlite</span> inside the container
+      filesystem. <strong>No persistent disk is configured in the repository</strong>; persistence across
+      redeploys is unconfirmed.<br>
+      <strong>Backup method (executed, PHP variant — no <span class="mono">sqlite3</span> CLI on this host):</strong><br>
+      <span class="mono">php -r '$p=new PDO("sqlite:database/database.sqlite"); $p-&gt;exec("VACUUM INTO \x27/tmp/…/backup.sqlite\x27");'</span><br>
+      CLI equivalent where available:
+      <span class="mono">sqlite3 database/database.sqlite ".backup '…'"</span>.<br>
+      <strong>Scheduling:</strong> none — backups are manual; no cron/CI job exists in the repository.
+    </td></tr>
+
+    <tr><td>Backup timestamp and restoration target</td><td>
+      <strong>Timestamp:</strong> 24 December 2026, 22:40 (local WSL clock) — file
+      <span class="mono">/tmp/opencode/backup_test.sqlite</span>, 147,456 bytes.<br>
+      <strong>Restoration target:</strong> an <em>isolated</em> copy
+      (<span class="mono">/tmp/opencode/seedtest.sqlite</span>). The project database and the live Render
+      service were not modified. <span class="pill ok">Isolation respected</span>.
+    </td></tr>
+
+    <tr><td>Restore steps and comparison evidence</td><td>
+      Executed sequence (D5 §6.2): snapshot → <span class="mono">PRAGMA integrity_check</span> = <strong>ok</strong>
+      → simulate loss (<span class="mono">DELETE FROM work_orders</span>, 6 → <strong>0</strong>) →
+      <span class="mono">cp</span> backup over the target → verify:
+      <span class="mono">integrity=ok</span>, users <strong>4</strong>, assets <strong>10</strong>,
+      maintenance_plans <strong>8</strong>, work_orders <strong>6</strong> (restored from 0),
+      spare_items <strong>6</strong>, <span class="mono">PRAGMA foreign_key_check</span> →
+      <strong>0 violations</strong>, and <span class="mono">php artisan migrate:status</span> →
+      <strong>8/8 Ran</strong>.<br>
+      <span class="pill pend">Still to do:</span> boot the application against the restored file and confirm
+      it renders (checklist item 8 in D5 §7) — <span class="mono">[VERIFY]</span>.
+    </td></tr>
+
+    <tr><td>Restart or outage test and result</td><td>
+      <strong>Live outage behaviour observed (24 Dec 2026):</strong> first request
+      <strong>HTTP 502</strong> (cold start), then <strong>HTTP 200</strong> on four subsequent requests with
+      a 55,185-byte body. This is a warm-up observation, <em>not</em> a controlled restart test.<br>
+      <span class="pill pend">Controlled restart/redeploy test not performed</span> — no Render redeploy was
+      triggered during this session. <span class="mono">[VERIFY / ADD MANUALLY]</span> record one deliberate
+      redeploy, its duration, and whether data survived.
+    </td></tr>
+
+    <tr><td>Risk, likelihood, impact and mitigation</td><td>
+      <table class="tight" style="margin:1mm 0 0 0">
+        <thead><tr><th style="width:44mm">Risk</th><th style="width:18mm">Likelihood</th><th style="width:22mm">Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Ephemeral storage → data lost on redeploy</td><td>Unknown (setting unverified)</td><td>High</td><td>Attach a persistent disk or move to a managed database; keep the seed script idempotent so data can be rebuilt; take off-platform backups</td></tr>
+          <tr><td>Service sleeps / cold-start 502 during marking</td><td>Medium</td><td>High</td><td>Keep the service warm before marking; provide local Docker/serve instructions as fallback (D4 §3)</td></tr>
+          <tr><td>No authentication → anyone can act as Chief Engineer</td><td>High (by design)</td><td>High for real use, Low for a demo with synthetic data</td><td>Declared limitation; add session-guard authentication before any non-demo use</td></tr>
+          <tr><td>Seed failure hidden by <span class="mono">|| true</span></td><td>Low–Medium</td><td>Medium</td><td>Read deploy logs; run <span class="mono">php artisan db:seed</span> manually to surface errors</td></tr>
+          <tr><td>Broad proxy trust / debug left on</td><td>Unknown</td><td>Medium</td><td>Set <span class="mono">APP_DEBUG=false</span>, narrow <span class="mono">trustProxies</span>, verify in Render</td></tr>
+          <tr><td>Backup exists but was never restored</td><td>Was High → now Low for the isolated case</td><td>High</td><td>Restore rehearsal executed 24 Dec 2026 (D5 §6); repeat against production data</td></tr>
+          <tr><td>No scheduled backups / no off-site copy</td><td>High</td><td>High</td><td>Introduce a scheduled backup to separate storage; record RTO/RPO once measured</td></tr>
+        </tbody>
+      </table>
+    </td></tr>
+
+    <tr><td>Fallback access and approved availability end date</td><td>
+      <strong>Fallback:</strong> local reproduction from a clean clone (D4 §3.2) or local Docker
+      (D4 §3.3) — both require no private credential.<br>
+      <strong>Approved availability end date:</strong> <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>
+      record the date until which the lecturer approved the hosted instance to remain live, and whether the
+      Render plan permits it to stay up after marking.
+    </td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 9 ============================ -->
+<section class="pagebreak">
+<h2 id="s9">9 · Final declaration and evidence manifest</h2>
+
+<h3>9.1 Declaration</h3>
+<div class="note" style="font-size:9pt">
+<p><strong>"I confirm that this submission represents my individual work and understanding. I have declared
+AI tools, external code, data, tutorials and human assistance. I have reviewed the evidence and have not
+fabricated results. I can explain the main maintenance, database, security and deployment decisions. All
+operational data used in this assessment are synthetic demonstration data."</strong></p>
+<p class="small">Consistent with this declaration, this package records executed results as executed, pending
+results as pending, and absent features as absent. No test count, HTTP status, recovery output, screenshot,
+credential, API key or secret has been invented.</p>
+</div>
+
+<table class="kv">
+  <tr><td>Student name and ID</td><td>Muhammad Aznan Bin Osman — S74363</td></tr>
+  <tr><td>Signature or approved electronic declaration and date</td><td><span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span> — sign or apply the course-approved electronic declaration, dated at submission (24 December 2026)</td></tr>
+  <tr><td>Assessment reference and final commit SHA</td><td>FE-MNA4003-S12026-2027 · <span class="mono">f03b572dd570f26f0199fe13c2205cc239f1a3ec</span> · tag <span class="mono">v1.0.0</span> pending creation</td></tr>
+</table>
+
+<h3>9.2 Evidence manifest</h3>
+<table class="tight">
+  <thead><tr><th style="width:12mm">ID</th><th style="width:46mm">Deliverable</th><th style="width:66mm">File or URL</th><th>Rubric link</th></tr></thead>
+  <tbody>
+    <tr><td>D1</td><td>Hosted system</td><td class="mono">S74363_MNA4003_D1_Hosted_System.pdf<br>https://cmms-s74363.onrender.com/</td><td>C3, C5, C6</td></tr>
+    <tr><td>D2</td><td>Source and release</td><td class="mono">S74363_MNA4003_D2_Source_and_Release.pdf<br>https://github.com/aznann64/CMMS_S74363 @ f03b572</td><td>C2, C3, C5</td></tr>
+    <tr><td>D3</td><td>Technical report</td><td class="mono">docs/MNA4003_Report_S74363.md (student-completed; not regenerated by this package)</td><td>C1, C2, C4</td></tr>
+    <tr><td>D4</td><td>User and deployment guides</td><td class="mono">S74363_MNA4003_D4_User_Deployment_Guides.pdf</td><td>C5, C8</td></tr>
+    <tr><td>D5</td><td>Test and recovery evidence</td><td class="mono">S74363_MNA4003_D5_Test_and_Recovery_Evidence.pdf</td><td>C6, C7</td></tr>
+    <tr><td>D6</td><td>AI and provenance records</td><td class="mono">S74363_MNA4003_D6_Evidence_Templates.pdf (this document)</td><td>C4</td></tr>
+    <tr><td>D7</td><td>Recording and demonstration</td><td class="mono">[VERIFY / ADD MANUALLY] — recorded separately by the student (15-minute demonstration plan in D3 §13); link/URL to be inserted</td><td>C9</td></tr>
+  </tbody>
+</table>
+
+<h3>9.3 Open items carried into submission</h3>
+<table class="tight">
+  <thead><tr><th style="width:12mm">#</th><th style="width:76mm">Open item</th><th>Where it is recorded</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Create and push the annotated release tag <span class="mono">v1.0.0</span></td><td>D2 §10</td></tr>
+    <tr><td>2</td><td>Capture all WSL/WEB screenshots (none exist in the repository)</td><td>D5 §2.3</td></tr>
+    <tr><td>3</td><td>Run the dashboard four-table check and the keyboard-only pass</td><td>D5 §4.1, §4.2</td></tr>
+    <tr><td>4</td><td>Record live status codes for role denial, validation and CSRF</td><td>D5 §4.3</td></tr>
+    <tr><td>5</td><td>Complete cost ceiling, institutional support and AI access-route fields</td><td>D6 §2</td></tr>
+    <tr><td>6</td><td>Reconcile the vessel name and asset-code scheme with the lecturer</td><td>D1 §5.5, D6 §2</td></tr>
+    <tr><td>7</td><td>Confirm repository visibility, Render persistence and availability window</td><td>D2 §11, D4 §4.2</td></tr>
+    <tr><td>8</td><td>Insert the D7 recording link</td><td>D6 §9.2</td></tr>
+    <tr><td>9</td><td>Insert verbatim AI prompts and confirm access routes</td><td>D6 §4</td></tr>
+    <tr><td>10</td><td>Sign/apply the electronic declaration</td><td>D6 §9.1</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 10 ============================ -->
+<section class="pagebreak">
+<h2 id="s10">10 · Final review checklist</h2>
+<p>Reproduced from the template's "Final review" section, with the actual status of each item.</p>
+
+<table class="tight">
+  <thead><tr><th style="width:80mm">Checklist item</th><th style="width:24mm">Status</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>The repository and archive refer to the same frozen release</td><td><span class="pill ok">Yes</span></td><td><span class="mono">main</span> = <span class="mono">origin/main</span> = <span class="mono">origin/dev</span> = <span class="mono">f03b572</span></td></tr>
+    <tr><td>The private assessor access works and is supplied through the approved channel</td><td><span class="pill pend">Pending</span></td><td>Repository visibility and access channel not confirmed from the repository — D2 §11</td></tr>
+    <tr><td>The archive contains no passwords, API keys or production tokens</td><td><span class="pill ok">Yes</span></td><td>Automated scan over 79 tracked files returned zero matches; <span class="mono">.env</span> untracked — SUBMISSION_MANIFEST §5</td></tr>
+    <tr><td>The test register distinguishes expected results from actual observations</td><td><span class="pill ok">Yes</span></td><td>D5 §3 states executed outputs verbatim; §8 lists unexecuted tests as gaps</td></tr>
+    <tr><td>The submission receipt and approved arrangements are retained</td><td><span class="pill pend">Pending</span></td><td><span class="mono">[VERIFY / ADD MANUALLY]</span> — retain the portal receipt and any lecturer-approved arrangements</td></tr>
+  </tbody>
+</table>
+
+<div class="footer-note">
+D6 — Evidence Templates · Muhammad Aznan Bin Osman (S74363) · MNA4003 Semester I 2026/2027 ·
+Rubric C4 · Release <span class="mono">f03b572</span> · 24 December 2026 ·
+Forms sourced from FE-MNA4003-S12026-2027_Student_Templates.docx · All data synthetic; no secrets reproduced.
+</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D1 — Hosted System</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="kicker">MNA4003 Individual Final Project · Semester I, Session 2026/2027</p>
+    <h1>D1 — Hosted System</h1>
+    <h2>Ship CMMS (Training Vessel) · Deployment, Configuration and Live Behaviour</h2>
+  </div>
+  <div class="cover-body">
+    <table class="meta">
+      <tr><td>Student</td><td>Muhammad Aznan Bin Osman — <strong>S74363</strong></td></tr>
+      <tr><td>Course / Lecturer</td><td>MNA4003 · Dr. Anuar Abu Bakar · UMT Faculty of Ocean Engineering Technology</td></tr>
+      <tr><td>Assessment reference</td><td>FE-MNA4003-S12026-2027 (Individual Final Project)</td></tr>
+      <tr><td>Deliverable</td><td>D1 — Hosted system</td></tr>
+      <tr><td>Rubric criteria</td><td><strong>C3</strong> Core maintenance functions (25) · <strong>C5</strong> Deployment and reproducibility (10) · <strong>C6</strong> Security and robustness (10)</td></tr>
+      <tr><td>Document date</td><td>24 December 2026</td></tr>
+      <tr><td>Repository</td><td class="mono">git@github.com:aznann64/CMMS_S74363.git</td></tr>
+      <tr><td>Frozen release</td><td class="mono">main @ f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+      <tr><td>Live URL</td><td class="mono">https://cmms-s74363.onrender.com/</td></tr>
+    </table>
+
+    <h3>Source grounding statement</h3>
+    <p class="small">Every factual claim in this document was produced by inspecting the repository at
+    <span class="mono">/home/aznan/laravel/CMMS_S74363</span>, by running the commands shown, or by reading the
+    course reference files <span class="mono">docs/FE-MNA4003-S12026-2027_Rubric.xlsx</span> and
+    <span class="mono">docs/FE-MNA4003-S12026-2027_Student_Templates.docx</span>. Nothing has been estimated.
+    Where a fact could not be confirmed from the repository or from an executed command, it is marked
+    <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>.
+    No password, API key, token or secret value is reproduced in this document.</p>
+
+    <h3>Exclusions</h3>
+    <p class="small">D3 (technical report) is the student's own completed artefact and is not regenerated here.
+    D7 (video/recording) is recorded separately by the student for C9 and is not generated here.</p>
+  </div>
+  <div class="cover-foot">
+    Generated 24 December 2026 · Print-ready A4 · Page numbers appear on every page after this cover ·
+    All operational data in this system is synthetic demonstration data.
+  </div>
+</section>
+
+<!-- ============================ TOC ============================ -->
+<section class="toc pagebreak">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#s1">1 · Document control and verification method</a></li>
+    <li><a href="#s2">2 · Deployment architecture (Laravel + SQLite on Render)</a></li>
+    <li class="l2"><a href="#s2-1">2.1 Observed live response, 24 December 2026</a></li>
+    <li class="l2"><a href="#s2-2">2.2 Container and boot sequence</a></li>
+    <li><a href="#s3">3 · Environment and configuration checklist (no secrets)</a></li>
+    <li><a href="#s4">4 · Live route inventory</a></li>
+    <li><a href="#s5">5 · Seeded data expectations</a></li>
+    <li class="l2"><a href="#s5-1">5.1 Verified row counts after a clean seed</a></li>
+    <li class="l2"><a href="#s5-2">5.2 Asset register</a></li>
+    <li class="l2"><a href="#s5-3">5.3 Maintenance plans and due status on 24 December 2026</a></li>
+    <li class="l2"><a href="#s5-4">5.4 Work orders, spares and seeded users</a></li>
+    <li class="l2"><a href="#s5-5">5.5 Naming reconciliation against the assessment brief</a></li>
+    <li><a href="#s6">6 · Role-switch overview and server-side enforcement</a></li>
+    <li><a href="#s7">7 · Synthetic-data declaration</a></li>
+    <li><a href="#s8">8 · Evidence capture placeholders</a></li>
+    <li><a href="#s9">9 · Limitations and gaps affecting C3, C5 and C6</a></li>
+    <li><a href="#s10">10 · Reproduction commands</a></li>
+  </ul>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="pagebreak">
+<h2 id="s1">1 · Document control and verification method</h2>
+
+<table class="kv">
+  <tr><td>Repository path inspected</td><td class="mono">/home/aznan/laravel/CMMS_S74363</td></tr>
+  <tr><td>Tracked files at frozen commit</td><td>79 files (<span class="mono">git ls-files | wc -l</span> = 79)</td></tr>
+  <tr><td>Working tree state</td><td>Clean except one untracked file: <span class="mono">docs/MNA4003_Report_S74363.md</span> (D3, student-completed)</td></tr>
+  <tr><td>Runtime verified on</td><td>Ubuntu 26.04.1 LTS on WSL2 (kernel 6.18.58.1-microsoft-standard-WSL2), PHP 8.5.4, Composer 2.9.5, Node v26.13.1, npm 11.20.0, Docker 29.10.2</td></tr>
+  <tr><td>Framework version verified</td><td><span class="mono">php artisan --version</span> → <strong>Laravel Framework 13.44.1</strong> (lock file pins <span class="mono">laravel/framework v13.44.1</span>)</td></tr>
+  <tr><td>Reference files read</td><td><span class="mono">docs/FE-MNA4003-S12026-2027_Rubric.xlsx</span> (sheets <em>Marking</em>, <em>Descriptors</em>, criteria C1–C9) and <span class="mono">docs/FE-MNA4003-S12026-2027_Student_Templates.docx</span></td></tr>
+</table>
+
+<div class="gap">
+<b>Consistency finding — framework version.</b> The project brief for this submission states "Laravel 11".
+The repository at <span class="mono">f03b572</span> declares <span class="mono">"laravel/framework": "^13.17"</span>
+in <span class="mono">composer.json</span>, pins <span class="mono">v13.44.1</span> in <span class="mono">composer.lock</span>,
+and <span class="mono">php artisan --version</span> reports <strong>13.44.1</strong> on 24 December 2026.
+This document reports the repository-verified value. Confirm which figure the submission should state:
+<span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+
+<h3>Verification activities executed for this document</h3>
+<table class="tight fixed">
+  <thead><tr><th style="width:8mm">#</th><th style="width:38mm">Activity</th><th style="width:78mm">Command / source</th><th>Result observed</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Route inventory</td><td class="mono">php artisan route:list --except-vendor</td><td>5 application routes</td></tr>
+    <tr><td>2</td><td>Clean migrate + seed on an isolated database</td><td class="mono">DB_DATABASE=/tmp/opencode/seedtest.sqlite php artisan migrate:fresh --seed --force</td><td>8 migrations ran; seeder completed</td></tr>
+    <tr><td>3</td><td>Row counts after clean seed</td><td class="mono">PDO query against the isolated file</td><td>users 4 · assets 10 · plans 8 · work orders 6 · spares 6</td></tr>
+    <tr><td>4</td><td>Due-status arithmetic on 24 Dec 2026</td><td class="mono">PHP re-implementation of CmmsController.php lines 44–74</td><td>4 plans due, 4 scheduled</td></tr>
+    <tr><td>5</td><td>Automated test suite</td><td class="mono">php artisan test</td><td>2 tests, 2 passed, 2 assertions (1,020 ms)</td></tr>
+    <tr><td>6</td><td>Live HTTPS check</td><td class="mono">curl --max-time 25 https://cmms-s74363.onrender.com/</td><td>1× HTTP 502 then 4× HTTP 200 (see §2.1)</td></tr>
+    <tr><td>7</td><td>Secret / key-material scan of tracked files</td><td class="mono">git ls-files -z | xargs -0 grep -InE "&lt;pattern set&gt;"</td><td>No matches (see SUBMISSION_MANIFEST)</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section>
+<h2 id="s2">2 · Deployment architecture (Laravel + SQLite on Render)</h2>
+
+<pre>Internet
+   │  HTTPS
+   ▼
+Cloudflare edge  ──────────────── observed: "server: cloudflare", "cf-ray: ...-KUL"
+   │  HTTPS (origin)
+   ▼
+Render single service ─────────── observed: "x-render-origin-server: Render"
+   │  HTTP on $PORT
+   ▼
+Docker container (Dockerfile)
+   ├─ stage 1  composer:2        → composer install --no-dev (lock file)
+   ├─ stage 2  php:8.5-cli       → pdo_sqlite extension, COPY . , .env.example → .env
+   └─ CMD ./docker/start.sh
+         ├─ mkdir storage dirs, touch database/database.sqlite
+         ├─ php artisan config:clear
+         ├─ php artisan migrate --force
+         ├─ php artisan db:seed --force || true      ← failure is swallowed by "|| true"
+         ├─ php artisan config:cache / route:cache / view:cache
+         └─ exec php -S 0.0.0.0:$PORT -t public
+   │
+   ▼
+Laravel 13.44.1  →  SQLite file database/database.sqlite  (single service, no separate DB)</pre>
+
+<p>The deployment is a <strong>single Render service</strong>: the web process and the SQLite database live in the
+same container filesystem. There is no separate database tier, no Compose file, no Nginx/FPM, and no
+Cloudflare Tunnel configuration in the repository. Cloudflare is nevertheless observed in front of the
+origin (HTTP response headers, §2.1), consistent with a Cloudflare-proxied DNS record rather than a
+configured Tunnel — <em>the Tunnel itself is not implemented and must not be claimed</em>.</p>
+
+<h3 id="s2-1">2.1 Observed live response, 24 December 2026</h3>
+<p>Executed against <span class="mono">https://cmms-s74363.onrender.com/</span> on 24 December 2026:</p>
+
+<table class="tight">
+  <thead><tr><th style="width:30mm">Request</th><th style="width:22mm">Result</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>GET (cold start)</td><td><span class="pill no">HTTP 502</span></td><td>First request after idle; body ~223,038 bytes (error/placeholder page)</td></tr>
+    <tr><td>HEAD (immediately after)</td><td><span class="pill ok">HTTP/2 200</span></td><td><span class="mono">x-render-origin-server: Render</span> · <span class="mono">server: cloudflare</span> · <span class="mono">x-powered-by: PHP/8.5.14</span></td></tr>
+    <tr><td>GET × 3 (3 s apart)</td><td><span class="pill ok">HTTP 200</span></td><td>55,185 bytes each; <span class="mono">&lt;title&gt;Ship CMMS — OSV Apex Endeavour&lt;/title&gt;</span>; 3 occurrences of the vessel name</td></tr>
+    <tr><td>DNS</td><td><span class="pill info">resolved</span></td><td class="mono">cmms-s74363.onrender.com → 216.24.57.16 / .18 (gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net)</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<b>Honest reading of the above.</b> The service <em>is</em> reachable and serves the application over HTTPS with
+a certificate issued through Cloudflare, but the first request of the session failed with HTTP 502 before
+the origin warmed. A cold-start 502 is a real observation and is recorded as such; it is not converted into
+a "pass". Re-check at submission time and capture the result in §8.
+</div>
+
+<h3 id="s2-2">2.2 Container and boot sequence</h3>
+<table class="kv">
+  <tr><td>Build file</td><td><span class="mono">Dockerfile</span></td></tr>
+  <tr><td>Vendor stage</td><td class="mono">FROM composer:2 · composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts</td></tr>
+  <tr><td>Runtime stage</td><td class="mono">FROM php:8.5-cli · apt-get git unzip libsqlite3-dev pkg-config · docker-php-ext-install pdo_sqlite</td></tr>
+  <tr><td>Ignored at build</td><td><span class="mono">.dockerignore</span>: .git, .github, vendor, node_modules, storage/*.sqlite, database/*.sqlite</td></tr>
+  <tr><td>Entrypoint</td><td><span class="mono">docker/start.sh</span> (chmod +x; EXPOSE 8000; CMD)</td></tr>
+  <tr><td>Web server</td><td>PHP built-in server bound to <span class="mono">0.0.0.0:$PORT</span>, document root <span class="mono">public/</span></td></tr>
+  <tr><td>Health route</td><td><span class="mono">GET /up</span> — registered by Laravel in <span class="mono">bootstrap/app.php</span> (<span class="mono">health: '/up'</span>)</td></tr>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — (a) The Docker <em>image build</em> on Render has not been executed in this
+environment (Docker 29.10.2 is installed locally but no build was run); capture the Render build log.
+(b) Render plan, persistent-disk setting and ephemeral-storage behaviour are service settings that cannot be
+read from the repository. Record them from the Render dashboard.
+</div>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section>
+<h2 id="s3">3 · Environment and configuration checklist (no secrets)</h2>
+
+<p>The repository ships <span class="mono">.env.example</span> (tracked) and <span class="mono">.env</span>
+(untracked, ignored). Confirmed by <span class="mono">git check-ignore -v .env</span> →
+<span class="mono">.gitignore:3:.env&nbsp;&nbsp;.env</span>, and <span class="mono">git ls-files | grep -E "^\.env$"</span>
+returns nothing. <strong>No <span class="mono">APP_KEY</span> value is reproduced anywhere in this document.</strong></p>
+
+<table class="tight">
+  <thead><tr><th style="width:34mm">Setting</th><th style="width:36mm">Value in tracked <span class="mono">.env.example</span></th><th>Operational meaning / status</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">APP_URL</td><td class="mono">http://localhost:8000</td><td>Local default. The public origin is <span class="mono">https://cmms-s74363.onrender.com/</span> — set <span class="mono">APP_URL</span> to the public HTTPS URL in the Render environment, otherwise generated URLs point at localhost. <span class="pill pend">verify in Render</span></td></tr>
+    <tr><td class="mono">APP_KEY</td><td class="mono">(empty)</td><td>Generated at first run / by <span class="mono">php artisan key:generate</span>; never committed. Dockerfile copies <span class="mono">.env.example</span> to <span class="mono">.env</span> when absent. <span class="pill pend">confirm key present in Render env</span></td></tr>
+    <tr><td class="mono">APP_DEBUG</td><td class="mono">true</td><td>Acceptable for local work; must be <span class="mono">false</span> on the public service. Not verifiable from the repository. <span class="pill no">must be false in production — verify</span></td></tr>
+    <tr><td class="mono">DB_CONNECTION</td><td class="mono">sqlite</td><td>Only connection used. <span class="mono">DB_HOST/PORT/DATABASE/USERNAME/PASSWORD</span> are commented out — no database credentials exist in the example file.</td></tr>
+    <tr><td class="mono">CMMS_VESSEL_NAME</td><td class="mono">"OSV Apex Endeavour"</td><td>Read by <span class="mono">config/cmms.php</span>; drives the page title and header of both views.</td></tr>
+    <tr><td class="mono">SESSION_DRIVER</td><td class="mono">database</td><td>Sessions stored in the SQLite <span class="mono">sessions</span> table (Laravel cache/session/job tables come from the three foundation migrations).</td></tr>
+    <tr><td class="mono">SESSION_LIFETIME</td><td class="mono">120</td><td>Minutes; the selected demo role lives in the session for this period.</td></tr>
+    <tr><td class="mono">BCRYPT_ROUNDS</td><td class="mono">12</td><td>Hashing cost for seeded users.</td></tr>
+    <tr><td class="mono">LOG_CHANNEL / LOG_LEVEL</td><td class="mono">stack / debug</td><td>Verbose locally; tighten to <span class="mono">error</span> in production. <span class="pill pend">verify</span></td></tr>
+    <tr><td class="mono">MAIL_*, AWS_*, REDIS_*</td><td>log / empty / null</td><td>Unused by the application — no mail, S3 or Redis code path exists in <span class="mono">routes/</span> or the controller.</td></tr>
+    <tr><td class="mono">VITE_APP_NAME</td><td class="mono">"${APP_NAME}"</td><td>Asset pipeline only.</td></tr>
+  </tbody>
+</table>
+
+<h3>Repository-level configuration relevant to C6</h3>
+<table class="tight">
+  <thead><tr><th style="width:44mm">File / setting</th><th>Observed value and security meaning</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">bootstrap/app.php → trustProxies(at: '*')</td><td>All proxy headers trusted. Required so Render/Cloudflare HTTPS is seen by Laravel, but it is broader than the specific proxy addresses. Known hardening gap (documented in D3 §14.6). <span class="pill pend">narrow in production</span></td></tr>
+    <tr><td class="mono">routes/web.php</td><td>5 routes; POST routes rely on Laravel's web middleware (CSRF) — no custom route middleware is applied.</td></tr>
+    <tr><td class="mono">bootstrap/app.php → shouldRenderJsonWhen(api/* or expectsJson)</td><td>JSON error rendering limited to API/JSON clients; the HTML UI receives redirects with flash messages.</td></tr>
+    <tr><td class="mono">.gitignore</td><td>Ignores <span class="mono">.env</span>, <span class="mono">.env.production</span>, <span class="mono">.env.backup</span>, <span class="mono">storage/*.key</span>, <span class="mono">node_modules</span>, <span class="mono">vendor</span>, <span class="mono">public/build</span>.</td></tr>
+    <tr><td class="mono">.dockerignore</td><td>Excludes <span class="mono">.git</span>, <span class="mono">vendor</span>, <span class="mono">node_modules</span> and both <span class="mono">*.sqlite</span> database files from the image — the image cannot ship a database.</td></tr>
+    <tr><td class="mono">database/*.sqlite</td><td>Not tracked (covered by <span class="mono">database/.gitignore</span>); the live database is never in Git.</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<b>Secret-scan result for this deliverable.</b> Pattern sweep over all 79 tracked files for AWS keys, GitHub
+tokens, OpenAI-style keys, private-key blocks, Slack/Google tokens and assigned
+<span class="mono">password|secret|token|api_key</span> literals returned <strong>zero matches</strong>
+(<span class="mono">composer.lock</span> excluded from the literal-assignment sweep because it legitimately
+contains upstream package metadata). Full method and results are in
+<span class="mono">SUBMISSION_MANIFEST_D1_D7.pdf</span> §5.
+</div>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section>
+<h2 id="s4">4 · Live route inventory</h2>
+
+<p>Source: <span class="mono">routes/web.php</span> (5 application routes) plus the framework health route
+declared in <span class="mono">bootstrap/app.php</span>. Output of
+<span class="mono">php artisan route:list --except-vendor</span> on 24 December 2026:</p>
+
+<table class="tight">
+  <thead>
+    <tr><th style="width:14mm">Method</th><th style="width:44mm">URI</th><th style="width:34mm">Name</th><th style="width:52mm">Controller action</th><th>Server-side role gate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GET/HEAD</td><td class="mono">/</td><td class="mono">cmms.index</td><td class="mono">CmmsController@index</td><td>None — readable by every role</td></tr>
+    <tr><td>POST</td><td class="mono">/role</td><td class="mono">cmms.role</td><td class="mono">CmmsController@switchRole</td><td>None by design: validates <span class="mono">role ∈ {Chief Engineer, Technician, Viewer}</span> and stores it in the session</td></tr>
+    <tr><td>POST</td><td class="mono">/work-orders</td><td class="mono">cmms.wo.create</td><td class="mono">CmmsController@createWorkOrder</td><td><span class="mono">authorizeRole([Chief Engineer, Technician])</span> → 403 otherwise</td></tr>
+    <tr><td>POST</td><td class="mono">/work-orders/{id}/transition</td><td class="mono">cmms.wo.transition</td><td class="mono">CmmsController@transitionWorkOrder</td><td>Per action: <span class="mono">start/submit</span> → Chief+Technician; <span class="mono">return/close</span> → Chief Engineer only</td></tr>
+    <tr><td>POST</td><td class="mono">/spares/issue</td><td class="mono">cmms.spare.issue</td><td class="mono">CmmsController@issueSpare</td><td><span class="mono">authorizeRole([Chief Engineer, Technician])</span> → 403 otherwise</td></tr>
+    <tr><td>GET/HEAD</td><td class="mono">/up</td><td>— (framework)</td><td>Laravel health endpoint from <span class="mono">bootstrap/app.php</span></td><td>Public liveness probe</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>Read the inventory honestly.</strong> There is <em>no authentication route</em>: no <span class="mono">/login</span>,
+<span class="mono">/register</span> or session guard is defined. The <span class="mono">welcome</span> view even
+contains <span class="mono">@if(Route::has('login'))</span> blocks that are permanently false here, so the landing
+page renders only the "Open Console" button. Role enforcement is real and server-side (a 403 is produced by
+<span class="mono">abort_unless</span>), but the role itself is a session string chosen by the visitor.
+This is the principal C6 limitation and is declared in D4 §6 and the manifest.
+</div>
+
+<h3>HTTP behaviour of each endpoint</h3>
+<table class="tight">
+  <thead><tr><th style="width:44mm">Endpoint</th><th style="width:30mm">Success</th><th style="width:34mm">Rejection</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">GET /</td><td>200 + dashboard HTML</td><td>—</td><td>Renders 4 KPI cards and 4 data sections (plans, work orders, spares, audit)</td></tr>
+    <tr><td class="mono">POST /role</td><td>302 redirect to <span class="mono">/</span> + flash "Active role switched to …"</td><td>422 on invalid role (Laravel validation)</td><td>CSRF token required on every POST</td></tr>
+    <tr><td class="mono">POST /work-orders</td><td>302 + "Created WO-… for MP-…"</td><td>403 for Viewer; 422 for bad plan id/priority; 302 + error flash when an active work order already exists for the plan</td><td>Wrapped in a transaction with <span class="mono">lockForUpdate()</span> on the plan row</td></tr>
+    <tr><td class="mono">POST /work-orders/{id}/transition</td><td>302 + "action '…' completed"</td><td>403 (role), 404 (unknown id), 422 (bad action), 302 + error flash when the state guard refuses</td><td>Guard messages: "Only Open work orders can move to In progress.", "Only In progress work orders can be submitted.", "Only Submitted work orders can be returned/closed."</td></tr>
+    <tr><td class="mono">POST /spares/issue</td><td>302 + "Issued N unit of PART."</td><td>403 (Viewer), 422 (bad item/quantity), 302 + "Insufficient stock for … (Available: …)"</td><td>Stock re-checked under row lock before decrement</td></tr>
+  </tbody>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — The status codes above are read directly from the controller source
+(<span class="mono">abort_unless(…, 403)</span>, <span class="mono">abort(404)</span>, Laravel validation 422,
+<span class="mono">redirect()</span> 302). They have <strong>not</strong> been exercised over HTTP against the live
+service for this document. Capture live status codes (e.g. with <span class="mono">curl -i -X POST … -b cookies.txt</span>)
+and attach them to D5 before submission.
+</div>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section>
+<h2 id="s5">5 · Seeded data expectations</h2>
+
+<p>Seeding is performed by <span class="mono">database/seeders/DatabaseSeeder.php</span>, which creates
+<span class="mono">Test User</span> and then calls <span class="mono">VesselCmmsSeeder</span>. Both seeders use
+<span class="mono">firstOrCreate</span> / <span class="mono">updateOrCreate</span>, so re-running is idempotent.</p>
+
+<h3 id="s5-1">5.1 Verified row counts after a clean seed</h3>
+<p>Executed 24 December 2026 against an <strong>isolated</strong> file
+(<span class="mono">/tmp/opencode/seedtest.sqlite</span>) so that no project database was modified:</p>
+
+<pre>$ DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/seedtest.sqlite php artisan migrate:fresh --seed --force
+ 0001_01_01_000000_create_users_table ........ DONE
+ 0001_01_01_000001_create_cache_table ........ DONE
+ 0001_01_01_000002_create_jobs_table ......... DONE
+ 2026_11_26_064403_create_assets_table ....... DONE
+ 2026_11_26_064404_create_maintenance_plans .. DONE
+ 2026_11_26_064405_create_work_orders_table .. DONE
+ 2026_11_26_064406_create_spare_items_table .. DONE
+ 2026_12_13_124416_upgrade_cmms_schema_...... DONE     <span class="o">8 migrations</span>
+ Database\Seeders\VesselCmmsSeeder ........... DONE
+
+users             : <span class="o">4</span>
+assets            : <span class="o">10</span>
+maintenance_plans : <span class="o">8</span>
+work_orders       : <span class="o">6</span>
+spare_items       : <span class="o">6</span>
+spare_movements   : <span class="o">0</span>   (created only when a part is issued)
+audit_logs        : <span class="o">0</span>   (created only when an action is performed)</pre>
+
+<table class="tight">
+  <thead><tr><th style="width:46mm">Expectation</th><th style="width:36mm">Verified value</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Work-order states present</td><td>Closed 2 · In progress 1 · Open 2 · Submitted 1</td><td>All four lifecycle states are represented in seed data</td></tr>
+    <tr><td>Plan trigger mix</td><td>calendar 3 · running_hour 3 · dual 2</td><td>8 plans total (MP-001 … MP-008)</td></tr>
+    <tr><td>Spares at or below minimum</td><td>SPR-003 (2/2) · SPR-005 (1/2)</td><td>Gives a ready-made "low stock" and "insufficient stock" demonstration</td></tr>
+    <tr><td>Movements / audits after seed</td><td>0 / 0</td><td><strong>Important:</strong> a clean seed contains <em>no</em> audit or movement rows. Any screenshot showing them must come from a session where actions were performed.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s5-2">5.2 Asset register (10 assets)</h3>
+<table class="tight">
+  <thead><tr><th style="width:20mm">Code</th><th style="width:44mm">Name</th><th style="width:30mm">Category</th><th style="width:34mm">Location</th><th style="width:16mm">Criticality</th><th class="num">Hours</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">AST-001</td><td>Port Main Engine</td><td>Propulsion</td><td>Main Engine Room</td><td>Critical</td><td class="num">1450.0</td></tr>
+    <tr><td class="mono">AST-002</td><td>Starboard Main Engine</td><td>Propulsion</td><td>Main Engine Room</td><td>Critical</td><td class="num">1420.0</td></tr>
+    <tr><td class="mono">AST-003</td><td>Port Gearbox</td><td>Transmission</td><td>Gearbox Compartment</td><td>High</td><td class="num">1450.0</td></tr>
+    <tr><td class="mono">AST-004</td><td>Starboard Gearbox</td><td>Transmission</td><td>Gearbox Compartment</td><td>High</td><td class="num">1420.0</td></tr>
+    <tr><td class="mono">AST-005</td><td>Generator Set No. 1</td><td>Electrical Power</td><td>Auxiliary Engine Room</td><td>Critical</td><td class="num">2180.0</td></tr>
+    <tr><td class="mono">AST-006</td><td>Bilge Pump</td><td>Bilge System</td><td>Engine Room Lower Deck</td><td>High</td><td class="num">— (no meter)</td></tr>
+    <tr><td class="mono">AST-007</td><td>Fire Pump</td><td>Fire Main</td><td>Engine Room Lower Deck</td><td>Critical</td><td class="num">— (no meter)</td></tr>
+    <tr><td class="mono">AST-008</td><td>Steering Hydraulic Unit</td><td>Steering</td><td>Steering Gear Flat</td><td>Critical</td><td class="num">980.0</td></tr>
+    <tr><td class="mono">AST-009</td><td>Sea-Water Cooling Pump</td><td>Cooling</td><td>Engine Room Starboard</td><td>High</td><td class="num">1890.0</td></tr>
+    <tr><td class="mono">AST-010</td><td>Air Compressor</td><td>Compressed Air</td><td>Engine Room Port Side</td><td>Medium</td><td class="num">640.0</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s5-3">5.3 Maintenance plans and due status on 24 December 2026</h3>
+<p>Rules as implemented in <span class="mono">CmmsController.php</span> lines 44–74 — calendar
+<span class="mono">today &gt;= next_due_date</span>; running-hour
+<span class="mono">current_hours &gt;= last_completed_hours + interval_hours</span>; dual = <strong>OR</strong>;
+date base <span class="mono">Asia/Kuala_Lumpur</span>. Status below was produced by re-running that exact logic
+against the freshly seeded data for 2026-12-24:</p>
+
+<table class="tight">
+  <thead><tr><th style="width:17mm">Plan</th><th style="width:30mm">Asset</th><th style="width:20mm">Trigger</th><th style="width:24mm">Next due</th><th style="width:20mm">Interval</th><th style="width:26mm">Hour target</th><th>Status 24 Dec</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">MP-001</td><td class="mono">AST-006</td><td>calendar</td><td class="mono">2026-12-01</td><td>30 d</td><td>—</td><td><span class="pill no">DUE</span> (past date)</td></tr>
+    <tr><td class="mono">MP-002</td><td class="mono">AST-007</td><td>calendar</td><td class="mono">2026-12-10</td><td>14 d</td><td>—</td><td><span class="pill no">DUE</span> (past date)</td></tr>
+    <tr><td class="mono">MP-003</td><td class="mono">AST-008</td><td>calendar</td><td class="mono">2026-12-25</td><td>30 d</td><td>—</td><td><span class="pill ok">Scheduled</span> (tomorrow)</td></tr>
+    <tr><td class="mono">MP-004</td><td class="mono">AST-005</td><td>running_hour</td><td class="mono">2026-12-20</td><td>30 d</td><td>1930 + 250 = <strong>2180</strong></td><td><span class="pill no">DUE</span> — 2180 ≥ 2180 (<strong>equality boundary</strong>)</td></tr>
+    <tr><td class="mono">MP-005</td><td class="mono">AST-009</td><td>running_hour</td><td class="mono">2026-12-22</td><td>30 d</td><td>1600 + 300 = 1900</td><td><span class="pill ok">Scheduled</span> — 1890 &lt; 1900</td></tr>
+    <tr><td class="mono">MP-006</td><td class="mono">AST-010</td><td>running_hour</td><td class="mono">2026-12-28</td><td>30 d</td><td>450 + 200 = 650</td><td><span class="pill ok">Scheduled</span> — 640 &lt; 650</td></tr>
+    <tr><td class="mono">MP-007</td><td class="mono">AST-001</td><td>dual</td><td class="mono">2026-12-01</td><td>30 d</td><td>1200 + 250 = 1450</td><td><span class="pill no">DUE</span> — both legs true (1450 ≥ 1450)</td></tr>
+    <tr><td class="mono">MP-008</td><td class="mono">AST-002</td><td>dual</td><td class="mono">2026-12-28</td><td>30 d</td><td>1200 + 250 = 1450</td><td><span class="pill ok">Scheduled</span> — future date <em>and</em> 1420 &lt; 1450</td></tr>
+  </tbody>
+</table>
+<p class="small">Expected dashboard display: <strong>4 plans "Due / Action Needed"</strong> (MP-001, MP-002, MP-004, MP-007)
+and <strong>4 "Scheduled"</strong>, with a Maintenance Plans KPI of 8. Because seed dates are fixed, this
+state drifts over time: MP-003 (25 Dec) becomes due the day after this document's date. Screenshots must be
+taken and dated together with this table.</p>
+
+<h3 id="s5-4">5.4 Work orders, spares and seeded users</h3>
+<table class="tight">
+  <thead><tr><th style="width:26mm">WO number</th><th style="width:22mm">Plan</th><th style="width:26mm">Priority</th><th style="width:30mm">Status</th><th style="width:26mm">Assigned</th><th>Scheduled</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">WO-2026-001</td><td class="mono">MP-007</td><td>High</td><td>In progress</td><td>Tech. Danish</td><td class="mono">2026-12-05</td></tr>
+    <tr><td class="mono">WO-2026-002</td><td class="mono">MP-004</td><td>High</td><td>Open</td><td>Tech. Danish</td><td class="mono">2026-12-12</td></tr>
+    <tr><td class="mono">WO-2026-003</td><td class="mono">MP-001</td><td>Medium</td><td>Submitted</td><td>Tech. Danish</td><td class="mono">2026-12-01</td></tr>
+    <tr><td class="mono">WO-2026-004</td><td class="mono">MP-002</td><td>High</td><td>Closed</td><td>Tech. Danish</td><td class="mono">2026-11-26</td></tr>
+    <tr><td class="mono">WO-2026-005</td><td class="mono">MP-005</td><td>Medium</td><td>Open</td><td>Tech. Danish</td><td class="mono">2026-12-14</td></tr>
+    <tr><td class="mono">WO-2026-006</td><td class="mono">MP-006</td><td>Low</td><td>Closed</td><td>Tech. Danish</td><td class="mono">2026-11-28</td></tr>
+  </tbody>
+</table>
+
+<table class="tight">
+  <thead><tr><th style="width:24mm">Part code</th><th style="width:56mm">Name</th><th style="width:14mm">Unit</th><th class="num" style="width:18mm">Stock</th><th class="num" style="width:18mm">Min</th><th>State</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">SPR-001</td><td>Marine Lube Oil Filter Element</td><td>pcs</td><td class="num">12</td><td class="num">4</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td class="mono">SPR-002</td><td>Fuel Injection High-Pressure Seal Kit</td><td>set</td><td class="num">6</td><td class="num">2</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td class="mono">SPR-003</td><td>Generator Lube Filter Cartridge</td><td>pcs</td><td class="num">2</td><td class="num">2</td><td><span class="pill pend">AT MINIMUM</span></td></tr>
+    <tr><td class="mono">SPR-004</td><td>ISO VG 46 Hydraulic Oil</td><td>liter</td><td class="num">80</td><td class="num">30</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td class="mono">SPR-005</td><td>Cooling Pump Neoprene Impeller</td><td>pcs</td><td class="num">1</td><td class="num">2</td><td><span class="pill no">BELOW MINIMUM</span></td></tr>
+    <tr><td class="mono">SPR-006</td><td>Air Compressor Intake Filter Cartridge</td><td>pcs</td><td class="num">5</td><td class="num">2</td><td><span class="pill ok">OK</span></td></tr>
+  </tbody>
+</table>
+
+<table class="tight">
+  <thead><tr><th style="width:34mm">Seeded e-mail</th><th style="width:34mm">Display name</th><th style="width:34mm">Role</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">chief@seriilmu.local</td><td>Chief Eng. Harith</td><td>Chief Engineer</td><td>Full approval rights (return/close)</td></tr>
+    <tr><td class="mono">tech@seriilmu.local</td><td>Tech. Danish</td><td>Technician</td><td>Create/start/submit, spare issue</td></tr>
+    <tr><td class="mono">viewer@seriilmu.local</td><td>Viewer Amir</td><td>Viewer</td><td>Read-only; every write route returns 403</td></tr>
+    <tr><td class="mono">test@example.com</td><td>Test User</td><td>Viewer</td><td>Created by <span class="mono">DatabaseSeeder</span> as a test/demo account</td></tr>
+  </tbody>
+</table>
+<p class="small">These are synthetic addresses in the reserved <span class="mono">.local</span>/
+<span class="mono">example.com</span> namespaces; they are not real accounts and no password value is printed
+in this submission. Password material exists only inside the seeder file and the local database.</p>
+
+<h3 id="s5-5">5.5 Naming reconciliation against the assessment brief</h3>
+<div class="gap">
+<b>Discrepancy — vessel name and asset codes.</b> The submission brief for these PDFs refers to
+"<em>Training Vessel Seri Ilmu</em>" and asset codes "<em>A01–A10</em>". The repository at
+<span class="mono">f03b572</span> says otherwise, and both statements cannot be true at once:
+<ul style="margin-top:2mm">
+  <li><strong>Displayed vessel name is "OSV Apex Endeavour"</strong> — <span class="mono">config/cmms.php</span>
+  default, <span class="mono">.env.example</span> (<span class="mono">CMMS_VESSEL_NAME</span>), both Blade views,
+  and the seeded <span class="mono">vessel_name</span> column. Commit <span class="mono">f03b572</span> is titled
+  <em>"…rename vessel to OSV Apex Endeavour"</em>. The live page title observed on 24 Dec 2026 reads
+  <span class="mono">Ship CMMS — OSV Apex Endeavour</span>.</li>
+  <li><strong>"Training Vessel Seri Ilmu" survives in two dead places</strong>: the column default in
+  <span class="mono">database/migrations/2026_12_13_124416_upgrade_cmms_schema_for_mna400.php</span>
+  (line 19) and the controller variable <span class="mono">'vesselName' =&gt; 'Training Vessel Seri Ilmu'</span>
+  in <span class="mono">CmmsController.php</span> line 90, which no view consumes.</li>
+  <li><strong>Asset codes are <span class="mono">AST-001</span> … <span class="mono">AST-010</span></strong>
+  (unique index on <span class="mono">asset_code</span>), not A01–A10. No "A01" literal exists anywhere in
+  <span class="mono">app/</span>, <span class="mono">database/</span>, <span class="mono">resources/</span> or
+  <span class="mono">routes/</span>.</li>
+</ul>
+<b>Action:</b> confirm with the lecturer which vessel name and code scheme the assessment expects, then either
+align the two dead code sites (and re-freeze the commit) or state the mapping explicitly in the report.
+<span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section>
+<h2 id="s6">6 · Role-switch overview and server-side enforcement</h2>
+
+<p>The header of the dashboard carries a role <span class="mono">&lt;select&gt;</span> with the three roles and a
+"Switch Role" button that POSTs to <span class="mono">/role</span>. The chosen value is stored in the session
+key <span class="mono">cmms_role</span> and mapped to a display name by
+<span class="mono">CmmsController::currentActor()</span>. Unknown values fall back to Viewer.</p>
+
+<table class="tight">
+  <thead><tr><th style="width:28mm">Role</th><th style="width:30mm">Session actor</th><th style="width:56mm">Permitted POST actions</th><th>Enforcement point</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Chief Engineer</strong></td><td>Chief Eng. Harith</td><td>create WO · start · submit · return · close · issue spare · switch role</td><td rowspan="3" class="mono">CmmsController.php<br>authorizeRole()<br>line 26–29<br><br>abort_unless(…, 403)</td></tr>
+    <tr><td><strong>Technician</strong></td><td>Tech. Danish</td><td>create WO · start · submit · issue spare · switch role<br><em>cannot</em> return or close</td></tr>
+    <tr><td><strong>Viewer</strong></td><td>Viewer Amir</td><td>switch role only — read-only everywhere else</td></tr>
+  </tbody>
+</table>
+
+<h3>State machine as enforced in code</h3>
+<pre>Open ──start (Chief|Technician)──▶ In progress ──submit (Chief|Technician)──▶ Submitted
+ ▲                                      ▲                                      │
+ └────────── return (Chief, reason required) ──────────────────────────────────┤
+                                                                               └──close (Chief)──▶ Closed
+                                                                                                      │
+                                                     close also advances the plan: ──────────────────────┘
+                                                     next_due_date = actual_completed_date + interval_days
+                                                     last_completed_date = actual_completed_date
+                                                     last_completed_hours = actual_completed_hours ?? existing</pre>
+
+<table class="tight">
+  <thead><tr><th style="width:22mm">Action</th><th style="width:26mm">From state</th><th style="width:34mm">Roles allowed</th><th>Server-side guards and side effects</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">create</td><td>— (from a plan)</td><td>Chief, Technician</td><td>Validates <span class="mono">maintenance_plan_id</span> exists and <span class="mono">priority ∈ {Low, Medium, High}</span>; locks the plan row; rejects if an Open/In progress/Submitted work order already exists for that plan; writes <span class="mono">CREATE_WORK_ORDER</span> audit</td></tr>
+    <tr><td class="mono">start</td><td>Open</td><td>Chief, Technician</td><td>Refuses unless status is exactly "Open"</td></tr>
+    <tr><td class="mono">submit</td><td>In progress</td><td>Chief, Technician</td><td>Refuses unless "In progress"; completion notes default to a fixed sentence when blank; completion date defaults to today (<span class="mono">Asia/Kuala_Lumpur</span>)</td></tr>
+    <tr><td class="mono">return</td><td>Submitted</td><td><strong>Chief Engineer only</strong></td><td>Non-blank <span class="mono">return_reason</span> enforced <em>before</em> the transaction; returns the order to In progress</td></tr>
+    <tr><td class="mono">close</td><td>Submitted</td><td><strong>Chief Engineer only</strong></td><td>Refuses unless "Submitted"; stamps <span class="mono">approved_by</span>/<span class="mono">approved_at</span>; advances the plan baseline (see above)</td></tr>
+    <tr><td class="mono">issue spare</td><td>—</td><td>Chief, Technician</td><td>Validates item and quantity ≥ 1; locks the stock row; refuses when stock is insufficient; writes a negative <span class="mono">quantity_delta</span> movement and an <span class="mono">ISSUE_SPARE</span> audit in the same transaction</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+<strong>What "role switch" does and does not prove (C6).</strong> It proves that authorisation decisions are
+taken on the <em>server</em>, from session state, inside the request — a Viewer cannot reach a write path by
+crafting a direct POST, because <span class="mono">abort_unless()</span> fires before any write. It does
+<strong>not</strong> prove identity: there is no login, so any visitor can elect to become the Chief Engineer.
+The rubric's C6 wording ("enforces roles on the server, including direct requests … least-privilege controls")
+is therefore satisfied in mechanism but not in identity assurance. This is declared rather than hidden, in
+D4 §6, D5 §2 and the submission manifest.
+</div>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section>
+<h2 id="s7">7 · Synthetic-data declaration</h2>
+
+<div class="note" style="font-size:9pt">
+<p><strong>Declaration.</strong> All operational data served by this system is <strong>synthetic demonstration
+data</strong>. Specifically:</p>
+<ul>
+  <li>The vessel is fictional. "OSV Apex Endeavour" (and the legacy string "Training Vessel Seri Ilmu") is a
+  training-asset name, not a real vessel, not an actual UMT vessel, and not associated with any shipowner,
+  class society or flag State.</li>
+  <li>All 10 assets, 8 maintenance plans, 6 work orders, 6 spare items, 4 seeded users, and any spare
+  movements or audit rows are produced by <span class="mono">database/seeders/VesselCmmsSeeder.php</span> and
+  <span class="mono">DatabaseSeeder.php</span> — no operational record was imported from any company or vessel.</li>
+  <li>All maintenance intervals (14/30 days, 200/250/300 running hours), hour-meter readings, criticality
+  ratings and stock quantities are <strong>invented for teaching purposes</strong>. They are not
+  manufacturer-recommended, class-approved or statutory intervals and must never be used for real maintenance
+  decisions.</li>
+  <li>The display names "Chief Eng. Harith", "Tech. Danish" and "Viewer Amir" are fictional personas.</li>
+  <li>No real crew data, personal data, commercial data, certificates, serial numbers or approval references
+  are present.</li>
+  <li>Use classification: educational prototype for MNA4003 assessment only — not approved for shipboard,
+  commercial, class-society or flag-State use.</li>
+</ul>
+</div>
+
+<h2 id="s8">8 · Evidence capture placeholders</h2>
+<p>No screenshot image files exist anywhere in the repository
+(<span class="mono">find . -name "*.png"</span> outside <span class="mono">node_modules</span>/<span class="mono">vendor</span>
+returns nothing), so every capture slot below is an explicit placeholder to be filled before upload.</p>
+
+<div class="shot">
+<span class="shot-id">[WEB-01] Dashboard overview</span> — capture the live or local dashboard at 1440×900 showing:
+vessel header ("OSV Apex Endeavour"), active role, the <strong>four KPI cards</strong> (Assets 10, Maintenance
+Plans 8 with due count, Work Orders 6 with active count, Spare Items 6 with low-stock count), the sidebar
+navigation and the first plan rows. Expected KPI values from §5.1/§5.3.
+<br><span class="small">Target page: D1 §5 · D5 §2 · also satisfies the "Dashboard 4-table check" in D5 §4.</span>
+</div>
+
+<div class="shot">
+<span class="shot-id">[WEB-06] Landing page</span> — capture <span class="mono">/</span>… note that the landing page
+<strong>is</strong> <span class="mono">/</span>; the console is reached by the "Open Console" button which also
+targets <span class="mono">/</span>. Capture the "Engineering Heritage · Ship CMMS" hero, feature cards and the
+vessel name in the browser title.
+<br><span class="small">Source: <span class="mono">resources/views/welcome.blade.php</span></span>
+</div>
+
+<div class="shot">
+<span class="shot-id">[WSL-02] Migration status and seeded counts</span> — run and capture:
+<span class="mono">php artisan migrate:status</span> (expect 8 rows, all "Ran") and the row counts from §5.1.
+</div>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — Attach WEB-01, WEB-06 and WSL-02 images (PNG) at these positions when
+building the final PDF package. Image files were not present in the repository at
+<span class="mono">f03b572</span>, so they could not be embedded here.
+</div>
+</section>
+
+<!-- ============================ 9 ============================ -->
+<section>
+<h2 id="s9">9 · Limitations and gaps affecting C3, C5 and C6</h2>
+
+<p>These are stated so that no reader over-reads the evidence above. Each item is traceable to the repository.</p>
+
+<table class="tight">
+  <thead><tr><th style="width:10mm">#</th><th style="width:46mm">Limitation</th><th style="width:56mm">Evidence</th><th style="width:24mm">Rubric</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>No authentication; role is a session selector</td><td>No login route in <span class="mono">routes/web.php</span>; <span class="mono">switchRole()</span> writes to session</td><td>C6</td><td><span class="pill no">disclosed gap</span></td></tr>
+    <tr><td>2</td><td>Audit actor is a mapped free-text name, not a non-repudiable identity</td><td><span class="mono">audit_logs.actor_name</span> string column, no FK</td><td>C6</td><td><span class="pill pend">disclosed</span></td></tr>
+    <tr><td>3</td><td><span class="mono">trustProxies(at: '*')</span> trusts every proxy</td><td><span class="mono">bootstrap/app.php</span></td><td>C6</td><td><span class="pill pend">harden</span></td></tr>
+    <tr><td>4</td><td>No SQL <span class="mono">CHECK</span> constraints for status/priority/stock; status is enforced by controller validation only</td><td>Migration files contain no <span class="mono">-&gt;check()</span> calls</td><td>C2/C6</td><td><span class="pill pend">disclosed</span></td></tr>
+    <tr><td>5</td><td>Seeder failure is hidden by <span class="mono">db:seed --force || true</span> in <span class="mono">docker/start.sh</span></td><td><span class="mono">docker/start.sh</span> line 12</td><td>C5</td><td><span class="pill pend">reliability</span></td></tr>
+    <tr><td>6</td><td>SQLite lives inside the container; persistence across redeploys is not proven</td><td>Single-service Dockerfile; no Render disk configuration in repo</td><td>C5</td><td><span class="pill no">verify</span></td></tr>
+    <tr><td>7</td><td>First live request returned HTTP 502 (cold start)</td><td>§2.1, 24 Dec 2026</td><td>C5</td><td><span class="pill pend">observed</span></td></tr>
+    <tr><td>8</td><td>Only two automated tests exist (2 assertions)</td><td><span class="mono">php artisan test</span>, §10</td><td>C7</td><td><span class="pill no">thin</span></td></tr>
+    <tr><td>9</td><td>Spare issue does not require the target work order to be open, nor match the spare's asset</td><td><span class="mono">issueSpare()</span> lines 246–293</td><td>C3</td><td><span class="pill pend">disclosed</span></td></tr>
+    <tr><td>10</td><td>Closing without entering actual hours leaves the running-hour baseline unchanged</td><td><span class="mono">$wo->actual_completed_hours ?? $plan-&gt;last_completed_hours</span> line 223</td><td>C3</td><td><span class="pill pend">disclosed</span></td></tr>
+    <tr><td>11</td><td>Dead vessel-name string remains in one migration default and one controller variable</td><td>§5.5</td><td>C3</td><td><span class="pill pend">cleanup</span></td></tr>
+    <tr><td>12</td><td>PostgreSQL, Cloudflare Tunnel, Compose/Nginx described in the rubric are not implemented</td><td>No such files in <span class="mono">git ls-files</span></td><td>C5</td><td><span class="pill no">deviation</span></td></tr>
+  </tbody>
+</table>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — Rubric C5 descriptor level 4 refers to "documented Docker and
+<strong>PostgreSQL</strong> configuration" and "the Cloudflare deployment path … student identifier domain".
+The repository implements Docker + <strong>SQLite</strong> on Render with a Cloudflare-proxied hostname, and
+contains no PostgreSQL or Tunnel configuration. Decide with the lecturer whether this is an approved
+equivalent arrangement or a deviation to be declared in the manifest; do not restate unimplemented items as
+implemented.
+</div>
+</section>
+
+<!-- ============================ 10 ============================ -->
+<section>
+<h2 id="s10">10 · Reproduction commands</h2>
+<p>All commands below were executed in this environment on 24 December 2026 unless marked otherwise.</p>
+
+<h3>10.1 Confirm the frozen release</h3>
+<pre>cd /home/aznan/laravel/CMMS_S74363
+git rev-parse HEAD
+<span class="o"># f03b572dd570f26f0199fe13c2205cc239f1a3ec</span>
+git status --short          <span class="c"># expect only ?? docs/MNA4003_Report_S74363.md</span></pre>
+
+<h3>10.2 Route inventory and versions</h3>
+<pre>php artisan route:list --except-vendor
+php artisan --version        <span class="o"># Laravel Framework 13.44.1</span>
+php -v | head -1             <span class="o"># PHP 8.5.4</span>
+composer -V                  <span class="o"># Composer version 2.9.5</span></pre>
+
+<h3>10.3 Clean migrate and seed on an isolated database</h3>
+<pre>rm -f /tmp/opencode/seedtest.sqlite &amp;&amp; touch /tmp/opencode/seedtest.sqlite
+DB_CONNECTION=sqlite DB_DATABASE=/tmp/opencode/seedtest.sqlite \
+  php artisan migrate:fresh --seed --force
+<span class="c"># then count rows (no sqlite3 CLI is installed in this WSL image — use PHP)</span>
+php -r '$p=new PDO("sqlite:/tmp/opencode/seedtest.sqlite");
+  foreach(["users","assets","maintenance_plans","work_orders","spare_items",
+           "spare_movements","audit_logs"] as $t)
+    echo str_pad($t,20).": ".$p-&gt;query("SELECT COUNT(*) FROM $t").PHP_EOL;'</pre>
+
+<h3>10.4 Automated tests</h3>
+<pre>php artisan test
+<span class="c"># {"tool":"phpunit","result":"passed","tests":2,"passed":2,"assertions":2,"duration_ms":1020}</span>
+<span class="c"># second run on the same day: tests 2, passed 2, assertions 2, duration_ms 1141</span></pre>
+
+<h3>10.5 Live service check</h3>
+<pre>curl -sS -o /dev/null -w "HTTP:%{http_code} bytes:%{size_download}\n" \
+     --max-time 25 https://cmms-s74363.onrender.com/
+curl -sSI --max-time 25 https://cmms-s74363.onrender.com/ | head -15
+curl -sS --max-time 25 https://cmms-s74363.onrender.com/ | grep -o "&lt;title&gt;[^&lt;]*&lt;/title&gt;"</pre>
+
+<h3>10.6 Secret scan (repeatable)</h3>
+<pre>cd /home/aznan/laravel/CMMS_S74363
+git ls-files -z | xargs -0 grep -InE \
+ "(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|eyJhbGciOi[A-Za-z0-9_-]{20,})" \
+ | grep -v composer.lock
+<span class="c"># expected: no output</span>
+git ls-files | grep -E "^\.env$"   <span class="c"># expected: no output (.env is ignored, never tracked)</span></pre>
+
+<div class="footer-note">
+D1 — Hosted System · Muhammad Aznan Bin Osman (S74363) · MNA4003 Semester I 2026/2027 ·
+Rubric C3, C5, C6 · Release <span class="mono">f03b572</span> · 24 December 2026 ·
+All data synthetic; no secrets reproduced.
+</div>
+</section>
+
+</body>
+</html>

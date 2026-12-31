@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D4 — User and Deployment Guides</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="cover-band">
+    <p class="kicker">MNA4003 Individual Final Project · Semester I, Session 2026/2027</p>
+    <h1>D4 — User and Deployment Guides</h1>
+    <h2>End-user handbook · Local WSL setup · Render runbook · Troubleshooting · README gap list</h2>
+  </div>
+  <div class="cover-body">
+    <table class="meta">
+      <tr><td>Student</td><td>Muhammad Aznan Bin Osman — <strong>S74363</strong></td></tr>
+      <tr><td>Course / Lecturer</td><td>MNA4003 · Dr. Anuar Abu Bakar · UMT Faculty of Ocean Engineering Technology</td></tr>
+      <tr><td>Assessment reference</td><td>FE-MNA4003-S12026-2027 (Individual Final Project)</td></tr>
+      <tr><td>Deliverable</td><td>D4 — User and deployment guides</td></tr>
+      <tr><td>Rubric criteria</td><td><strong>C5</strong> Deployment and reproducibility (10) · <strong>C8</strong> Usability and documentation (5)</td></tr>
+      <tr><td>Document date</td><td>24 December 2026</td></tr>
+      <tr><td>Repository</td><td class="mono">git@github.com:aznann64/CMMS_S74363.git</td></tr>
+      <tr><td>Frozen release</td><td class="mono">main @ f03b572dd570f26f0199fe13c2205cc239f1a3ec</td></tr>
+      <tr><td>Live URL</td><td class="mono">https://cmms-s74363.onrender.com/</td></tr>
+    </table>
+
+    <h3>Source grounding statement</h3>
+    <p class="small">All behaviour described here was read from the source at
+    <span class="mono">f03b572</span> or executed in this environment on 24 December 2026 (versions, commands
+    and test output are copied from actual output). Nothing is assumed. Where a step depends on a service
+    setting that the repository cannot reveal, it is marked
+    <span class="verify" style="display:inline;padding:0.3mm 1.5mm;margin:0">[VERIFY / ADD MANUALLY]</span>.
+    No password, API key or secret value appears in this document.</p>
+  </div>
+  <div class="cover-foot">
+    Generated 24 December 2026 · Print-ready A4 · All data synthetic · No secrets reproduced.
+  </div>
+</section>
+
+<!-- ============================ TOC ============================ -->
+<section class="toc pagebreak">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#s1">1 · Document control</a></li>
+    <li><a href="#s2">2 · Part A — End-user guide</a></li>
+    <li class="l2"><a href="#s2-1">2.1 Getting started (there is no login)</a></li>
+    <li class="l2"><a href="#s2-2">2.2 Reading the dashboard</a></li>
+    <li class="l2"><a href="#s2-3">2.3 Chief Engineer workflow</a></li>
+    <li class="l2"><a href="#s2-4">2.4 Technician workflow</a></li>
+    <li class="l2"><a href="#s2-5">2.5 Viewer workflow</a></li>
+    <li class="l2"><a href="#s2-6">2.6 Approval and closure rules</a></li>
+    <li class="l2"><a href="#s2-7">2.7 Spare-part issuance</a></li>
+    <li class="l2"><a href="#s2-8">2.8 Worked examples on the seeded data</a></li>
+    <li><a href="#s3">3 · Part B — Local WSL setup</a></li>
+    <li><a href="#s4">4 · Part C — Render deployment runbook</a></li>
+    <li><a href="#s5">5 · Part D — Troubleshooting</a></li>
+    <li><a href="#s6">6 · Part E — Exact gap list against README.md</a></li>
+    <li><a href="#s7">7 · Evidence capture placeholders</a></li>
+    <li><a href="#s8">8 · Verification commands</a></li>
+  </ul>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="pagebreak">
+<h2 id="s1">1 · Document control</h2>
+<table class="kv">
+  <tr><td>Audience</td><td>Assessors, and any second person asked to install, run or operate the system</td></tr>
+  <tr><td>Scope</td><td>End-user operation (3 roles), local installation on WSL2, cloud deployment on Render, fault diagnosis, and the documentation gap list</td></tr>
+  <tr><td>Prerequisite knowledge</td><td>Basic Laravel/PHP familiarity for Parts B–C; none required for Part A</td></tr>
+  <tr><td>Verified environment</td><td>Ubuntu 26.04.1 LTS on WSL2 · kernel 6.18.58.1-microsoft-standard-WSL2 · PHP 8.5.4 · Composer 2.9.5 · Node v26.13.1 · npm 11.20.0 · Docker 29.10.2</td></tr>
+  <tr><td>Database</td><td>SQLite (<span class="mono">database/database.sqlite</span>) — no external database server required</td></tr>
+  <tr><td>Authentication</td><td><strong>None.</strong> Roles are selected in the page header, not logged into</td></tr>
+</table>
+</section>
+
+<!-- ============================ 2 ============================ -->
+<section class="pagebreak">
+<h2 id="s2">2 · Part A — End-user guide</h2>
+
+<h3 id="s2-1">2.1 Getting started (there is no login)</h3>
+<ol>
+  <li>Open <span class="mono">https://cmms-s74363.onrender.com/</span> in a browser. The landing page shows
+  the vessel identity and an <strong>Open Console</strong> button.</li>
+  <li>Press <strong>Open Console</strong>. You arrive at the dashboard. No user name or password is ever
+  requested, because this release contains no authentication.</li>
+  <li>In the top-right header, use the <strong>Role</strong> drop-down and press <strong>Switch Role</strong>.
+  The page reloads showing <em>Active User</em> and the selected role. Your choice is stored in the session
+  for 120 minutes.</li>
+  <li>Use the left-hand navigation (Overview · Maintenance Plans · Work Orders · Spare Parts · Audit Trail)
+  to jump to a section, or simply scroll — everything is on one page.</li>
+</ol>
+
+<div class="gap">
+<b>Read this before you rely on the role system.</b> The role selector is a <em>demonstration</em> control,
+not an identity check. Anyone who can reach the page can select "Chief Engineer". The server does enforce the
+selected role on every write request (a Viewer's direct POST is refused with HTTP 403), so the permission
+logic is real — but <strong>who you are</strong> is not verified. Do not treat this system as access-controlled
+for any real purpose.
+</div>
+
+<h3 id="s2-2">2.2 Reading the dashboard</h3>
+<table class="tight">
+  <thead><tr><th style="width:40mm">Element</th><th style="width:44mm">Meaning</th><th>How to read it</th></tr></thead>
+  <tbody>
+    <tr><td>KPI — Assets</td><td>Total registered assets</td><td>10 on a fresh seed</td></tr>
+    <tr><td>KPI — Maintenance Plans</td><td>Total plans, with a meta line counting those currently due</td><td>Meta turns red when at least one plan is due</td></tr>
+    <tr><td>KPI — Work Orders</td><td>Total work orders, with a meta line counting active ones</td><td>Active = Open, In progress or Submitted</td></tr>
+    <tr><td>KPI — Spare Items</td><td>Total stocked parts, with a meta line counting those at/below minimum</td><td>Meta turns amber when stock is low</td></tr>
+    <tr><td>Plan status pill</td><td><span class="pill no">Due / Action Needed</span> or <span class="pill ok">Scheduled</span></td><td>There is <strong>no separate "Overdue" label</strong> — a plan past its date simply reads "Due / Action Needed"</td></tr>
+    <tr><td>Date basis</td><td><span class="mono">Asia/Kuala_Lumpur</span></td><td>The header shows today's date in vessel time; all due comparisons use it</td></tr>
+    <tr><td>Flash messages</td><td>Green "Confirmed." or red "Action failed."</td><td>Appears directly under the header after every form submission</td></tr>
+    <tr><td>Sidebar footer</td><td>Active Watch — name and role</td><td>Which persona you are currently acting as</td></tr>
+  </tbody>
+</table>
+
+<h4>How "due" is decided (the rule behind the pill)</h4>
+<table class="tight">
+  <thead><tr><th style="width:28mm">Trigger type</th><th style="width:76mm">Rule</th><th>Example from seed data</th></tr></thead>
+  <tbody>
+    <tr><td>Calendar</td><td>Due when <span class="mono">today &gt;= next_due_date</span> — <strong>equality counts as due</strong></td><td>MP-001 (due 1 Dec) and MP-002 (10 Dec) read Due; MP-003 (25 Dec) reads Scheduled</td></tr>
+    <tr><td>Running hour</td><td>Due when <span class="mono">current_hours &gt;= last_completed_hours + interval_hours</span></td><td>MP-004: 2180 ≥ 1930+250=2180 → <strong>Due</strong>. MP-005: 1890 &lt; 1900 → Scheduled</td></tr>
+    <tr><td>Dual</td><td>Due when <strong>either</strong> the calendar rule <strong>or</strong> the hour rule is true (<strong>OR</strong>, not AND)</td><td>MP-007: both true → Due. MP-008: both false → Scheduled</td></tr>
+    <tr><td>No hour meter</td><td>If the asset has no hour meter, the hour leg is simply false</td><td>Bilge pump (AST-006) and fire pump (AST-007) are calendar-only</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s2-3">2.3 Chief Engineer workflow</h3>
+<p>The Chief Engineer is the only role that can approve and close work.</p>
+<ol>
+  <li><strong>Find due work.</strong> In <em>Maintenance Plans</em>, look for
+  <span class="pill no">Due / Action Needed</span>. Confirm the asset, interval and last completion.</li>
+  <li><strong>Create a work order.</strong> In <em>Maintenance Plans</em>, choose the plan, set
+  <em>Priority</em> (Low / Medium / High) and optionally an assignee, then submit the row.
+  <em>If an Open, In progress or Submitted work order already exists for that plan, the request is refused</em>
+  with "Active work order already exists for plan …" — this is intentional and prevents duplicate jobs.</li>
+  <li><strong>Progress it.</strong> In <em>Work Orders</em>, use the action drop-down:
+  <strong>Start (In progress)</strong> → <strong>Submit</strong>.</li>
+  <li><strong>Review.</strong> When a technician submits, the order shows completion notes and completion date.
+  You may <strong>Return (Chief Eng)</strong> it with a mandatory reason — the reason field cannot be blank —
+  which sends it back to <em>In progress</em>, or you may <strong>Close (Chief Eng)</strong>.</li>
+  <li><strong>Closing has a consequence.</strong> Closing advances the plan: the next due date becomes
+  <em>completion date + interval (days)</em>, the last-completed date is set, and the last-completed hours are
+  updated if actual hours were entered (otherwise the old baseline is kept).</li>
+  <li><strong>Issue parts.</strong> Use <em>Spare Parts &amp; Stock Issue</em> (see §2.7).</li>
+  <li><strong>Check the trail.</strong> <em>Recent Audit Trail</em> shows who did what; <em>Spare Parts</em>
+  shows the movement rows.</li>
+</ol>
+
+<h3 id="s2-4">2.4 Technician workflow</h3>
+<ol>
+  <li>Select the <strong>Technician</strong> role in the header.</li>
+  <li>Create work orders for due plans, start them, and record progress.</li>
+  <li>Submit completed work: enter completion notes, the completion date and — for hour-metered assets — the
+  <em>actual completed hours</em>. Leaving hours blank keeps the previous hour baseline, which can leave a
+  running-hour plan looking overdue longer than intended (see §5).</li>
+  <li>Issue spare parts against the job.</li>
+  <li><strong>You cannot return or close.</strong> Those two actions are restricted to the Chief Engineer; the
+  server refuses them with HTTP 403 if attempted.</li>
+</ol>
+
+<h3 id="s2-5">2.5 Viewer workflow</h3>
+<ul>
+  <li>View every section: KPIs, plans, work orders, stock and audit trail.</li>
+  <li>Switch roles (this is a demonstration control).</li>
+  <li><strong>Cannot</strong> create, start, submit, return, close or issue — each write route returns
+  <strong>HTTP 403</strong>. The refusal happens on the server before any data changes.</li>
+  <li>Useful for reporting and status visibility without risk of changing records.</li>
+</ul>
+
+<h3 id="s2-6">2.6 Approval and closure rules</h3>
+<pre>Open ──start (Chief|Technician)──▶ In progress ──submit (Chief|Technician)──▶ Submitted
+ ▲                                      ▲                                      │
+ └────────── return (Chief only, reason required) ─────────────────────────────┤
+                                                                               └──close (Chief only)──▶ Closed</pre>
+
+<table class="tight">
+  <thead><tr><th style="width:20mm">Action</th><th style="width:26mm">Allowed from</th><th style="width:34mm">Chief Engineer</th><th style="width:34mm">Technician</th><th>Viewer</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">Create work order</td><td>any plan without an active order</td><td><span class="pill ok">Yes</span></td><td><span class="pill ok">Yes</span></td><td><span class="pill no">403</span></td></tr>
+    <tr><td class="mono">start</td><td>Open</td><td><span class="pill ok">Yes</span></td><td><span class="pill ok">Yes</span></td><td><span class="pill no">403</span></td></tr>
+    <tr><td class="mono">submit</td><td>In progress</td><td><span class="pill ok">Yes</span></td><td><span class="pill ok">Yes</span></td><td><span class="pill no">403</span></td></tr>
+    <tr><td class="mono">return</td><td>Submitted, reason required</td><td><span class="pill ok">Yes</span></td><td><span class="pill no">403</span></td><td><span class="pill no">403</span></td></tr>
+    <tr><td class="mono">close</td><td>Submitted</td><td><span class="pill ok">Yes</span></td><td><span class="pill no">403</span></td><td><span class="pill no">403</span></td></tr>
+    <tr><td class="mono">issue spare</td><td>any, with stock</td><td><span class="pill ok">Yes</span></td><td><span class="pill ok">Yes</span></td><td><span class="pill no">403</span></td></tr>
+    <tr><td class="mono">switch role</td><td>—</td><td><span class="pill ok">Yes</span></td><td><span class="pill ok">Yes</span></td><td><span class="pill ok">Yes</span></td></tr>
+  </tbody>
+</table>
+
+<p class="small"><strong>Guard messages you will see</strong> (verbatim from the source):<br>
+<span class="mono">"Only Open work orders can move to In progress."</span> ·
+<span class="mono">"Only In progress work orders can be submitted."</span> ·
+<span class="mono">"Only Submitted work orders can be returned."</span> ·
+<span class="mono">"Only Submitted work orders can be closed."</span> ·
+<span class="mono">"Return reason is required when returning a submitted work order."</span> ·
+<span class="mono">"Unauthorized action for role: Viewer"</span> (as HTTP 403)</p>
+
+<h3 id="s2-7">2.7 Spare-part issuance</h3>
+<ol>
+  <li>In <em>Spare Parts &amp; Stock Issue</em>, choose the part, enter a <strong>positive whole
+  quantity</strong> (1 or more), and optionally link a work order.</li>
+  <li>Submit. The stock row is locked while the request runs, so two simultaneous issues cannot oversell the
+  same part.</li>
+  <li>On success you get <span class="mono">"Issued N unit of PART."</span>; the stock decreases, a movement
+  row with a <em>negative</em> quantity is recorded, and an <span class="mono">ISSUE_SPARE</span> audit entry
+  is written — all in one transaction.</li>
+  <li>On failure you get <span class="mono">"Insufficient stock for PART (Available: n unit)."</span> and
+  <strong>nothing is changed</strong>.</li>
+</ol>
+<table class="tight">
+  <thead><tr><th style="width:44mm">Rule</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Quantity must be a positive integer</td><td><span class="mono">min:1</span> validation; non-integers are rejected with a validation error</td></tr>
+    <tr><td>Stock cannot go negative</td><td>Checked under a row lock immediately before decrementing</td></tr>
+    <tr><td>Who may issue</td><td>Chief Engineer and Technician only; Viewer gets 403</td></tr>
+    <tr><td>Low-stock indication</td><td>Parts at or below <span class="mono">minimum_stock</span> are counted in the Spare Items KPI meta line</td></tr>
+    <tr><td><strong>Not enforced</strong></td><td>The linked work order need not be open, and the part need not belong to the same asset as the work order. The form permits issuing a spare against a closed or unrelated job. Declare this as a known business-rule gap.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s2-8">2.8 Worked examples on the seeded data</h3>
+<table class="tight">
+  <thead><tr><th style="width:12mm">#</th><th style="width:56mm">Goal</th><th>Steps and expected result</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>See a calendar plan become due</td><td>Dashboard → Maintenance Plans → MP-001 shows <span class="pill no">Due / Action Needed</span> because 24 Dec ≥ 1 Dec</td></tr>
+    <tr><td>2</td><td>See the equality boundary</td><td>MP-004: asset hours 2180.0, target 1930 + 250 = 2180.0 → <strong>Due</strong> because the comparison is <span class="mono">&gt;=</span>, not <span class="mono">&gt;</span></td></tr>
+    <tr><td>3</td><td>Run a full lifecycle as Technician</td><td>Role Technician → Work Orders → WO-2026-002 (Open) → Start → Submit with notes → switch role to Chief Engineer → Close. The linked plan MP-004 next-due date advances by 30 days from the completion date</td></tr>
+    <tr><td>4</td><td>Test the return path</td><td>Chief Engineer → a Submitted order (e.g. WO-2026-003) → Return with a blank reason → red alert, no change. Enter a reason → order returns to <em>In progress</em></td></tr>
+    <tr><td>5</td><td>Test duplicate prevention</td><td>Try to create a second work order for plan MP-007 while WO-2026-001 is In progress → "Active work order already exists for plan MP-007."</td></tr>
+    <tr><td>6</td><td>Trigger insufficient stock</td><td>Role Technician → Spare Parts → part SPR-005 (stock 1, minimum 2) → quantity 5 → red "Insufficient stock for SPR-005 (Available: 1 pcs)." Then quantity 1 → success, stock 0, movement −1 recorded</td></tr>
+    <tr><td>7</td><td>Prove the Viewer restriction</td><td>Role Viewer → attempt any write (or send the POST directly) → HTTP 403 and no data change</td></tr>
+  </tbody>
+</table>
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — Worked examples 3–7 mutate the database. Run them against a local copy
+(or a disposable Render instance), capture the resulting screens, and keep the live demo database in its
+seeded state for the assessor. Record which environment each capture came from.
+</div>
+</section>
+
+<!-- ============================ 3 ============================ -->
+<section class="pagebreak">
+<h2 id="s3">3 · Part B — Local WSL setup</h2>
+
+<p>Reproduces the application from a clean checkout on Windows Subsystem for Linux. All versions below were
+read from this machine on 24 December 2026.</p>
+
+<h3>3.1 Prerequisites</h3>
+<table class="tight">
+  <thead><tr><th style="width:34mm">Tool</th><th style="width:44mm">Version observed here</th><th>Check command</th></tr></thead>
+  <tbody>
+    <tr><td>OS</td><td>Ubuntu 26.04.1 LTS on WSL2</td><td class="mono">cat /etc/os-release | head -3</td></tr>
+    <tr><td>PHP</td><td>8.5.4 (CLI)</td><td class="mono">php -v</td></tr>
+    <tr><td>Composer</td><td>2.9.5</td><td class="mono">composer -V</td></tr>
+    <tr><td>Node / npm</td><td>v26.13.1 / 11.20.0</td><td class="mono">node -v &amp;&amp; npm -v</td></tr>
+    <tr><td>Docker (optional)</td><td>29.10.2</td><td class="mono">docker --version</td></tr>
+    <tr><td>PHP extension</td><td><span class="mono">pdo_sqlite</span> (required)</td><td class="mono">php -m | grep -i sqlite</td></tr>
+    <tr><td>Optional CLI</td><td><strong>sqlite3 is NOT installed here</strong></td><td class="mono">which sqlite3</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Install and run</h3>
+<pre><span class="c"># 1 — clone the frozen release</span>
+git clone https://github.com/aznann64/CMMS_S74363.git
+cd CMMS_S74363
+git rev-parse HEAD            <span class="c"># expect f03b572dd570f26f0199fe13c2205cc239f1a3ec</span>
+
+<span class="c"># 2 — PHP dependencies (Composer reads composer.lock, so versions are pinned)</span>
+composer install
+
+<span class="c"># 3 — environment file and application key (the key is generated locally, never committed)</span>
+cp .env.example .env
+php artisan key:generate
+
+<span class="c"># 4 — create the SQLite database file</span>
+touch database/database.sqlite
+
+<span class="c"># 5 — build the schema and load synthetic demo data</span>
+php artisan migrate --seed
+
+<span class="c"># 6 — frontend assets (optional: the views fall back to public/css/theme.css if absent)</span>
+npm install
+npm run build
+
+<span class="c"># 7 — run the application</span>
+php artisan serve            <span class="c"># http://127.0.0.1:8000</span>
+
+<span class="c"># 8 — verify</span>
+curl -sS -I http://127.0.0.1:8000/ | head -1     <span class="c"># expect HTTP/1.1 200 OK</span>
+php artisan route:list --except-vendor           <span class="c"># expect 5 routes</span>
+php artisan test                                 <span class="c"># expect 2 tests, 2 passed, 2 assertions</span></pre>
+
+<div class="note">
+<strong>Observed test output (24 December 2026):</strong>
+<span class="mono">{"tool":"phpunit","result":"passed","tests":2,"passed":2,"assertions":2,"duration_ms":1020}</span>
+— a repeat run on the same day returned the same counts with
+<span class="mono">duration_ms 1141</span>. There are only two tests in this repository
+(<span class="mono">tests/Feature/ExampleTest.php</span> and <span class="mono">tests/Unit/ExampleTest.php</span>);
+this is a genuine coverage limitation, not an omitted result.
+</div>
+
+<h3>3.3 Optional: run with Docker locally</h3>
+<pre>docker build -t ship-cmms:f03b572 .
+docker run --rm -p 8000:8000 -e APP_KEY="$(php -r 'echo "base64:".base64_encode(random_bytes(32));')" ship-cmms:f03b572
+curl -sS -I http://127.0.0.1:8000/ | head -1</pre>
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — The image build and local container run were <strong>not executed</strong>
+in this environment for this document; the commands above are derived directly from
+<span class="mono">Dockerfile</span> and <span class="mono">docker/start.sh</span>. Run them and capture the
+output before claiming a working local Docker reproduction. Note that <span class="mono">docker/start.sh</span>
+expects to write <span class="mono">database/database.sqlite</span> inside the container — mount a volume if
+you need the data to survive.
+</div>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section class="pagebreak">
+<h2 id="s4">4 · Part C — Render deployment runbook</h2>
+
+<h3>4.1 What the repository already provides</h3>
+<table class="tight">
+  <thead><tr><th style="width:44mm">Artefact</th><th>Purpose at deploy time</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">Dockerfile</td><td>Two-stage build: Composer installs locked dependencies without dev packages, then a PHP 8.5 CLI image adds <span class="mono">pdo_sqlite</span> and copies the application</td></tr>
+    <tr><td class="mono">.dockerignore</td><td>Keeps <span class="mono">.git</span>, <span class="mono">vendor</span>, <span class="mono">node_modules</span> and any local SQLite files out of the image</td></tr>
+    <tr><td class="mono">docker/start.sh</td><td>Creates directories and the database file, clears config, runs migrations (forced), seeds (forced, errors ignored), caches config/routes/views, then serves <span class="mono">public/</span> on <span class="mono">$PORT</span></td></tr>
+    <tr><td class="mono">.env.example</td><td>Template for the environment variables to set in the Render dashboard</td></tr>
+    <tr><td class="mono">bootstrap/app.php</td><td>Trusts proxy headers so HTTPS is seen correctly; registers the <span class="mono">/up</span> health route</td></tr>
+    <tr><td class="mono">public/css/theme.css</td><td>Fallback stylesheet served when the Vite manifest is not present in the image</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 Deployment steps</h3>
+<table class="tight">
+  <thead><tr><th style="width:10mm">#</th><th style="width:56mm">Step</th><th style="width:56mm">Detail</th><th>Source / status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Push the release</td><td class="mono">git push origin main --follow-tags</td><td><span class="pill ok">done</span> — origin/main = f03b572</td></tr>
+    <tr><td>2</td><td>Create the Render service</td><td>New → Web Service → connect the GitHub repository <span class="mono">aznann64/CMMS_S74363</span></td><td><span class="pill pend">Render dashboard</span> <span class="mono">[VERIFY]</span></td></tr>
+    <tr><td>3</td><td>Runtime choice</td><td>"Docker" (Render builds the root <span class="mono">Dockerfile</span>)</td><td><span class="pill pend">Render dashboard</span> <span class="mono">[VERIFY]</span></td></tr>
+    <tr><td>4</td><td>Port</td><td>Use the <span class="mono">$PORT</span> environment variable provided by Render — <span class="mono">start.sh</span> already binds to it (default 8000 if unset)</td><td><span class="mono">docker/start.sh</span></td></tr>
+    <tr><td>5</td><td>Environment variables</td><td>Set at minimum: <span class="mono">APP_URL=https://cmms-s74363.onrender.com</span>, <span class="mono">APP_DEBUG=false</span>, <span class="mono">APP_KEY</span> (generated value), <span class="mono">CMMS_VESSEL_NAME</span>, <span class="mono">APP_ENV=production</span></td><td><span class="mono">.env.example</span> keys; values <span class="mono">[VERIFY]</span> in Render</td></tr>
+    <tr><td>6</td><td>Health check path</td><td class="mono">/up</td><td><span class="mono">bootstrap/app.php</span></td></tr>
+    <tr><td>7</td><td>Persistence</td><td>Decide whether to attach a Render persistent disk to <span class="mono">/var/www/html/database</span>; without one, the SQLite file is ephemeral and a redeploy resets to seeded data</td><td><span class="pill no">critical</span> <span class="mono">[VERIFY]</span></td></tr>
+    <tr><td>8</td><td>Deploy and watch the log</td><td>Confirm: image build OK → <span class="mono">migrate</span> lines → <span class="mono">VesselCmmsSeeder</span> → caches → listening on $PORT</td><td><span class="mono">[VERIFY]</span> capture log</td></tr>
+    <tr><td>9</td><td>Post-deploy check</td><td><span class="mono">curl -sS -I https://cmms-s74363.onrender.com/</span> → 200; <span class="mono">curl -sS https://cmms-s74363.onrender.com/up</span> → 200</td><td>§4.3</td></tr>
+    <tr><td>10</td><td>Domain / CDN</td><td>The hostname resolves through Cloudflare to the Render origin (observed in response headers). No Tunnel configuration exists in the repository</td><td><span class="pill info">observed</span> 24 Dec 2026</td></tr>
+  </tbody>
+</table>
+
+<h3>4.3 Post-deployment verification (executed 24 December 2026)</h3>
+<pre>$ curl -sS -o /dev/null -w "HTTP:%{http_code} bytes:%{size_download}\n" \
+       --max-time 25 https://cmms-s74363.onrender.com/
+HTTP:502 bytes:223038            <span class="w">(first request — cold start)</span>
+
+$ curl -sSI --max-time 25 https://cmms-s74363.onrender.com/ | head -15
+HTTP/2 200
+server: cloudflare
+x-render-origin-server: Render
+x-powered-by: PHP/8.5.14
+cf-ray: a6f058526a8a8e0c-KUL
+
+$ <span class="c">(three further GETs, 3 s apart)</span>
+HTTP:200 bytes:55185   ×3
+&lt;title&gt;Ship CMMS — OSV Apex Endeavour&lt;/title&gt;</pre>
+
+<div class="note">
+<strong>Interpretation.</strong> The service is live and serving the application over HTTPS, but the first
+request of a session failed with <strong>HTTP 502</strong> before the origin warmed up. Treat a 502 on first
+contact as a known cold-start behaviour, wait, and retry; if it persists, check the Render service log and
+whether the instance has slept. Do not report a first-try 502 as a success, and do not report it as a permanent
+failure — both readings would misstate the evidence.
+</div>
+
+<h3>4.4 Redeploy and rollback</h3>
+<ul>
+  <li><strong>Redeploy:</strong> push a new commit, or trigger a manual deploy in Render. The boot script
+  re-runs migrations (idempotent) and re-seeds (idempotent). Existing rows are preserved unless the database
+  file itself is lost.</li>
+  <li><strong>Rollback:</strong> redeploy the previous commit in Render, or locally
+  <span class="mono">git checkout f03b572</span> and rebuild. Because migrations in this release are additive
+  and guarded, rolling back the code does not require a schema rollback — but the upgraded columns remain.</li>
+  <li><strong>Data recovery:</strong> see D5 §6 for the executed backup/restore procedure.</li>
+</ul>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section class="pagebreak">
+<h2 id="s5">5 · Part D — Troubleshooting</h2>
+
+<table class="tight">
+  <thead><tr><th style="width:46mm">Symptom</th><th style="width:56mm">Likely cause</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>HTTP 502 on the first request to the live URL</td><td>Render instance warming up / cold start</td><td>Wait 10–30 s and retry; if it persists, open the Render service log and check for a crash loop</td></tr>
+    <tr><td>Page loads but is unstyled (plain HTML)</td><td>Missing <span class="mono">public/build/manifest.json</span> and missing <span class="mono">public/css/theme.css</span></td><td>Run <span class="mono">npm run build</span>; the views already fall back to <span class="mono">public/css/theme.css</span> when the manifest is absent — the fallback was added in commit <span class="mono">f03b572</span></td></tr>
+    <tr><td><span class="mono">Route [xxx] not defined</span> or <span class="mono">Vite manifest not found</span></td><td>Front-end build artefacts absent</td><td><span class="mono">npm install &amp;&amp; npm run build</span> (local) — the deployed image contains the committed fallback CSS</td></tr>
+    <tr><td>Seeded data missing after redeploy</td><td>SQLite file is inside the container and was reset</td><td>Attach a persistent disk or restore from a backup (D5 §6); remember <span class="mono">start.sh</span> seeds only when tables are empty/updated — <span class="mono">updateOrCreate</span> will not recreate deleted rows' relationships</td></tr>
+    <tr><td>Seeding appears to succeed but data is absent</td><td><span class="mono">php artisan db:seed --force || true</span> hides seed failures</td><td>Read the deploy log for the <span class="mono">VesselCmmsSeeder</span> line; run <span class="mono">php artisan db:seed</span> manually to see the real error</td></tr>
+    <tr><td>Wrong or "localhost" links generated</td><td><span class="mono">APP_URL</span> still points at <span class="mono">http://localhost:8000</span></td><td>Set <span class="mono">APP_URL</span> to the public HTTPS origin in the Render environment and redeploy</td></tr>
+    <tr><td>HTTPS appears as HTTP, or session cookies lost</td><td>Proxy headers not trusted</td><td><span class="mono">bootstrap/app.php</span> already sets <span class="mono">trustProxies(at: '*')</span>; confirm the Render/CDN is actually forwarding HTTPS</td></tr>
+    <tr><td>Error pages expose stack traces publicly</td><td><span class="mono">APP_DEBUG=true</span> in production</td><td>Set <span class="mono">APP_DEBUG=false</span> in the Render environment and redeploy</td></tr>
+    <tr><td>"Active work order already exists for plan …"</td><td>Intentional duplicate guard</td><td>Close or return the existing order first, or work the existing one</td></tr>
+    <tr><td>"Only Submitted work orders can be closed."</td><td>State guard</td><td>The order must be Submitted; start and submit it first</td></tr>
+    <tr><td>Technician's return/close attempt does nothing / is refused</td><td>Role restriction</td><td>Expected — switch to Chief Engineer (server returns HTTP 403 for a direct request)</td></tr>
+    <tr><td>"Insufficient stock for PART …"</td><td>Stock guard under lock</td><td>Reduce the quantity or restock; nothing was written</td></tr>
+    <tr><td>"Return reason is required …"</td><td>Mandatory reason on return</td><td>Type a reason before submitting the return</td></tr>
+    <tr><td>Plan still shows Due after closing the job</td><td>Closure without actual hours keeps the old hour baseline, or completion date was left at an old value</td><td>Enter actual completed hours on submit for hour-metered assets; check <span class="mono">last_completed_hours</span> on the plan</td></tr>
+    <tr><td><span class="mono">php artisan migrate</span> fails with "table already exists"</td><td>Partially applied schema</td><td>Run <span class="mono">php artisan migrate:status</span> to see which steps ran; use a fresh database file for a clean start</td></tr>
+    <tr><td><span class="mono">composer install</span> removes Laravel Boost/MCP</td><td>Boost is not in <span class="mono">composer.json</span> at the release commit (it lives only in a local stash)</td><td>Expected. A dry run removes 7 packages including <span class="mono">laravel/boost</span> and <span class="mono">laravel/mcp</span>; see D6 for the documented fallback</td></tr>
+    <tr><td>Port already in use when serving locally</td><td>Another process on 8000</td><td><span class="mono">php artisan serve --port=8080</span></td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================ 6 ============================ -->
+<section class="pagebreak">
+<h2 id="s6">6 · Part E — Exact gap list against README.md</h2>
+
+<p>The repository's <span class="mono">README.md</span> is the <strong>unmodified Laravel framework README</strong>.
+A content check on 24 December 2026:</p>
+
+<pre>$ grep -ic "cmms\|ship\|render\|vessel" README.md
+0        <span class="c"># zero occurrences of any project-specific keyword</span>
+
+$ head -1 README.md
+&lt;p align="center"&gt;&lt;a href="https://laravel.com" ...&gt;&lt;img src=".../laravel/logo-lockup..." ...&gt;&lt;/a&gt;&lt;/p&gt;</pre>
+
+<table class="tight">
+  <thead><tr><th style="width:10mm">#</th><th style="width:56mm">Topic a user/assessor needs</th><th style="width:20mm">In README?</th><th>Where it actually lives</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>What the application is (ship CMMS) and for which vessel</td><td><span class="pill no">No</span></td><td><span class="mono">config/cmms.php</span>, views, D3 report</td></tr>
+    <tr><td>2</td><td>Student/course/assessment identification</td><td><span class="pill no">No</span></td><td>D3 report front matter; this submission package</td></tr>
+    <tr><td>3</td><td>Installation steps (<span class="mono">composer install</span>, <span class="mono">.env</span>, <span class="mono">key:generate</span>, <span class="mono">migrate --seed</span>)</td><td><span class="pill no">No</span></td><td><span class="mono">composer.json</span> scripts (partially); D4 §3.2</td></tr>
+    <tr><td>4</td><td>Required PHP/Node/Composer versions</td><td><span class="pill no">No</span></td><td><span class="mono">composer.json</span> (<span class="mono">php ^8.3</span>); observed versions in D4 §3.1</td></tr>
+    <tr><td>5</td><td>Seeded data description (assets, plans, work orders, spares)</td><td><span class="pill no">No</span></td><td><span class="mono">database/seeders/VesselCmmsSeeder.php</span>; D1 §5</td></tr>
+    <tr><td>6</td><td>The three roles and what each may do</td><td><span class="pill no">No</span></td><td>D4 §2.3–2.6 (this document)</td></tr>
+    <tr><td>7</td><td>Due-status rules (calendar / hours / dual OR, equality)</td><td><span class="pill no">No</span></td><td><span class="mono">CmmsController.php</span> lines 44–74; D4 §2.2</td></tr>
+    <tr><td>8</td><td>HTTP route inventory</td><td><span class="pill no">No</span></td><td><span class="mono">routes/web.php</span>; D1 §4</td></tr>
+    <tr><td>9</td><td>Environment variables required for deployment</td><td><span class="pill no">No</span></td><td><span class="mono">.env.example</span> (keys only, no instructions); D1 §3</td></tr>
+    <tr><td>10</td><td>Docker / Render deployment procedure</td><td><span class="pill no">No</span></td><td><span class="mono">Dockerfile</span>, <span class="mono">docker/start.sh</span>; D4 §4</td></tr>
+    <tr><td>11</td><td>How to run the test suite and what it covers</td><td><span class="pill no">No</span></td><td><span class="mono">phpunit.xml</span>; D5 §3</td></tr>
+    <tr><td>12</td><td>Troubleshooting / known limitations</td><td><span class="pill no">No</span></td><td>D4 §5 (this document); D3 §14</td></tr>
+    <tr><td>13</td><td>Backup and restore procedure</td><td><span class="pill no">No</span></td><td>D5 §6 (this package)</td></tr>
+    <tr><td>14</td><td>Synthetic-data / not-for-operational-use declaration</td><td><span class="pill no">No</span></td><td>D1 §7; D3 declaration</td></tr>
+    <tr><td>15</td><td>Repository and release identification (branch/commit/tag)</td><td><span class="pill no">No</span></td><td>D2; tag still to be created</td></tr>
+    <tr><td>16</td><td>Screenshot walkthrough of the interface</td><td><span class="pill no">No</span></td><td>Placeholder slots in D1 §8, D4 §7 — captures pending</td></tr>
+    <tr><td>17</td><td>AI-tooling disclosure and boundaries</td><td><span class="pill no">No</span></td><td><span class="mono">AGENTS.md</span>/<span class="mono">CLAUDE.md</span> (generic); D6</td></tr>
+    <tr><td>18</td><td>Licence / data-usage terms</td><td><span class="pill no">No</span></td><td>Framework MIT licence section only</td></tr>
+  </tbody>
+</table>
+
+<div class="gap">
+<b>Exact gap statement.</b> <span class="mono">README.md</span> (3,700 bytes, tracked at
+<span class="mono">f03b572</span>) contains <strong>18 of 18</strong> required project topics missing. It
+describes the upstream Laravel framework's features, badges and links only. This document (D4) is the
+substitute user and deployment guide; if the assessment requires the gap to be closed <em>in the repository</em>,
+add a project README before tagging — otherwise declare that D4 carries the documentation.
+<span class="mono">[VERIFY / ADD MANUALLY]</span>
+</div>
+</section>
+
+<!-- ============================ 7 ============================ -->
+<section class="pagebreak">
+<h2 id="s7">7 · Evidence capture placeholders</h2>
+
+<div class="shot">
+<span class="shot-id">[WEB-01] Dashboard usability capture</span> — 1440×900 screenshot showing vessel header,
+active role, four KPI cards, sidebar anchors and the first plan rows with no clipped content.
+</div>
+
+<div class="shot">
+<span class="shot-id">[WEB-06] Landing page capture</span> — the welcome view with the "Open Console" button,
+value proposition and feature cards; confirm the browser title shows the configured vessel name.
+</div>
+
+<div class="shot">
+<span class="shot-id">[WEB-07] Responsive and keyboard capture</span> — 390×844 mobile layout plus a screenshot
+of a visible focus ring on the role selector or a sidebar link (supports the keyboard-only pass in D5 §4).
+</div>
+
+<div class="shot">
+<span class="shot-id">[WEB-09] Validation feedback capture</span> — the red "Action failed." alert for a blank
+return reason or an insufficient-stock issue, and the green "Confirmed." alert for a successful action.
+</div>
+
+<div class="verify">
+<b>[VERIFY / ADD MANUALLY]</b> — No PNG files exist in the repository at <span class="mono">f03b572</span>
+(<span class="mono">find . -name "*.png"</span> outside <span class="mono">vendor/</span> and
+<span class="mono">node_modules/</span> returns nothing), so these slots are empty by necessity. Capture,
+name and insert them before the final upload.
+</div>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section class="pagebreak">
+<h2 id="s8">8 · Verification commands</h2>
+
+<pre><span class="c"># --- documentation gap check (reproduces §6) ---</span>
+grep -ic "cmms\|ship\|render\|vessel" README.md        <span class="c"># expect 0</span>
+
+<span class="c"># --- local run ---</span>
+cd /home/aznan/laravel/CMMS_S74363
+composer install
+cp .env.example .env &amp;&amp; php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan serve
+
+<span class="c"># --- application checks ---</span>
+php artisan route:list --except-vendor                 <span class="c"># 5 routes</span>
+php artisan test                                       <span class="c"># 2 tests, 2 passed, 2 assertions</span>
+grep -n "authorizeRole\|abort_unless" app/Http/Controllers/CmmsController.php
+
+<span class="c"># --- live checks ---</span>
+curl -sS -o /dev/null -w "HTTP:%{http_code}\n" --max-time 25 https://cmms-s74363.onrender.com/
+curl -sS -I --max-time 25 https://cmms-s74363.onrender.com/ | head -12
+curl -sS --max-time 25 https://cmms-s74363.onrender.com/ | grep -o "&lt;title&gt;[^&lt;]*&lt;/title&gt;"
+
+<span class="c"># --- environment versions (reproduces §3.1) ---</span>
+php -v | head -1; composer -V; node -v; npm -v; docker --version; cat /etc/os-release | head -2</pre>
+
+<div class="footer-note">
+D4 — User and Deployment Guides · Muhammad Aznan Bin Osman (S74363) · MNA4003 Semester I 2026/2027 ·
+Rubric C5, C8 · Release <span class="mono">f03b572</span> · 24 December 2026 ·
+All data synthetic; no secrets reproduced.
+</div>
+</section>
+
+</body>
+</html>
