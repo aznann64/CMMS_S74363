@@ -95,6 +95,10 @@
                     </select>
                     <button type="submit" class="btn btn-secondary btn-sm">Switch Role</button>
                 </form>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+                </form>
             </header>
 
             <main class="content" id="main-content" tabindex="-1">
